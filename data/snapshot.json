@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T07:40:19.759Z",
+  "generatedAt": "2026-11-29T13:17:41.660Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5002,8 +5002,8 @@
         1795783663
       ],
       [
-        400092774,
-        1795804390
+        400315346,
+        1795954394
       ]
     ]
   },
@@ -5017,7 +5017,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1795810077,
+    "lastOnlineAt": 1795952699,
     "contests": [
       {
         "contestId": 2227,
@@ -5044,9 +5044,30 @@
         "at": 1785862200
       }
     ],
-    "submissionCount": 753,
+    "submissionCount": 754,
     "acceptedCount": 25,
     "accepted": [
+      {
+        "key": "732493M",
+        "id": 400315346,
+        "at": 1795954394,
+        "entry": {
+          "contestId": 732493,
+          "index": "M",
+          "name": "Remove Smallest",
+          "rating": 800,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400315346,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 31,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
       {
         "key": "736428A",
         "id": 400092774,
@@ -11516,6 +11537,10 @@
     ],
     "anchors": [
       [
+        400315346,
+        1795954394
+      ],
+      [
         400092774,
         1795804390
       ],
@@ -14550,7 +14575,7 @@
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-11-27T23:24:57Z"
+        "pushedAt": "2026-11-28T07:40:20Z"
       },
       {
         "name": "java-project-roadmap",
