@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:47:23.884Z",
+  "generatedAt": "2026-12-02T04:21:36.018Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5004,6 +5004,14 @@
       [
         400315346,
         1795954394
+      ],
+      [
+        400529290,
+        1796135186
+      ],
+      [
+        400544750,
+        1796143028
       ]
     ]
   },
@@ -5017,7 +5025,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1796035765,
+    "lastOnlineAt": 1796125974,
     "contests": [
       {
         "contestId": 2227,
@@ -5044,9 +5052,172 @@
         "at": 1785862200
       }
     ],
-    "submissionCount": 754,
+    "submissionCount": 766,
     "acceptedCount": 25,
     "accepted": [
+      {
+        "key": "732493O",
+        "id": 400544750,
+        "at": 1796143028,
+        "entry": {
+          "contestId": 732493,
+          "index": "O",
+          "name": "Beautiful Array",
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400544750,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 46,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493J",
+        "id": 400542960,
+        "at": 1796142377,
+        "entry": {
+          "contestId": 732493,
+          "index": "J",
+          "name": "One Word",
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400542960,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 46,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493I",
+        "id": 400540076,
+        "at": 1796140823,
+        "entry": {
+          "contestId": 732493,
+          "index": "I",
+          "name": "Heimerdinger and The Treasure",
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400540076,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 31,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493G",
+        "id": 400538777,
+        "at": 1796140124,
+        "entry": {
+          "contestId": 732493,
+          "index": "G",
+          "name": "Sort the Array",
+          "rating": 1300,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400538777,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 62,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493F",
+        "id": 400536989,
+        "at": 1796139098,
+        "entry": {
+          "contestId": 732493,
+          "index": "F",
+          "name": "The Diagonals Game",
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400536989,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 171,
+          "memoryConsumedBytes": 4403200
+        },
+        "public": false
+      },
+      {
+        "key": "732493E",
+        "id": 400535590,
+        "at": 1796138345,
+        "entry": {
+          "contestId": 732493,
+          "index": "E",
+          "name": "Test #1",
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400535590,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 46,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493B",
+        "id": 400532070,
+        "at": 1796136530,
+        "entry": {
+          "contestId": 732493,
+          "index": "B",
+          "name": "Two Arrays And Swaps",
+          "rating": 800,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400532070,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 31,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "732493A",
+        "id": 400529290,
+        "at": 1796135186,
+        "entry": {
+          "contestId": 732493,
+          "index": "A",
+          "name": "Stone Game",
+          "rating": 800,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400529290,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 31,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
       {
         "key": "732493M",
         "id": 400315346,
@@ -11537,6 +11708,54 @@
     ],
     "anchors": [
       [
+        400544750,
+        1796143028
+      ],
+      [
+        400544578,
+        1796142950
+      ],
+      [
+        400544456,
+        1796142880
+      ],
+      [
+        400544418,
+        1796142857
+      ],
+      [
+        400542960,
+        1796142377
+      ],
+      [
+        400540076,
+        1796140823
+      ],
+      [
+        400538777,
+        1796140124
+      ],
+      [
+        400536989,
+        1796139098
+      ],
+      [
+        400536137,
+        1796138627
+      ],
+      [
+        400535590,
+        1796138345
+      ],
+      [
+        400532070,
+        1796136530
+      ],
+      [
+        400529290,
+        1796135186
+      ],
+      [
         400315346,
         1795954394
       ],
@@ -14571,11 +14790,11 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 360,
+        "size": 361,
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-11-30T15:18:00Z"
+        "pushedAt": "2026-12-01T06:47:24Z"
       },
       {
         "name": "java-project-roadmap",
