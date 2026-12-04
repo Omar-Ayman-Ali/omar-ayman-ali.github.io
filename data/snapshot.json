@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:53:31.038Z",
+  "generatedAt": "2026-12-04T22:28:28.388Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5010,8 +5010,12 @@
         1796135186
       ],
       [
-        400544750,
-        1796143028
+        400880858,
+        1796413988
+      ],
+      [
+        400883270,
+        1796416166
       ]
     ]
   },
@@ -5025,7 +5029,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1796305299,
+    "lastOnlineAt": 1796411253,
     "contests": [
       {
         "contestId": 2227,
@@ -5052,9 +5056,51 @@
         "at": 1785862200
       }
     ],
-    "submissionCount": 766,
+    "submissionCount": 769,
     "acceptedCount": 25,
     "accepted": [
+      {
+        "key": "738825D",
+        "id": 400883270,
+        "at": 1796416166,
+        "entry": {
+          "contestId": 738825,
+          "index": "D",
+          "name": "Ask Smtyon and Plus, They're Still Pressing Buttons",
+          "rating": 800,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400883270,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 31,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
+      {
+        "key": "738825C",
+        "id": 400880938,
+        "at": 1796414039,
+        "entry": {
+          "contestId": 738825,
+          "index": "C",
+          "name": "Fine, Do I Even Qualify?",
+          "rating": 800,
+          "tags": [
+            "untagged"
+          ],
+          "url": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionUrl": "https://codeforces.com/submissions/Itz_Arslan",
+          "submissionId": 400880938,
+          "language": "C++23 (GCC 14-64, msys2)",
+          "timeConsumedMillis": 124,
+          "memoryConsumedBytes": 0
+        },
+        "public": false
+      },
       {
         "key": "732493O",
         "id": 400544750,
@@ -11708,6 +11754,18 @@
     ],
     "anchors": [
       [
+        400883270,
+        1796416166
+      ],
+      [
+        400880938,
+        1796414039
+      ],
+      [
+        400880858,
+        1796413988
+      ],
+      [
         400544750,
         1796143028
       ],
@@ -14794,7 +14852,7 @@
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-03T04:54:23Z"
+        "pushedAt": "2026-12-04T05:53:32Z"
       },
       {
         "name": "java-project-roadmap",
