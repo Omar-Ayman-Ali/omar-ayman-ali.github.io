@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:42:35.086Z",
+  "generatedAt": "2026-12-10T04:06:04.829Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14993,10 +14993,24 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 9,
+    "publicRepos": 10,
     "followers": 0,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
+      {
+        "name": "Car-renting-system",
+        "description": "Car Renting Management System (Hibernate ORM & PostgreSQL)",
+        "url": "https://github.com/Omar-Ayman-Ali/Car-renting-system",
+        "homepage": "",
+        "language": "Java",
+        "stars": 0,
+        "forks": 0,
+        "size": 5,
+        "topics": [],
+        "license": "",
+        "createdAt": "2026-12-09T17:15:37Z",
+        "pushedAt": "2026-12-09T17:15:44Z"
+      },
       {
         "name": "omarchy-phone-lock",
         "description": "Omarchy shell plugin that automatically locks the screen when your Bluetooth phone disconnects",
@@ -15019,11 +15033,11 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 374,
+        "size": 375,
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-09T00:42:17Z"
+        "pushedAt": "2026-12-09T12:42:36Z"
       },
       {
         "name": "java-project-roadmap",
@@ -15134,46 +15148,46 @@
       {
         "name": "Python",
         "bytes": 684875,
-        "share": 0.3891045609673371
+        "share": 0.38476037132500823
       },
       {
         "name": "JavaScript",
         "bytes": 344545,
-        "share": 0.195749634544247
+        "share": 0.19356417176590615
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.13787723754652353
+        "share": 0.13633789586989692
       },
       {
         "name": "HTML",
         "bytes": 191082,
-        "share": 0.10856123777150678
+        "share": 0.1073491969680967
       },
       {
         "name": "CSS",
         "bytes": 188776,
-        "share": 0.1072511080141194
+        "share": 0.10605369426136121
       },
       {
         "name": "Java",
-        "bytes": 66307,
-        "share": 0.03767162785042704
+        "bytes": 86180,
+        "share": 0.04841562153792913
       },
       {
         "name": "QML",
         "bytes": 40476,
-        "share": 0.022996015637472438
+        "share": 0.022739274743202826
       },
       {
         "name": "Shell",
         "bytes": 1388,
-        "share": 0.0007885776683667295
+        "share": 0.0007797735285988122
       }
     ],
     "contributions": {
-      "total": 85,
+      "total": 87,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15194,7 +15208,8 @@
         "2026-10-02": 2,
         "2026-10-10": 7,
         "2026-10-11": 2,
-        "2026-12-07": 2
+        "2026-12-07": 2,
+        "2026-12-09": 2
       },
       "source": "github-graphql"
     }
