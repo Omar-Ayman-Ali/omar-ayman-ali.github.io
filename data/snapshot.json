@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T08:32:29.960Z",
+  "generatedAt": "2026-12-14T00:48:53.733Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5037,7 +5037,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1796992720,
+    "lastOnlineAt": 1797162076,
     "contests": [
       {
         "contestId": 2227,
@@ -15033,11 +15033,11 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 388,
+        "size": 389,
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-12T19:33:26Z"
+        "pushedAt": "2026-12-13T08:32:31Z"
       },
       {
         "name": "java-project-roadmap",
