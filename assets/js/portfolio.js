@@ -419,7 +419,10 @@ function renderProjects(state, gh) {
         ]),
         el('div', { class: 'project__body' }, [
           el('h3', { text: r.name }),
-          el('p', { text: r.description || 'No description on GitHub yet.' }),
+          el('p', {
+            text: r.description ||
+              `${preset.kind} repository (${r.language || 'Source'}) · updated ${pushed.toLocaleDateString('en', { month: 'short', year: 'numeric' })}.`,
+          }),
           el('div', { class: 'tags' }, tags.map(t => el('span', { class: 'tag tag-neutral', text: t }))),
         ]),
         el('div', { class: 'project__meta' }, [
