@@ -196,8 +196,18 @@ html:not(.no-motion) [data-reveal] { opacity: 0; }
     box-shadow 0.4s ease;
 }
 
-/* Concentric with the pane: its radius less the nav's 12px vertical padding. */
-.nav .btn { border-radius: 6px; }
+/* Sharp architectural 0px corners on buttons, matching all content CTAs. */
+.nav .btn { border-radius: 0; }
+.nav a.nav-cta {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 2px solid var(--color-text);
+}
+.nav a.nav-cta:hover {
+  background: var(--color-accent-700);
+  border-color: var(--color-accent-700);
+  color: #ffffff;
+}
 
 .nav[data-scrolled] {
   background: color-mix(in srgb, var(--color-bg) 62%, transparent);
@@ -236,19 +246,20 @@ html[data-fast-scroll] body { pointer-events: none; }
 }
 
 .nav-links { display: contents; }
+.nav-mobile-only { display: none; }
 .nav .nav-toggle { display: none; }
 .nav .nav-toggle .nav-toggle__close { display: none; }
 
 @media (max-width: 859px) {
   .nav {
-    padding: 10px 14px;
+    padding: 8px 14px;
     gap: 8px 10px;
     border-radius: 14px;
   }
   .nav .btn {
-    padding: 8px 12px;
+    padding: 7px 12px;
     font-size: 13px;
-    min-height: 38px;
+    min-height: 36px;
   }
   .nav-cta { order: 2; }
   .nav .nav-toggle {
@@ -277,6 +288,11 @@ html[data-fast-scroll] body { pointer-events: none; }
     padding: 6px 4px;
     font-weight: 600;
   }
+}
+
+@media (max-width: 560px) {
+  .nav a.nav-cta { display: none; }
+  .nav-mobile-only { display: flex; }
 }
 
 .mark {
@@ -396,21 +412,24 @@ html.no-motion .intro { display: none; }
 
 @media (min-width: 960px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: start;
+    gap: 44px;
+    padding-block: 44px 60px;
   }
 }
 
 .display {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
-  font-size: clamp(36px, 4.9vw, 72px);
-  line-height: 1.03;
+  font-size: clamp(32px, 3.8vw, 52px);
+  line-height: 1.05;
   letter-spacing: -0.025em;
   margin: 0;
 }
 
 .display--archive {
-  font-size: clamp(36px, 5.2vw, 76px);
+  font-size: clamp(36px, 5vw, 72px);
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
@@ -491,6 +510,16 @@ html.no-motion .intro { display: none; }
   user-select: none;
 }
 .code-figure .ln > code { white-space: pre; font: inherit; }
+
+@media (max-width: 520px) {
+  .hero__inner { padding-block: 24px 36px; gap: 28px; }
+  .kicker { margin-bottom: 16px; }
+  .lead { font-size: 15.5px; line-height: 1.5; margin-top: 16px; }
+  .cta-row { margin-top: 20px; }
+  .cta-row .btn { flex: 1 1 100%; justify-content: center; }
+  .code-figure pre { font-size: 11px; line-height: 19px; padding: 14px 10px 14px 6px; }
+  .code-figure .ln { gap: 8px; }
+}
 
 /* VS Code Dark+ token colours — literal by necessity, this is a code sample. */
 .t-cmt { color: #6a9955; }
