@@ -108,7 +108,7 @@ const HEADS = [
   { key: null, label: 'Source' },
   { key: 'rating', label: 'Rating' },
   { key: null, label: 'Tags' },
-  { key: 'ms', label: `Runtime (/${RUNTIME_SCALE_MS}ms)` },
+  { key: 'ms', label: `Runtime (${RUNTIME_SCALE_MS}ms)` },
 ];
 
 /* ------------------------------------------------------------- shaping --- */
