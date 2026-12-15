@@ -109,6 +109,7 @@ img { max-width: 100%; display: block; }
   transform: translateY(-200%);
   transition: transform 0.15s ease;
 }
+.skip-link:focus,
 .skip-link:focus-visible {
   transform: translateY(0);
   outline: 2px solid var(--color-accent);
@@ -565,6 +566,12 @@ html.no-motion .intro { display: none; }
   .cta-row .btn { flex: 1 1 100%; justify-content: center; }
   .code-figure pre { font-size: 11px; line-height: 19px; padding: 14px 10px 14px 6px; }
   .code-figure .ln { gap: 8px; }
+}
+
+@media (max-width: 375px) {
+  .code-figure__metrics > div { padding: 10px 8px; min-width: 0; }
+  .code-figure__metrics .k { font-size: 11px; letter-spacing: 0.04em; }
+  .code-figure__metrics .v { font-size: 14px; }
 }
 
 /* VS Code Dark+ token colours — literal by necessity, this is a code sample. */

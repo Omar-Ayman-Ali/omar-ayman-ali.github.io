@@ -191,6 +191,7 @@ export function startMotion({ navSelector = '[data-nav]', onContext } = {}) {
     if (!target) return;
     event.preventDefault();
     lenis.scrollTo(target, { offset: -navHeight() });
+    if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     history.replaceState(null, '', link.hash);
   };
   document.addEventListener('click', onAnchor);
