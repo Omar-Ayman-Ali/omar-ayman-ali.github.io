@@ -48,15 +48,36 @@ const SOURCES = {
   C: { label: 'Codeforces rounds', match: f => /^(contest|Rating)-/.test(f) },
 };
 
-/** Codeforces rating tiers, used for the per-row rating dot. */
+/** Unified rating-to-color scale shared by the donut, legend, and table. */
+const RATING_COLORS = [
+  [0, 'var(--color-neutral-400)'],
+  [800, 'oklch(0.58 0.15 150)'],
+  [900, 'oklch(0.55 0.13 190)'],
+  [1000, 'oklch(0.52 0.16 235)'],
+  [1100, 'oklch(0.48 0.18 268)'],
+  [1200, 'oklch(0.50 0.20 302)'],
+  [1300, 'oklch(0.54 0.20 338)'],
+  [1400, 'oklch(0.60 0.17 48)'],
+  [1500, 'var(--color-accent)'],
+];
+
+function ratingColor(r) {
+  if (!r) return RATING_COLORS[0][1];
+  for (let i = RATING_COLORS.length - 1; i >= 1; i -= 1) {
+    if (r >= RATING_COLORS[i][0]) return RATING_COLORS[i][1];
+  }
+  return RATING_COLORS[1][1];
+}
+
+/** Codeforces rating tiers, used for tooltips. */
 const TIERS = [
-  { name: 'Newbie', max: 1199, color: 'oklch(0.62 0 0)' },
-  { name: 'Pupil', max: 1399, color: 'oklch(0.6 0.17 145)' },
-  { name: 'Specialist', max: 1599, color: 'oklch(0.64 0.11 195)' },
-  { name: 'Expert', max: 1899, color: 'oklch(0.5 0.2 262)' },
-  { name: 'Candidate master', max: 2099, color: 'oklch(0.52 0.2 315)' },
-  { name: 'Master', max: 2399, color: 'oklch(0.72 0.16 65)' },
-  { name: 'Grandmaster', max: 9999, color: 'oklch(0.58 0.22 27)' },
+  { name: 'Newbie', max: 1199 },
+  { name: 'Pupil', max: 1399 },
+  { name: 'Specialist', max: 1599 },
+  { name: 'Expert', max: 1899 },
+  { name: 'Candidate master', max: 2099 },
+  { name: 'Master', max: 2399 },
+  { name: 'Grandmaster', max: 9999 },
 ];
 
 const tierFor = r => (r ? TIERS.find(t => r <= t.max) : null);
@@ -78,6 +99,8 @@ const SORTS = [
   { id: 'name', label: 'Name A–Z', key: 'name', dir: 1 },
 ];
 
+const RUNTIME_SCALE_MS = 250;
+
 const HEADS = [
   { key: 'n', label: '#' },
   { key: 'code', label: 'Problem' },
@@ -85,14 +108,7 @@ const HEADS = [
   { key: null, label: 'Source' },
   { key: 'rating', label: 'Rating' },
   { key: null, label: 'Tags' },
-  { key: 'ms', label: 'Runtime' },
-];
-
-const DONUT_PALETTE = [
-  'oklch(0.68 0.19 30)', 'oklch(0.66 0.22 355)', 'oklch(0.6 0.24 318)',
-  'oklch(0.56 0.21 285)', 'oklch(0.58 0.18 255)', 'oklch(0.7 0.13 225)',
-  'oklch(0.7 0.14 190)', 'oklch(0.72 0.17 150)', 'oklch(0.8 0.17 120)',
-  'oklch(0.78 0.16 75)',
+  { key: 'ms', label: `Runtime (/${RUNTIME_SCALE_MS}ms)` },
 ];
 
 /* ------------------------------------------------------------- shaping --- */
@@ -137,7 +153,7 @@ const state = {
   sortKey: 'n',
   sortDir: 1,
   page: 0,
-  donutMode: 'all',
+  donutMode: 'rated',
   hovered: null,
 };
 
@@ -236,16 +252,16 @@ function renderDonut() {
   const items = Object.keys(byRating)
     .map(Number)
     .sort((a, b) => a - b)
-    .map((r, i) => ({
+    .map(r => ({
       key: `r${r}`,
       label: `${r} rating`,
       count: byRating[r],
-      color: DONUT_PALETTE[i % DONUT_PALETTE.length],
+      color: ratingColor(r),
     }));
 
   const unrated = state.problems.length - rated.length;
   if (state.donutMode === 'all' && unrated) {
-    items.push({ key: 'u', label: 'Unrated', title: 'Private training groups — Codeforces does not rate these', count: unrated, color: 'var(--color-neutral-400)' });
+    items.push({ key: 'u', label: 'Unrated', title: 'Private training groups — Codeforces does not rate these', count: unrated, color: ratingColor(0) });
   }
 
   const total = Math.max(1, items.reduce((a, b) => a + b.count, 0));
@@ -287,6 +303,12 @@ function renderDonut() {
   });
   group.replaceChildren(...circles);
 
+  const legendHead = el('div', { class: 'legend__head' }, [
+    el('span', { text: 'Rating' }),
+    el('span', { text: 'Solved' }),
+    el('span', { text: 'Share' }),
+  ]);
+
   const rows = segments.map(s =>
     el('div', {
       class: 'legend__row',
@@ -300,14 +322,14 @@ function renderDonut() {
       el('span', { class: 'legend__pct', text: s.pct }),
     ]),
   );
-  $('[data-legend]').replaceChildren(...rows);
+  $('[data-legend]').replaceChildren(legendHead, ...rows);
 
   donut = { segments, circles, rows, total };
   state.hovered = null;
   paintDonutCenter(null, false);
 
   $('[data-donut-modes]').replaceChildren(
-    ...[['all', 'All problems'], ['rated', 'Rated only']].map(([id, label]) =>
+    ...[['rated', `Rated only (${fmt(rated.length)})`], ['all', `All problems (${fmt(state.problems.length)})`]].map(([id, label]) =>
       chip(label, state.donutMode === id, () => {
         state.donutMode = id;
         state.hovered = null;
@@ -472,10 +494,8 @@ function renderHeads() {
   $('[data-heads]').replaceChildren(
     ...HEADS.map(h => {
       const active = h.key && h.key === state.sortKey;
-      const arrow = active ? (state.sortDir > 0 ? ' ↑' : ' ↓') : '';
       return el('button', {
         type: 'button',
-        text: h.label + arrow,
         disabled: !h.key,
         ...(active ? { 'aria-sort': state.sortDir > 0 ? 'ascending' : 'descending' } : {}),
         onClick: () => {
@@ -485,7 +505,16 @@ function renderHeads() {
             { resetPaging: false, motion: 'quiet' },
           );
         },
-      });
+      }, [
+        h.label,
+        h.key
+          ? el('span', {
+              class: active ? 'sort-arrow sort-arrow--on' : 'sort-arrow',
+              'aria-hidden': 'true',
+              text: active ? (state.sortDir > 0 ? ' ↑' : ' ↓') : ' ↕',
+            })
+          : null,
+      ]);
     }),
   );
 }
@@ -497,12 +526,13 @@ function renderRows(list) {
   state.page = Math.min(state.page, pages - 1);
   const start = state.page * PAGE_SIZE;
   const rows = list.slice(start, start + PAGE_SIZE);
-  // Log scale — most solutions land under 100ms, so a linear bar says nothing.
-  const msScale = ms => Math.max(2, Math.min(100, (Math.log10(ms + 1) / Math.log10(4000)) * 100));
+  // Linear scale against 250 ms reference so bar length matches runtime proportionally.
+  const msScale = ms => Math.max(3, Math.min(100, Math.round((ms / RUNTIME_SCALE_MS) * 100)));
 
   $('[data-rows]').replaceChildren(
     ...rows.map(p => {
       const tier = tierFor(p.rating);
+      const color = ratingColor(p.rating);
       return el('div', { class: 'row row--body', 'data-row': true }, [
         el('span', { class: 'row__n', text: String(p.n).padStart(2, '0') }),
         el('span', { class: 'row__code', text: p.code }),
@@ -522,21 +552,21 @@ function renderRows(list) {
         }, [
           el('span', {
             class: 'row__dot',
-            style: `background: ${tier ? tier.color : 'var(--color-neutral-300)'}`,
+            style: `background: ${color}`,
           }),
           p.rating || 'Unrated',
         ]),
-        el('span', { class: 'row__tags' },
-          (p.tags.length ? p.tags.slice(0, 3) : ['untagged'])
-            .map(t => el('span', { class: 'tag tag-neutral', text: t })),
+        el('span', { class: p.tags.length ? 'row__tags' : 'row__tags row__tags--empty' },
+          p.tags.length
+            ? p.tags.slice(0, 3).map(t => el('span', { class: 'tag tag-neutral', text: t }))
+            : [el('span', { class: 'row__no-tags', 'aria-label': 'No tags', text: '—' })],
         ),
         el('span', { class: 'row__runtime' }, [
           el('span', {}, [el('strong', { text: p.ms >= 0 ? `${p.ms} ms` : '—' }), ` · ${p.lang}`]),
           el('span', { class: 'row__rail' }, [
             el('span', {
               class: 'row__fill',
-              style: `width: ${p.ms >= 0 ? msScale(p.ms) : 0}%; ` +
-                     `background: ${p.ms > 1000 ? 'var(--color-text)' : 'var(--color-accent)'}`,
+              style: `width: ${p.ms >= 0 ? msScale(p.ms) : 0}%; background: var(--color-neutral-800)`,
             }),
           ]),
         ]),
