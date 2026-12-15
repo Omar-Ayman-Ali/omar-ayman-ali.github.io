@@ -490,7 +490,7 @@ function renderControls() {
   const summary = $('[data-filter-summary]');
   if (summary) {
     const sourceLabel = state.source === 'all' ? 'All sources' : SOURCES[state.source].label;
-    const bandLabel = BANDS.find(b => b.id === state.band)?.label || 'Any rating';
+    const bandLabel = state.band === 'all' ? 'All ratings' : (BANDS.find(b => b.id === state.band)?.label || 'All ratings');
     const sortLabel = SORTS.find(s => s.key === state.sortKey && s.dir === state.sortDir)?.label
       || `${HEADS.find(h => h.key === state.sortKey)?.label || 'Sort'} ${state.sortDir > 0 ? '↑' : '↓'}`;
     const parts = [sourceLabel, bandLabel, ...(state.tag ? [`Tag: ${state.tag}`] : []), sortLabel];
