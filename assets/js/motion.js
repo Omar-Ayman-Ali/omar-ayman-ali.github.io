@@ -11,11 +11,13 @@
  * takes over.
  */
 
+import { ICONS } from './icons.js';
+
 export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Wait for the GSAP/Lenis/Lucide globals the CDN tags provide. */
-export function waitForLibs(timeout = 8000) {
+/** Wait for the GSAP/Lenis globals the CDN tags provide. */
+export function waitForLibs(timeout = 2500) {
   const ready = () => window.gsap && window.ScrollTrigger && window.Lenis;
   if (ready()) return Promise.resolve(true);
 
@@ -33,9 +35,35 @@ export function waitForLibs(timeout = 8000) {
   });
 }
 
-export function drawIcons() {
-  window.lucide?.createIcons({
-    attrs: { 'stroke-width': 2, 'stroke-linecap': 'square', 'stroke-linejoin': 'miter' },
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+export function drawIcons(root = document) {
+  root.querySelectorAll('i[data-lucide]').forEach(placeholder => {
+    const name = placeholder.getAttribute('data-lucide');
+    const body = ICONS[name];
+    if (!body) {
+      console.warn(`[icons] unknown icon "${name}"`);
+      return;
+    }
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    for (const attr of placeholder.attributes) {
+      if (attr.name === 'data-lucide') continue;
+      svg.setAttribute(attr.name, attr.value);
+    }
+    const extraClass = placeholder.getAttribute('class');
+    svg.setAttribute('class', ['lucide', `lucide-${name}`, extraClass].filter(Boolean).join(' '));
+    svg.setAttribute('xmlns', SVG_NS);
+    svg.setAttribute('width', '24');
+    svg.setAttribute('height', '24');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'square');
+    svg.setAttribute('stroke-linejoin', 'miter');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = body;
+    placeholder.replaceWith(svg);
   });
 }
 
