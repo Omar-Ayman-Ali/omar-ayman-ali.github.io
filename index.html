@@ -229,17 +229,25 @@
       <figure class="chart" data-chart data-reveal>
         <figcaption>
           <span class="btn-inline"><i data-lucide="trending-up"></i>Rating trajectory</span>
-          <span style="color: var(--color-accent-700)" data-cf-target>Target</span>
+          <span class="chart__target-badge" data-cf-target>Target</span>
         </figcaption>
-        <div class="bars" data-cf-bars></div>
-        <div class="bar-labels" data-cf-bar-labels></div>
+        <div class="chart-plot" data-cf-plot>
+          <div class="chart-axis" data-cf-axis aria-hidden="true"></div>
+          <div class="chart-area">
+            <div class="chart-grid" data-cf-grid aria-hidden="true"></div>
+            <div class="chart-target-line" data-cf-target-line aria-hidden="true"><span data-cf-target-tag></span></div>
+            <div class="bars" data-cf-bars></div>
+          </div>
+          <span></span>
+          <div class="bar-labels" data-cf-bar-labels></div>
+        </div>
       </figure>
     </div>
 
     <div class="heat-box heat-box--cf" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i><span data-heat-heading>Problems solved · last 12 months</span></span>
+        <span class="heat-readout" data-heat-readout>Select or hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
       <div class="heat-scroll">
@@ -275,8 +283,8 @@
 
     <div class="heat-box heat-box--gh" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i><span data-heat-heading>Contributions · last 12 months</span></span>
+        <span class="heat-readout" data-heat-readout>Select or hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
       <div class="heat-scroll">

@@ -439,7 +439,7 @@ export function boxHover(selector) {
   });
 }
 
-const HEAT_IDLE = 'Hover a day';
+const HEAT_IDLE = 'Select or hover a day';
 
 function writeReadout(readout, text) {
   if (!readout || readout.textContent === text) return;
@@ -709,12 +709,12 @@ export function heatmapHover(root) {
     active = -1;
   };
 
-  grid.addEventListener('mouseover', event => {
+  const activateCell = cell => {
     if (cells[0] !== grid.firstElementChild) {
       cells = [...grid.children];
       active = -1;
     }
-    const i = cells.indexOf(event.target);
+    const i = cells.indexOf(cell);
     if (i < 0 || i === active) return;
     clear();
     active = i;
@@ -722,10 +722,20 @@ export function heatmapHover(root) {
     cells[i].style.outline = '2px solid var(--color-text)';
     ring(i).forEach(j => scale(cells[j], 1.3, 2));
     writeReadout(readout, cells[i].dataset.label ?? '');
-  });
+  };
+
+  grid.addEventListener('mouseover', event => activateCell(event.target));
+  grid.addEventListener('click', event => activateCell(event.target));
+  grid.addEventListener('focusin', event => activateCell(event.target));
 
   grid.addEventListener('mouseleave', () => {
     clear();
     writeReadout(readout, HEAT_IDLE);
+  });
+  grid.addEventListener('focusout', event => {
+    if (!grid.contains(event.relatedTarget)) {
+      clear();
+      writeReadout(readout, HEAT_IDLE);
+    }
   });
 }

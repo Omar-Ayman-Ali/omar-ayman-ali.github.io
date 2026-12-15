@@ -205,28 +205,49 @@ function renderCodeforces(state) {
   if (!cf) return;
 
   const target = state.config.targets;
-  $('[data-cf-target]').textContent = `Target: ${target.nextRank} ${target.nextRating}`;
+  $('[data-cf-target]').textContent = `Target: ${target.nextRank} ${fmt(target.nextRating)}`;
+  const targetTag = $('[data-cf-target-tag]');
 
   const best = cf.contests.length ? Math.min(...cf.contests.map(c => c.rank)) : 0;
+  const pctToTarget = Math.min(100, Math.round((cf.rating / target.nextRating) * 100));
   const stats = [
-    { value: fmt(cf.rating), label: `Current rating · ${cf.rank}` },
-    { value: fmt(cf.maxRating), label: `Peak rating · ${cf.maxRank}` },
-    { value: fmt(cf.contests.length), label: 'Rated rounds' },
-    { value: fmt(target.nextRating), label: `Next target · ${target.nextRank}` },
+    { value: fmt(solvedCount(state)), label: 'Problems solved' },
+    { value: fmt(cf.rating), label: 'Current rating', sub: `${cf.rank} · peak ${fmt(cf.maxRating)}` },
+    best
+      ? { value: fmt(best), label: 'Best contest rank' }
+      : { value: fmt(cf.contests.length), label: 'Rated rounds' },
+    { value: `${pctToTarget}%`, label: `To ${target.nextRank} (${fmt(target.nextRating)})` },
   ];
-  if (best) stats[2] = { value: fmt(best), label: 'Best contest rank' };
 
   keepCounts($('[data-cf-stats]'), root => root.replaceChildren(
     ...stats.map(s =>
       el('div', { class: 'kv', 'data-reveal': '', 'data-box': '' }, [
         el('div', { class: 'kv__value', 'data-count': '', text: s.value }),
         el('div', { class: 'kv__label', text: s.label }),
+        s.sub ? el('div', { class: 'kv__sub', text: s.sub }) : null,
       ]),
     ),
   ));
 
-  // Rating trajectory — one bar per rated round, scaled against the next target.
-  const ceiling = Math.max(target.nextRating, cf.maxRating * 1.1);
+  // Rating trajectory — zero-based linear scale against the next target.
+  const step = 400;
+  const ceiling = Math.max(target.nextRating, Math.ceil((cf.maxRating * 1.1) / step) * step);
+  const ticks = [];
+  for (let v = ceiling; v >= 0; v -= step) ticks.push(v);
+
+  $('[data-cf-axis]').replaceChildren(
+    ...ticks.map(v => el('span', { text: fmt(v) })),
+  );
+  $('[data-cf-grid]').replaceChildren(
+    ...ticks.slice(0, -1).map(v =>
+      el('div', { class: 'chart-grid__line', style: `bottom: ${(v / ceiling) * 100}%` }),
+    ),
+  );
+
+  const targetLine = $('[data-cf-target-line]');
+  targetLine.style.bottom = `${(target.nextRating / ceiling) * 100}%`;
+  if (targetTag) targetTag.textContent = `${target.nextRank} ${fmt(target.nextRating)}`;
+
   const bars = $('[data-cf-bars]');
   const labels = $('[data-cf-bar-labels]');
   const columns = `repeat(${Math.max(1, cf.contests.length)}, 1fr)`;
@@ -234,28 +255,38 @@ function renderCodeforces(state) {
   labels.style.gridTemplateColumns = columns;
 
   bars.replaceChildren(
-    ...cf.contests.map((c, i) =>
-      el('div', { class: 'bar' }, [
-        el('div', { class: 'bar__value', text: fmt(c.newRating) }),
+    ...cf.contests.map((c, i) => {
+      const delta = i > 0 ? c.newRating - cf.contests[i - 1].newRating : 0;
+      const deltaLabel = delta > 0 ? `+${delta}` : delta < 0 ? String(delta) : '';
+      return el('div', { class: 'bar' }, [
+        el('div', { class: 'bar__value' }, [
+          fmt(c.newRating),
+          deltaLabel ? el('span', { class: 'bar__delta', text: `(${deltaLabel})` }) : null,
+        ]),
         el('div', {
           class: 'bar__fill',
           'data-grow': '',
-          style: `height: calc(${(c.newRating / ceiling) * 100}% - 28px); ` +
+          style: `height: ${(c.newRating / ceiling) * 100}%; ` +
                  `background: ${i === cf.contests.length - 1 ? 'var(--color-accent)' : 'var(--color-text)'}`,
           title: `${c.name} — rank ${fmt(c.rank)}, ${c.oldRating} → ${c.newRating}`,
         }),
-      ]),
-    ),
+      ]);
+    }),
   );
 
   labels.replaceChildren(
-    ...cf.contests.map(c =>
-      el('span', {
-        // "Codeforces Round 1114 (Div. 3)" → "Round 1114"
-        text: (c.name.match(/Round\s+#?\d+/i) || [c.name])[0].replace('#', ''),
+    ...cf.contests.map(c => {
+      const when = c.at
+        ? new Date(c.at * 1000).toLocaleDateString('en', { month: 'short', year: 'numeric' })
+        : '';
+      return el('span', {
+        class: 'bar-label',
         title: c.name,
-      }),
-    ),
+      }, [
+        el('span', { text: (c.name.match(/Round\s+#?\d+/i) || [c.name])[0].replace('#', '') }),
+        when ? el('span', { class: 'bar-label__date', text: when }) : null,
+      ]);
+    }),
   );
 }
 
@@ -463,6 +494,12 @@ function renderMarquee() {
 function paintCalendar(box, calendar) {
   const months = box.querySelector('[data-heat-months]');
   const grid = box.querySelector('[data-heat]');
+  const heading = box.querySelector('[data-heat-heading]');
+  if (heading) {
+    const base = heading.dataset.base ?? heading.textContent.replace(/\s*\([\d,]+\)$/, '');
+    heading.dataset.base = base;
+    heading.textContent = `${base} (${fmt(calendar.total)})`;
+  }
 
   months.replaceChildren(
     ...calendar.months.map(m => el('span', { style: `grid-column: ${m.col} / span 3`, text: m.name })),
@@ -477,6 +514,7 @@ function paintCalendar(box, calendar) {
       cell.style.background = `var(--h${c.level})`;
       cell.dataset.label = c.label;
       cell.title = c.label;
+      cell.setAttribute('aria-label', c.label);
     });
     return;
   }
@@ -488,6 +526,8 @@ function paintCalendar(box, calendar) {
         style: `background: var(--h${c.level}); --i: ${i}`,
         'data-label': c.label,
         title: c.label,
+        'aria-label': c.label,
+        ...(c.count > 0 ? { tabindex: '0', role: 'button' } : {}),
       }),
     ),
   );
