@@ -151,6 +151,14 @@ html:not(.no-motion) [data-reveal] { opacity: 0; }
 .section--tight { padding: 64px 0; }
 .section--head { padding: 96px 0 64px; }
 
+@media (max-width: 767px) {
+  .section { padding: 36px 0; }
+  .section--tight { padding: 32px 0; }
+  .section--head { padding: 36px 0 28px; }
+  .section-head { margin-bottom: 20px; gap: 16px; }
+  .eyebrow { margin-bottom: 12px; }
+}
+
 .eyebrow {
   display: block;
   font-size: 13px;
@@ -778,6 +786,12 @@ html.no-motion .intro { display: none; }
 .kv__label { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 10px; color: var(--color-neutral-800); font-weight: 600; }
 .kv__sub { font-size: 12px; color: var(--color-neutral-700); margin-top: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
 
+@media (max-width: 767px) {
+  .kv { padding: 14px 12px 14px 0; }
+  .kv__value { font-size: 32px; }
+  .cf-grid { gap: 28px; }
+}
+
 .chart { margin: 0; }
 .chart figcaption {
   display: flex;
@@ -793,11 +807,11 @@ html.no-motion .intro { display: none; }
   margin-bottom: 16px;
 }
 .chart figcaption i, .chart figcaption svg { width: 16px; height: 16px; }
-.chart__target-badge { color: var(--color-accent-700); }
+.chart__target-badge { color: var(--color-accent-700); font-weight: 700; }
 
 .chart-plot {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 46px minmax(0, 1fr);
   gap: 0 12px;
   align-items: stretch;
 }
@@ -807,16 +821,16 @@ html.no-motion .intro { display: none; }
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-end;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--color-neutral-700);
+  color: var(--color-neutral-800);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 .chart-area {
   position: relative;
   height: 196px;
-  border-left: 2px solid var(--color-divider);
+  border-left: 2px solid var(--color-text);
   border-bottom: 2px solid var(--color-text);
   padding-inline: 12px;
 }
@@ -829,7 +843,7 @@ html.no-motion .intro { display: none; }
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid var(--color-neutral-200);
+  border-top: 1px solid var(--color-neutral-300);
 }
 .chart-target-line {
   position: absolute;
@@ -843,12 +857,12 @@ html.no-motion .intro { display: none; }
   position: absolute;
   right: 4px;
   top: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent-700);
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
   padding: 2px 6px;
 }
 
@@ -868,11 +882,11 @@ html.no-motion .intro { display: none; }
   gap: 6px;
   flex-wrap: wrap;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
-.bar__delta { font-size: 11px; font-weight: 700; color: var(--color-accent-700); }
+.bar__delta { font-size: 13px; font-weight: 700; color: var(--color-accent-700); }
 .bar__fill { transform-origin: bottom; min-height: 4px; }
 
 .bar-labels {
@@ -880,14 +894,14 @@ html.no-motion .intro { display: none; }
   gap: 16px;
   margin-top: 10px;
   padding-inline: 12px;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-neutral-800);
-  font-weight: 600;
+  color: var(--color-text);
+  font-weight: 700;
 }
 .bar-label { display: flex; flex-direction: column; gap: 2px; }
-.bar-label__date { font-size: 11px; font-weight: 400; color: var(--color-neutral-700); }
+.bar-label__date { font-size: 12px; font-weight: 500; color: var(--color-neutral-800); }
 
 /* ------------------------------------------------------------- heatmap --- */
 
@@ -895,31 +909,35 @@ html.no-motion .intro { display: none; }
   --heat-cell: 13px;
   --heat-gap: 3px;
   margin-top: 48px;
-  border: 2px solid var(--color-divider);
+  background: var(--color-neutral-100);
+  border: 2px solid var(--color-text);
   padding: 24px;
 }
 
 @media (min-width: 1100px) {
   .heat-box { --heat-cell: 15px; --heat-gap: 3px; }
 }
+@media (max-width: 767px) {
+  .heat-box { margin-top: 28px; }
+}
 @media (max-width: 639px) {
   .heat-box { padding: 16px; }
 }
 
 .heat-box--cf {
-  --h0: var(--color-neutral-300);
-  --h1: oklch(0.78 0.14 150);
-  --h2: oklch(0.66 0.16 150);
-  --h3: oklch(0.52 0.17 150);
-  --h4: oklch(0.38 0.12 150);
+  --h0: #cecac9;
+  --h1: oklch(0.70 0.16 150);
+  --h2: oklch(0.57 0.17 150);
+  --h3: oklch(0.44 0.17 150);
+  --h4: oklch(0.32 0.13 150);
 }
 
 .heat-box--gh {
-  --h0: var(--color-neutral-300);
-  --h1: oklch(0.78 0.11 300);
-  --h2: oklch(0.65 0.16 300);
-  --h3: oklch(0.50 0.20 300);
-  --h4: oklch(0.36 0.17 300);
+  --h0: #cecac9;
+  --h1: oklch(0.70 0.13 300);
+  --h2: oklch(0.57 0.17 300);
+  --h3: oklch(0.45 0.19 300);
+  --h4: oklch(0.32 0.16 300);
 }
 
 .heat-box__head {
@@ -932,7 +950,7 @@ html.no-motion .intro { display: none; }
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
 }
 .heat-box__head i, .heat-box__head svg { width: 16px; height: 16px; }
 .heat-box__title { display: flex; align-items: center; gap: 8px; }
@@ -942,14 +960,14 @@ html.no-motion .intro { display: none; }
   min-width: 190px;
   text-align: center;
   font-weight: 700;
-  color: var(--color-neutral-800);
+  color: var(--color-text);
 }
 
-.heat-legend { display: flex; align-items: center; gap: 4px; color: var(--color-neutral-800); }
+.heat-legend { display: flex; align-items: center; gap: 5px; color: var(--color-text); }
 .heat-legend span[data-swatch] {
-  width: 12px;
-  height: 12px;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 14%, transparent);
+  width: 14px;
+  height: 14px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 22%, transparent);
 }
 .heat-legend span[data-swatch]:first-of-type { margin-left: 6px; }
 .heat-legend span[data-swatch]:last-of-type { margin-right: 6px; }
@@ -962,9 +980,9 @@ html.no-motion .intro { display: none; }
   grid-template-columns: repeat(53, var(--heat-cell));
   column-gap: var(--heat-gap);
   font-size: 12px;
-  font-weight: 600;
-  color: var(--color-neutral-800);
-  height: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  height: 18px;
 }
 .heat-months span { grid-row: 1; white-space: nowrap; }
 
@@ -972,9 +990,9 @@ html.no-motion .intro { display: none; }
   display: grid;
   grid-template-rows: repeat(7, var(--heat-cell));
   row-gap: var(--heat-gap);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--color-neutral-800);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
   line-height: var(--heat-cell);
 }
 

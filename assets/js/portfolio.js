@@ -205,7 +205,9 @@ function renderCodeforces(state) {
   if (!cf) return;
 
   const target = state.config.targets;
-  $('[data-cf-target]').textContent = `Target: ${target.nextRank} ${fmt(target.nextRating)}`;
+  $('[data-cf-target]').textContent = cf.contests.length
+    ? `${fmt(cf.contests.length)} rated rounds · peak ${fmt(cf.maxRating)}`
+    : `Target: ${target.nextRank} ${fmt(target.nextRating)}`;
   const targetTag = $('[data-cf-target-tag]');
 
   const best = cf.contests.length ? Math.min(...cf.contests.map(c => c.rank)) : 0;
@@ -246,7 +248,7 @@ function renderCodeforces(state) {
 
   const targetLine = $('[data-cf-target-line]');
   targetLine.style.bottom = `${(target.nextRating / ceiling) * 100}%`;
-  if (targetTag) targetTag.textContent = `${target.nextRank} ${fmt(target.nextRating)}`;
+  if (targetTag) targetTag.textContent = `Target: ${target.nextRank} ${fmt(target.nextRating)}`;
 
   const bars = $('[data-cf-bars]');
   const labels = $('[data-cf-bar-labels]');

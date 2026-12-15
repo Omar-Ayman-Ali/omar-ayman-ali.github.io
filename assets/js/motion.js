@@ -439,7 +439,7 @@ export function boxHover(selector) {
   });
 }
 
-const HEAT_IDLE = 'Select or hover a day';
+const HEAT_IDLE = 'Tap or hover a day';
 
 function writeReadout(readout, text) {
   if (!readout || readout.textContent === text) return;
