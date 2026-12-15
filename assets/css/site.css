@@ -236,8 +236,8 @@ html[data-fast-scroll] body { pointer-events: none; }
 }
 
 .nav-links { display: contents; }
-.nav-toggle { display: none; }
-.nav-toggle__close { display: none; }
+.nav .nav-toggle { display: none; }
+.nav .nav-toggle .nav-toggle__close { display: none; }
 
 @media (max-width: 859px) {
   .nav {
@@ -251,14 +251,14 @@ html[data-fast-scroll] body { pointer-events: none; }
     min-height: 38px;
   }
   .nav-cta { order: 2; }
-  .nav-toggle {
+  .nav .nav-toggle {
     display: inline-flex;
     order: 3;
     border-color: var(--color-divider);
   }
   .nav-toggle svg { width: 16px; height: 16px; }
-  .nav[data-open] .nav-toggle__open { display: none; }
-  .nav[data-open] .nav-toggle__close { display: block; }
+  .nav[data-open] .nav-toggle .nav-toggle__open { display: none; }
+  .nav[data-open] .nav-toggle .nav-toggle__close { display: block; }
   .nav-links {
     display: none;
     order: 4;
@@ -396,7 +396,7 @@ html.no-motion .intro { display: none; }
 
 @media (min-width: 960px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   }
 }
 
@@ -477,12 +477,12 @@ html.no-motion .intro { display: none; }
   background: #1e1e1e;
   color: #d4d4d4;
   font-family: Consolas, 'Cascadia Code', ui-monospace, Menlo, monospace;
-  font-size: 13.5px;
-  line-height: 22px;
+  font-size: 12.5px;
+  line-height: 21px;
   overflow-x: auto;
 }
 
-.code-figure .ln { display: flex; gap: 16px; }
+.code-figure .ln { display: flex; gap: 12px; }
 .code-figure .ln > .no {
   color: #858585;
   width: 20px;
@@ -1220,7 +1220,7 @@ html:not(.no-motion) .poster__eternal { --rule: 0; }
 .legend__pct { font-size: 13px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums; width: 44px; text-align: right; }
 
 .mode-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { padding: 6px 12px; font-size: 13px; white-space: nowrap; height: auto; }
+.chip { padding: 6px 10px; font-size: 13px; white-space: nowrap; height: auto; }
 
 .tag-bars { display: flex; flex-direction: column; border-top: 2px solid var(--color-divider); }
 
