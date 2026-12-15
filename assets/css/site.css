@@ -344,24 +344,30 @@ html.no-motion .intro { display: none; }
 
 .hero__inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  gap: 56px;
-  align-items: end;
-  padding: 120px 0 96px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding-block: clamp(32px, 4.5vw, 56px) clamp(44px, 5.5vw, 72px);
+}
+
+@media (min-width: 960px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
 }
 
 .display {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
-  font-size: clamp(44px, 6.6vw, 92px);
-  line-height: 1.02;
+  font-size: clamp(36px, 4.9vw, 72px);
+  line-height: 1.03;
   letter-spacing: -0.025em;
-  margin: 0 0 0 -0.05em;
+  margin: 0;
 }
 
 .display--archive {
-  font-size: clamp(44px, 7vw, 100px);
-  line-height: 1;
+  font-size: clamp(36px, 5.2vw, 76px);
+  line-height: 1.02;
   letter-spacing: -0.03em;
 }
 
@@ -377,25 +383,29 @@ html.no-motion .intro { display: none; }
 
 .caret {
   display: inline-block;
-  width: 0.2em;
-  height: 0.2em;
+  width: 0.09em;
+  height: 0.78em;
+  vertical-align: -0.06em;
   background: var(--color-text);
   margin-left: 0.08em;
 }
 
 .lead {
-  font-size: 18px;
-  line-height: 28px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.55;
   max-width: 52ch;
-  margin: 36px 0 0;
+  margin: 24px 0 0;
 }
 
 .cta-row {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 32px;
+  margin-top: 24px;
 }
+
+.cta-row .btn { min-height: 44px; padding: 10px 18px; }
+.cta-row .btn-secondary { border: 2px solid var(--color-text); }
 
 /* ---------------------------------------------------------- code panel --- */
 
@@ -1110,8 +1120,8 @@ html:not(.no-motion) .poster__eternal { --rule: 0; }
     calc(100% / 6) 100%;
   border-bottom: 2px solid var(--color-text);
 }
-.archive-header__inner { padding: 104px 0 72px; }
-.archive-header .lead { max-width: 60ch; margin-top: 32px; }
+.archive-header__inner { padding-block: clamp(44px, 5.5vw, 72px) clamp(40px, 5vw, 64px); }
+.archive-header .lead { max-width: 60ch; margin-top: 24px; }
 
 .split {
   display: grid;
