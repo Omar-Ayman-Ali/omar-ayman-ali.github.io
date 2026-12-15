@@ -235,6 +235,50 @@ html[data-fast-scroll] body { pointer-events: none; }
   text-decoration: none;
 }
 
+.nav-links { display: contents; }
+.nav-toggle { display: none; }
+.nav-toggle__close { display: none; }
+
+@media (max-width: 859px) {
+  .nav {
+    padding: 10px 14px;
+    gap: 8px 10px;
+    border-radius: 14px;
+  }
+  .nav .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .nav-cta { order: 2; }
+  .nav-toggle {
+    display: inline-flex;
+    order: 3;
+    border-color: var(--color-divider);
+  }
+  .nav-toggle svg { width: 16px; height: 16px; }
+  .nav[data-open] .nav-toggle__open { display: none; }
+  .nav[data-open] .nav-toggle__close { display: block; }
+  .nav-links {
+    display: none;
+    order: 4;
+    flex: 1 0 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    padding-top: 10px;
+    margin-top: 2px;
+    border-top: 1px solid var(--color-divider);
+  }
+  .nav[data-open] .nav-links { display: grid; }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-weight: 600;
+  }
+}
+
 .mark {
   width: 12px;
   height: 12px;

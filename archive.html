@@ -89,14 +89,21 @@
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<nav class="nav" data-nav>
+<nav class="nav" data-nav aria-label="Primary">
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
-  <a href="#difficulty">Difficulty</a>
-  <a href="#index">Index</a>
-  <a class="btn btn-primary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
+  <div class="nav-links" id="nav-menu" data-nav-menu>
+    <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+    <a href="#difficulty">Difficulty</a>
+    <a href="#index">Index</a>
+  </div>
+  <a class="btn btn-primary btn-inline nav-cta" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
     <span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
   </a>
+  <button type="button" class="btn btn-secondary btn-inline nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+    <i data-lucide="menu" class="nav-toggle__open"></i>
+    <i data-lucide="x" class="nav-toggle__close"></i>
+    <span class="nav-toggle__text">Menu</span>
+  </button>
 </nav>
 
 <header class="archive-header">

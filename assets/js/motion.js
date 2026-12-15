@@ -112,6 +112,51 @@ function scrollState(nav) {
   window.addEventListener('scroll', update, { passive: true });
 }
 
+function initNav(nav) {
+  const toggle = nav?.querySelector('[data-nav-toggle]');
+  const menu = nav?.querySelector('[data-nav-menu]');
+  if (!nav || !toggle || !menu || nav.dataset.navBound) return;
+  nav.dataset.navBound = '1';
+
+  const setOpen = (open, { returnFocus = false } = {}) => {
+    const isOpen = Boolean(open);
+    nav.toggleAttribute('data-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const label = toggle.querySelector('.nav-toggle__text');
+    if (label) label.textContent = isOpen ? 'Close' : 'Menu';
+
+    if (isOpen && window.gsap && !reducedMotion()) {
+      window.gsap.fromTo(
+        menu.querySelectorAll('a'),
+        { opacity: 0, y: -6 },
+        { opacity: 1, y: 0, duration: 0.22, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' },
+      );
+    }
+    if (!isOpen && returnFocus) toggle.focus();
+  };
+
+  toggle.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
+
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('click', event => {
+    if (nav.hasAttribute('data-open') && !nav.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+      setOpen(false, { returnFocus: true });
+    }
+  });
+
+  const mq = window.matchMedia('(min-width: 860px)');
+  mq.addEventListener('change', event => {
+    if (event.matches && nav.hasAttribute('data-open')) setOpen(false);
+  });
+}
+
 /**
  * Boot Lenis + ScrollTrigger and run every shared scroll effect.
  * Returns a handle with the Lenis instance, the GSAP context and a `destroy()`.
@@ -121,6 +166,7 @@ export function startMotion({ navSelector = '[data-nav]', onContext } = {}) {
 
   const nav = document.querySelector(navSelector);
   scrollState(nav);
+  initNav(nav);
 
   if (reducedMotion() || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
     document.documentElement.classList.add('no-motion');
