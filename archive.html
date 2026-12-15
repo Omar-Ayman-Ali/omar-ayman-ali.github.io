@@ -191,6 +191,7 @@
         </button>
         <button type="button" class="btn btn-ghost" data-clear hidden>Clear filters ×</button>
       </div>
+      <p class="filters__summary" data-filter-summary></p>
       <div class="filters__body" id="archive-filters" data-filters-body>
         <div class="filters__row">
           <span class="filters__legend">Source</span>
@@ -211,7 +212,7 @@
     </div>
 
     <div class="table-scroll" data-reveal>
-      <div class="table-min">
+      <div class="table-min" data-table-min>
         <div class="row row--head" data-heads role="row"></div>
         <div data-rows></div>
         <div class="empty" data-empty hidden>

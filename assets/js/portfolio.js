@@ -441,8 +441,8 @@ function renderProjects(state, gh) {
             }),
           ]),
           el('div', {}, [
-            el('div', { class: 'k', text: 'Stars' }),
-            el('div', { class: 'v', text: fmt(r.stars) }),
+            el('div', { class: 'k', text: r.stars > 0 ? 'Stars' : 'Repo size' }),
+            el('div', { class: 'v', text: r.stars > 0 ? fmt(r.stars) : `${fmt(r.size)} KB` }),
           ]),
           el('div', {}, [
             el('div', { class: 'k', text: 'License' }),

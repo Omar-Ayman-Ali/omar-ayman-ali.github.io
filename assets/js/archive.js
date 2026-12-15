@@ -58,7 +58,7 @@ const RATING_COLORS = [
   [1200, 'oklch(0.50 0.20 302)'],
   [1300, 'oklch(0.54 0.20 338)'],
   [1400, 'oklch(0.60 0.17 48)'],
-  [1500, 'var(--color-accent)'],
+  [1500, 'oklch(0.48 0.20 22)'],
 ];
 
 function ratingColor(r) {
@@ -254,7 +254,7 @@ function renderDonut() {
     .sort((a, b) => a - b)
     .map(r => ({
       key: `r${r}`,
-      label: `${r} rating`,
+      label: String(r),
       count: byRating[r],
       color: ratingColor(r),
     }));
@@ -487,6 +487,16 @@ function renderControls() {
     badge.textContent = String(activeCount);
   }
 
+  const summary = $('[data-filter-summary]');
+  if (summary) {
+    const sourceLabel = state.source === 'all' ? 'All sources' : SOURCES[state.source].label;
+    const bandLabel = BANDS.find(b => b.id === state.band)?.label || 'Any rating';
+    const sortLabel = SORTS.find(s => s.key === state.sortKey && s.dir === state.sortDir)?.label
+      || `${HEADS.find(h => h.key === state.sortKey)?.label || 'Sort'} ${state.sortDir > 0 ? '↑' : '↓'}`;
+    const parts = [sourceLabel, bandLabel, ...(state.tag ? [`Tag: ${state.tag}`] : []), sortLabel];
+    summary.textContent = parts.join(' · ');
+  }
+
   $('[data-clear]').hidden = !hasFilters();
 }
 
@@ -526,6 +536,8 @@ function renderRows(list) {
   state.page = Math.min(state.page, pages - 1);
   const start = state.page * PAGE_SIZE;
   const rows = list.slice(start, start + PAGE_SIZE);
+  // Auto-hide empty Tags column on desktop when no visible row on this page has tags.
+  $('[data-table-min]')?.toggleAttribute('data-no-tags', rows.length > 0 && rows.every(p => p.tags.length === 0));
   // Linear scale against 250 ms reference so bar length matches runtime proportionally.
   const msScale = ms => Math.max(3, Math.min(100, Math.round((ms / RUNTIME_SCALE_MS) * 100)));
 
