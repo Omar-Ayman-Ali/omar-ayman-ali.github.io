@@ -23,7 +23,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   text-wrap: pretty;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Lenis drives scrolling; the native smooth-scroll would fight it.
@@ -64,6 +64,40 @@ img { max-width: 100%; display: block; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.search:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+main:focus { outline: none; }
 
 /* Elements the motion layer fades in start hidden only when motion will run. */
 html:not(.no-motion) [data-reveal] { opacity: 0; }
