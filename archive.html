@@ -176,27 +176,36 @@
       <span class="index-count"><strong data-match-count>0</strong> of <span data-total>0</span> indexed</span>
     </div>
 
-    <div class="filters" data-reveal>
-      <div class="filters__row">
+    <div class="filters" data-reveal data-filters>
+      <div class="filters__bar">
         <label class="search">
           <i data-lucide="search"></i>
           <span class="visually-hidden">Search problems</span>
           <input type="search" data-search placeholder="Search by name, contest or tag" autocomplete="off">
         </label>
+        <button type="button" class="btn btn-secondary btn-inline filters__toggle" data-filters-toggle aria-expanded="false" aria-controls="archive-filters">
+          <i data-lucide="sliders-horizontal"></i>
+          <span>Filters</span>
+          <span class="filters__badge" data-filter-badge hidden>0</span>
+        </button>
         <button type="button" class="btn btn-ghost" data-clear hidden>Clear filters ×</button>
       </div>
-      <div class="filters__row">
-        <span class="filters__legend">Source</span>
-        <div class="mode-row" data-source-opts></div>
-      </div>
-      <div class="filters__row">
-        <span class="filters__legend">Rating</span>
-        <div class="mode-row" data-band-opts></div>
-        <button type="button" class="tag tag-accent" data-tag-chip hidden style="border: 0; cursor: pointer; font: inherit; font-size: 13px"></button>
-      </div>
-      <div class="filters__row">
-        <span class="filters__legend">Sort</span>
-        <div class="mode-row" data-sort-opts></div>
+      <div class="filters__body" id="archive-filters" data-filters-body>
+        <div class="filters__row">
+          <span class="filters__legend">Source</span>
+          <div class="mode-row" data-source-opts></div>
+        </div>
+        <div class="filters__row">
+          <span class="filters__legend">Rating</span>
+          <div class="filters__controls">
+            <div class="mode-row" data-band-opts></div>
+            <button type="button" class="tag tag-accent" data-tag-chip hidden style="border: 0; cursor: pointer; font: inherit; font-size: 13px"></button>
+          </div>
+        </div>
+        <div class="filters__row">
+          <span class="filters__legend">Sort</span>
+          <div class="mode-row" data-sort-opts></div>
+        </div>
       </div>
     </div>
 

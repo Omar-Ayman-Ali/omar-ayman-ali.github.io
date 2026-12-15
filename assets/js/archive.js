@@ -454,6 +454,17 @@ function renderControls() {
     chipEl.onclick = () => update({ tag: null });
   }
 
+  const badge = $('[data-filter-badge]');
+  if (badge) {
+    const activeCount =
+      (state.source !== 'all' ? 1 : 0) +
+      (state.band !== 'all' ? 1 : 0) +
+      (state.tag ? 1 : 0) +
+      (state.sortKey !== 'n' || state.sortDir !== 1 ? 1 : 0);
+    badge.hidden = activeCount === 0;
+    badge.textContent = String(activeCount);
+  }
+
   $('[data-clear]').hidden = !hasFilters();
 }
 
@@ -624,6 +635,21 @@ function bind() {
 
   $('[data-clear]').addEventListener('click', resetFilters);
   $('[data-reset]').addEventListener('click', resetFilters);
+
+  const filters = $('[data-filters]');
+  const toggle = $('[data-filters-toggle]');
+  const body = $('[data-filters-body]');
+  if (filters && toggle && body) {
+    toggle.addEventListener('click', () => {
+      const open = !filters.hasAttribute('data-open');
+      filters.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open && window.gsap && !document.documentElement.classList.contains('no-motion')) {
+        window.gsap.fromTo(body, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+      window.ScrollTrigger?.refresh();
+    });
+  }
 }
 
 /* ---------------------------------------------------------- page motion -- */
