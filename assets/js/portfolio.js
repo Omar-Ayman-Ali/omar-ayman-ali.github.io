@@ -418,6 +418,7 @@ function renderProjects(state, gh) {
           href: r.url,
           target: '_blank',
           rel: 'noopener',
+          'aria-label': `View ${r.name} repository on GitHub`,
         }, ['View repository', icon('arrow-up-right')]),
       ]);
     }),
