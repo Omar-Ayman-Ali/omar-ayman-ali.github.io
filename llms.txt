@@ -1,14 +1,20 @@
 # Omar Ayman Ali (Itz_Arslan) — C++ systems & competitive programming
+
 > Second-year Artificial Intelligence student at National Ain Shams University, Cairo.
 > Focused on C++ system architecture, data structures and competitive programming.
 
 ## Canonical pages
-- Portfolio: https://omar-ayman-ali.github.io/
-- Solved problems archive (every accepted Codeforces solution, live): https://omar-ayman-ali.github.io/archive.html
-- Codeforces: https://codeforces.com/profile/Itz_Arslan
-- GitHub: https://github.com/Omar-Ayman-Ali
-- Solutions repository: https://github.com/Omar-Ayman-Ali/codeforces-solutions
-- LinkedIn: https://www.linkedin.com/in/omar-ayman-el-sayed/
+- [Portfolio](https://omar-ayman-ali.github.io/): Main portfolio with live Codeforces, GitHub and project data
+- [Solved Problems Archive](https://omar-ayman-ali.github.io/archive.html): Searchable index of every accepted Codeforces C++ solution, synced daily
+- [Codeforces Profile (Itz_Arslan)](https://codeforces.com/profile/Itz_Arslan): Competitive programming ratings, submissions and contest history
+- [GitHub Profile (Omar-Ayman-Ali)](https://github.com/Omar-Ayman-Ali): Open-source repositories and C++ projects
+- [Solutions Repository](https://github.com/Omar-Ayman-Ali/codeforces-solutions): C++20 solutions for Codeforces rounds, Assiut Newcomers, acmASCIS and IEEE CodeRefine
+- [LinkedIn Profile](https://www.linkedin.com/in/omar-ayman-el-sayed/): Education, experience and contact
+
+## Featured projects
+- [codeforces-solutions](https://github.com/Omar-Ayman-Ali/codeforces-solutions): Personal archive of accepted Codeforces C++ solutions
+- [hospital-management-system-cpp](https://github.com/Omar-Ayman-Ali/hospital-management-system-cpp): Hospital Management System built in C++ with authentication and appointment scheduling
+- [ecommerce-summer-training](https://github.com/Omar-Ayman-Ali/ecommerce-summer-training): E-commerce summer training repository
 
 ## Core competencies
 - C++20: templates, STL internals, memory layout, fast I/O
