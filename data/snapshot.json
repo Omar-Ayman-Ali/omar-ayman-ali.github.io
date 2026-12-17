@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:31:06.283Z",
+  "generatedAt": "2026-12-17T05:44:07.692Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5037,7 +5037,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1797347887,
+    "lastOnlineAt": 1797454261,
     "contests": [
       {
         "contestId": 2227,
@@ -14993,10 +14993,24 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 10,
+    "publicRepos": 11,
     "followers": 0,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
+      {
+        "name": "vencord-message-manager",
+        "description": "Discrub-inspired Vencord userplugin for safe rate-limited mass deletion, closed-DM discovery, background jobs, and offline Discord-style HTML/ZIP exports.",
+        "url": "https://github.com/Omar-Ayman-Ali/vencord-message-manager",
+        "homepage": "",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "size": 119,
+        "topics": [],
+        "license": "",
+        "createdAt": "2026-12-17T00:54:22Z",
+        "pushedAt": "2026-12-17T00:54:32Z"
+      },
       {
         "name": "Car-renting-system",
         "description": "Car Renting Management System (Hibernate ORM & PostgreSQL)",
@@ -15037,7 +15051,7 @@
         "topics": [],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-15T22:56:48Z"
+        "pushedAt": "2026-12-16T06:31:07Z"
       },
       {
         "name": "java-project-roadmap",
@@ -15148,46 +15162,51 @@
       {
         "name": "Python",
         "bytes": 684875,
-        "share": 0.38476037132500823
+        "share": 0.2972265223053885
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 509652,
+        "share": 0.22118210118048676
       },
       {
         "name": "JavaScript",
         "bytes": 344545,
-        "share": 0.19356417176590615
+        "share": 0.1495278877571967
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.13633789586989692
+        "share": 0.10532071821298236
+      },
+      {
+        "name": "CSS",
+        "bytes": 203339,
+        "share": 0.08824638630269084
       },
       {
         "name": "HTML",
         "bytes": 191082,
-        "share": 0.1073491969680967
-      },
-      {
-        "name": "CSS",
-        "bytes": 188776,
-        "share": 0.10605369426136121
+        "share": 0.0829270134479405
       },
       {
         "name": "Java",
         "bytes": 86180,
-        "share": 0.04841562153792913
+        "share": 0.03740095884983155
       },
       {
         "name": "QML",
         "bytes": 40476,
-        "share": 0.022739274743202826
+        "share": 0.017566038644764234
       },
       {
         "name": "Shell",
         "bytes": 1388,
-        "share": 0.0007797735285988122
+        "share": 0.000602373298718568
       }
     ],
     "contributions": {
-      "total": 87,
+      "total": 89,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15209,7 +15228,8 @@
         "2026-10-10": 7,
         "2026-10-11": 2,
         "2026-12-07": 2,
-        "2026-12-09": 2
+        "2026-12-09": 2,
+        "2026-12-17": 2
       },
       "source": "github-graphql"
     }
