@@ -1,4 +1,5 @@
 /* Modernist — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
+/* Archivo font (400..800) is loaded via <link rel="stylesheet"> in HTML <head> to avoid a CSS @import waterfall. */
 
 :root {
   --color-bg: #f3f2f2;

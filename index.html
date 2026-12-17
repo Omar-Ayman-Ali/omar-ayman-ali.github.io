@@ -9,30 +9,21 @@
 <meta name="theme-color" content="#f3f2f2">
 <link rel="canonical" href="https://omar-ayman-ali.github.io/">
 
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://omar-ayman-ali.github.io/">
 <meta property="og:site_name" content="Omar Ayman Ali">
 <meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omar-ayman-ali.github.io/">
 <meta property="og:title" content="Omar Ayman Ali — C++ systems &amp; competitive programming">
 <meta property="og:description" content="Algorithms over abstractions. Efficiency over bloat. Live Codeforces and GitHub data.">
 <meta property="og:image" content="https://omar-ayman-ali.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Omar Ayman Ali — C++ systems &amp; competitive programming portfolio">
+<meta property="og:image:alt" content="Omar Ayman Ali — AI student, C++ systems &amp; competitive programming portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Omar Ayman Ali — C++ systems &amp; competitive programming">
 <meta name="twitter:description" content="Algorithms over abstractions. Efficiency over bloat. Live Codeforces and GitHub data.">
 <meta name="twitter:image" content="https://omar-ayman-ali.github.io/assets/img/og-card.png">
-<meta name="twitter:image:alt" content="Omar Ayman Ali — C++ systems &amp; competitive programming portfolio">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="dns-prefetch" href="https://codeforces.com">
-<link rel="dns-prefetch" href="https://api.github.com">
-
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+<meta name="twitter:image:alt" content="Omar Ayman Ali — AI student, C++ systems &amp; competitive programming portfolio">
 
 <script type="application/ld+json">
 {
@@ -77,9 +68,9 @@
       },
       "knowsAbout": [
         "C++20",
+        "Competitive Programming",
         "Data Structures",
         "Algorithms",
-        "Competitive Programming",
         "Segment Trees",
         "Dynamic Programming",
         "Graph Algorithms",
@@ -87,19 +78,33 @@
       ],
       "sameAs": [
         "https://github.com/Omar-Ayman-Ali",
-        "https://www.linkedin.com/in/omar-ayman-el-sayed/",
-        "https://codeforces.com/profile/Itz_Arslan"
+        "https://codeforces.com/profile/Itz_Arslan",
+        "https://www.linkedin.com/in/omar-ayman-el-sayed/"
       ]
     }
   ]
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://codeforces.com">
+<link rel="dns-prefetch" href="https://api.github.com">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+
+<link rel="preload" href="data/snapshot.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="assets/js/motion.js">
+<link rel="modulepreload" href="assets/js/data.js">
+<link rel="modulepreload" href="assets/js/icons.js">
+
 <!-- The intro plays once per browser session (tab): a refresh skips it. Runs
      before first paint so the panel never flashes. -->
 <script>try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played')}catch(e){}</script>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 
@@ -111,6 +116,8 @@
 </head>
 
 <body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- Compile-sequence preloader. Removed outright when motion is off. -->
 <div class="intro" data-intro aria-hidden="true">
@@ -130,32 +137,42 @@
   </div>
 </div>
 
-<nav class="nav" data-nav>
+<nav class="nav" data-nav aria-label="Primary">
   <span class="nav-brand"><span class="mark"></span>Omar Ali</span>
-  <a href="#about">About</a>
-  <a href="#work">Capabilities</a>
-  <a href="#codeforces">Codeforces</a>
-  <a href="#github">GitHub</a>
-  <a href="archive.html">Archive</a>
-  <a href="#projects">Projects</a>
-  <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
+  <div class="nav-links" id="nav-menu" data-nav-menu>
+    <a href="#hero" aria-current="page">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#work">Capabilities</a>
+    <a href="#codeforces">Codeforces</a>
+    <a href="#github">GitHub</a>
+    <a href="archive.html">Archive</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <a class="btn btn-primary btn-inline nav-cta" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
+  <button type="button" class="btn btn-secondary btn-inline nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+    <i data-lucide="menu" class="nav-toggle__open"></i>
+    <i data-lucide="x" class="nav-toggle__close"></i>
+    <span class="nav-toggle__text">Menu</span>
+  </button>
 </nav>
 
 <section id="hero" class="hero">
   <div class="shell hero__inner">
     <div>
-      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · C++ systems · Cairo</span>
+      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i><span>Omar Ayman Ali · AI student · <span class="nowrap">C++ systems</span> · Cairo</span></span>
       <h1 class="display">
         <span class="line-mask"><span data-line>Algorithms over</span></span>
         <span class="line-mask"><span data-line>abstractions.</span></span>
         <span class="line-mask"><span data-line class="accent">Efficiency over bloat.<span class="caret" data-cursor></span></span></span>
       </h1>
-      <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University, focused on C++ system architecture and competitive problem-solving.</p>
+      <p class="lead" data-hero-sub>Second-year Artificial Intelligence student at National Ain Shams University, focused on C++ system architecture and competitive problem-solving.</p>
       <div class="cta-row" data-hero-cta>
-        <a class="btn btn-primary btn-inline" data-magnet data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-solved-cta>Codeforces</span>
+        <a class="btn btn-primary btn-inline" data-magnet href="#projects">
+          <i data-lucide="folder-git-2"></i>Selected projects <i data-lucide="arrow-down-right"></i>
         </a>
-        <a class="btn btn-ghost btn-inline" href="#projects">Selected projects <i data-lucide="arrow-down-right"></i></a>
+        <a class="btn btn-secondary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
+          <i data-lucide="trophy"></i><span data-cf-solved-cta>Codeforces</span> <i data-lucide="arrow-up-right"></i>
+        </a>
       </div>
     </div>
 
@@ -164,7 +181,7 @@
         <span class="btn-inline"><i data-lucide="file-code-2"></i>segment_tree.cpp</span>
         <span style="color: var(--color-accent-700)">C++20 · -O3</span>
       </figcaption>
-      <pre><div class="ln"><span class="no">1</span><code><span class="t-cmt">// point update · O(log N)</span></code></div><div class="ln"><span class="no">2</span><code><span class="t-key">template</span>&lt;<span class="t-key">typename</span> <span class="t-typ">T</span>&gt;</code></div><div class="ln"><span class="no">3</span><code><span class="t-key">class</span> <span class="t-typ">SegmentTree</span> {</code></div><div class="ln"><span class="no">4</span><code>  <span class="t-key">int</span> <span class="t-var">n</span>; <span class="t-typ">std</span>::<span class="t-typ">vector</span>&lt;<span class="t-typ">T</span>&gt; <span class="t-var">tree</span>;</code></div><div class="ln"><span class="no">5</span><code><span class="t-key">public</span>:</code></div><div class="ln"><span class="no">6</span><code>  <span class="t-key">void</span> <span class="t-fn">update</span>(<span class="t-key">int</span> <span class="t-var">node</span>, <span class="t-key">int</span> <span class="t-var">l</span>, <span class="t-key">int</span> <span class="t-var">r</span>, <span class="t-key">int</span> <span class="t-var">idx</span>, <span class="t-typ">T</span> <span class="t-var">val</span>) {</code></div><div class="ln"><span class="no">7</span><code>    <span class="t-ctl">if</span> (<span class="t-var">l</span> == <span class="t-var">r</span>) { <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">val</span>; <span class="t-ctl">return</span>; }</code></div><div class="ln"><span class="no">8</span><code>    <span class="t-key">int</span> <span class="t-var">mid</span> = (<span class="t-var">l</span> + <span class="t-var">r</span>) &gt;&gt; <span class="t-num">1</span>;</code></div><div class="ln"><span class="no">9</span><code>    <span class="t-ctl">if</span> (<span class="t-var">idx</span> &lt;= <span class="t-var">mid</span>) <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>, <span class="t-var">l</span>, <span class="t-var">mid</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">10</span><code>    <span class="t-ctl">else</span> <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>, <span class="t-var">mid</span> + <span class="t-num">1</span>, <span class="t-var">r</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>] + <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>];</code></div><div class="ln"><span class="no">12</span><code>  }</code></div><div class="ln"><span class="no">13</span><code>};</code></div></pre>
+      <pre><div class="ln"><span class="no">1</span><code><span class="t-cmt">// point update · O(log N)</span></code></div><div class="ln"><span class="no">2</span><code><span class="t-key">template</span>&lt;<span class="t-key">typename</span> <span class="t-typ">T</span>&gt;</code></div><div class="ln"><span class="no">3</span><code><span class="t-key">class</span> <span class="t-typ">SegmentTree</span> {</code></div><div class="ln"><span class="no">4</span><code>  <span class="t-key">int</span> <span class="t-var">n</span>; <span class="t-typ">std</span>::<span class="t-typ">vector</span>&lt;<span class="t-typ">T</span>&gt; <span class="t-var">st</span>;</code></div><div class="ln"><span class="no">5</span><code><span class="t-key">public</span>:</code></div><div class="ln"><span class="no">6</span><code>  <span class="t-key">void</span> <span class="t-fn">update</span>(<span class="t-key">int</span> <span class="t-var">v</span>, <span class="t-key">int</span> <span class="t-var">l</span>, <span class="t-key">int</span> <span class="t-var">r</span>,</code></div><div class="ln"><span class="no">7</span><code>              <span class="t-key">int</span> <span class="t-var">i</span>, <span class="t-typ">T</span> <span class="t-var">val</span>) {</code></div><div class="ln"><span class="no">8</span><code>    <span class="t-ctl">if</span> (<span class="t-var">l</span> == <span class="t-var">r</span>) { <span class="t-var">st</span>[<span class="t-var">v</span>] = <span class="t-var">val</span>; <span class="t-ctl">return</span>; }</code></div><div class="ln"><span class="no">9</span><code>    <span class="t-key">int</span> <span class="t-var">m</span> = (<span class="t-var">l</span> + <span class="t-var">r</span>) &gt;&gt; <span class="t-num">1</span>;</code></div><div class="ln"><span class="no">10</span><code>    <span class="t-ctl">if</span> (<span class="t-var">i</span> &lt;= <span class="t-var">m</span>) <span class="t-fn">update</span>(<span class="t-var">v</span>*<span class="t-num">2</span>,<span class="t-var">l</span>,<span class="t-var">m</span>,<span class="t-var">i</span>,<span class="t-var">val</span>);</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-ctl">else</span> <span class="t-fn">update</span>(<span class="t-var">v</span>*<span class="t-num">2</span>+<span class="t-num">1</span>, <span class="t-var">m</span>+<span class="t-num">1</span>, <span class="t-var">r</span>, <span class="t-var">i</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">12</span><code>    <span class="t-var">st</span>[<span class="t-var">v</span>] = <span class="t-var">st</span>[<span class="t-var">v</span>*<span class="t-num">2</span>] + <span class="t-var">st</span>[<span class="t-var">v</span>*<span class="t-num">2</span>+<span class="t-num">1</span>];</code></div><div class="ln"><span class="no">13</span><code>  }</code></div><div class="ln"><span class="no">14</span><code>};</code></div></pre>
       <div class="code-figure__metrics">
         <div><div class="k">Latency</div><div class="v" style="color: oklch(0.47 0.13 160)">0.04 ms</div></div>
         <div><div class="k">Memory</div><div class="v" style="color: oklch(0.50 0.16 50)">3.8 MB</div></div>
@@ -178,7 +195,7 @@
   <div class="marquee__track" data-marquee></div>
 </div>
 
-<main class="shell">
+<main id="main-content" class="shell" tabindex="-1">
 
   <section aria-label="At a glance" class="stat-grid" data-stats></section>
 
@@ -239,24 +256,32 @@
       <figure class="chart" data-chart data-reveal>
         <figcaption>
           <span class="btn-inline"><i data-lucide="trending-up"></i>Rating trajectory</span>
-          <span style="color: var(--color-accent-700)" data-cf-target>Target</span>
+          <span class="chart__target-badge" data-cf-target>Target</span>
         </figcaption>
-        <div class="bars" data-cf-bars></div>
-        <div class="bar-labels" data-cf-bar-labels></div>
+        <div class="chart-plot" data-cf-plot>
+          <div class="chart-axis" data-cf-axis aria-hidden="true"></div>
+          <div class="chart-area">
+            <div class="chart-grid" data-cf-grid aria-hidden="true"></div>
+            <div class="chart-target-line" data-cf-target-line aria-hidden="true"><span data-cf-target-tag></span></div>
+            <div class="bars" data-cf-bars></div>
+          </div>
+          <span></span>
+          <div class="bar-labels" data-cf-bar-labels></div>
+        </div>
       </figure>
     </div>
 
     <div class="heat-box heat-box--cf" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i><span data-heat-heading>Problems solved · last 12 months</span></span>
+        <span class="heat-readout" data-heat-readout>Tap or hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
       <div class="heat-scroll">
         <div class="heat-layout">
           <span></span>
           <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+          <div class="heat-days"><span>Sun</span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
           <div class="heat-grid" data-heat></div>
         </div>
       </div>
@@ -285,15 +310,15 @@
 
     <div class="heat-box heat-box--gh" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i><span data-heat-heading>Contributions · last 12 months</span></span>
+        <span class="heat-readout" data-heat-readout>Tap or hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
       <div class="heat-scroll">
         <div class="heat-layout">
           <span></span>
           <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+          <div class="heat-days"><span>Sun</span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
           <div class="heat-grid" data-heat></div>
         </div>
       </div>
