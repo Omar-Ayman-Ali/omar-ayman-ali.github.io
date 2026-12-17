@@ -944,13 +944,13 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   text-transform: uppercase;
   transition: background 0.2s, color 0.2s;
 }
-.project__link:hover { background: var(--color-accent-600); color: #ffffff; }
+.project__link:hover { background: var(--color-accent); color: var(--color-bg); }
 .project__link i, .project__link svg { width: 18px; height: 18px; }
 
 
 /* ----------------------------------------------------------- manifesto --- */
 
-.poster { background: var(--color-accent-600); color: #ffffff; }
+.poster { background: var(--color-accent); color: var(--color-bg); }
 .poster__inner { padding-block: 128px; }
 
 .poster h2 {
@@ -991,17 +991,17 @@ html:not(.no-motion) .poster__eternal { --rule: 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #ffffff;
+  color: var(--color-bg);
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-bg);
   padding: 14px 20px;
   transition: background 0.2s, color 0.2s;
 }
-.poster__back:hover { background: #ffffff; color: var(--color-accent-700); }
+.poster__back:hover { background: var(--color-bg); color: var(--color-accent); }
 
 /* ------------------------------------------------------------- contact --- */
 
@@ -1196,7 +1196,7 @@ html:not(.no-motion) .poster__eternal { --rule: 0; }
 }
 
 .index-count { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-.index-count strong { font-size: 20px; letter-spacing: 0; color: var(--color-accent-700); font-variant-numeric: tabular-nums; }
+.index-count strong { font-size: 20px; letter-spacing: 0; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 
 /* --------------------------------------------------------------- table --- */
 

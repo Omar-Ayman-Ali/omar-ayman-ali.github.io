@@ -11,13 +11,10 @@
  * takes over.
  */
 
-import { drawIcons } from './icons.js';
-export { drawIcons };
-
 export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Wait for the GSAP/Lenis globals the CDN tags provide. */
+/** Wait for the GSAP/Lenis/Lucide globals the CDN tags provide. */
 export function waitForLibs(timeout = 8000) {
   const ready = () => window.gsap && window.ScrollTrigger && window.Lenis;
   if (ready()) return Promise.resolve(true);
@@ -33,6 +30,12 @@ export function waitForLibs(timeout = 8000) {
       requestAnimationFrame(tick);
     };
     tick();
+  });
+}
+
+export function drawIcons() {
+  window.lucide?.createIcons({
+    attrs: { 'stroke-width': 2, 'stroke-linecap': 'square', 'stroke-linejoin': 'miter' },
   });
 }
 
@@ -86,9 +89,10 @@ function scrollState(nav) {
  * Returns a handle with the Lenis instance, the GSAP context and a `destroy()`.
  */
 export function startMotion({ navSelector = '[data-nav]', onContext } = {}) {
+  drawIcons();
+
   const nav = document.querySelector(navSelector);
   scrollState(nav);
-  drawIcons();
 
   if (reducedMotion() || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
     document.documentElement.classList.add('no-motion');
@@ -204,15 +208,11 @@ export function revealBatch({ gsap = window.gsap, ScrollTrigger = window.ScrollT
   if (!fresh.length) return;
 
   const cutoff = window.innerHeight * 0.9;
-  const measurements = fresh.map(el => ({
-    el,
-    inView: el.getBoundingClientRect().top < cutoff,
-  }));
   const shown = [];
   const later = [];
-  for (const { el, inView } of measurements) {
+  for (const el of fresh) {
     el.dataset.revealed = '1';
-    (inView ? shown : later).push(el);
+    (el.getBoundingClientRect().top < cutoff ? shown : later).push(el);
   }
 
   if (shown.length) {
@@ -240,33 +240,21 @@ export function countUp(gsap = window.gsap) {
   if (!gsap) return;
 
   const cutoff = window.innerHeight * 0.95;
-  const items = [];
 
-  // Read pass: parse text and measure positions before mutating the DOM.
-  for (const el of gsap.utils.toArray('[data-count]')) {
-    if (el.dataset.counted) continue;
+  gsap.utils.toArray('[data-count]').forEach(el => {
+    if (el.dataset.counted) return;
 
     const match = el.textContent.trim().match(/^([\d,]+)(.*)$/s);
-    if (!match) continue;
+    if (!match) return;
     const target = Number(match[1].replace(/,/g, ''));
-    if (!Number.isFinite(target)) continue;
+    if (!Number.isFinite(target)) return;
 
-    items.push({
-      el,
-      target,
-      suffix: match[2],
-      inView: el.getBoundingClientRect().top < cutoff,
-    });
-  }
-
-  // Write pass: initialise display text before ScrollTrigger measures triggers.
-  for (const item of items) {
-    item.el.dataset.counted = 'pending';
-    item.el.textContent = `0${item.suffix}`;
-  }
-
-  for (const { el, target, suffix, inView } of items) {
+    // 'pending' until the count actually plays; keepCounts relies on it.
+    el.dataset.counted = 'pending';
+    const suffix = match[2];
     const value = { n: 0 };
+    el.textContent = `0${suffix}`;
+
     const tween = {
       n: target,
       duration: 1.8,
@@ -277,9 +265,9 @@ export function countUp(gsap = window.gsap) {
       },
     };
 
-    if (inView) gsap.to(value, tween);
+    if (el.getBoundingClientRect().top < cutoff) gsap.to(value, tween);
     else gsap.to(value, { ...tween, scrollTrigger: { trigger: el, start: 'top 95%', once: true } });
-  }
+  });
 }
 
 const parseCount = text => {
