@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:29:36.533Z",
+  "generatedAt": "2026-12-17T22:46:30.184Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14993,10 +14993,153 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 11,
+    "publicRepos": 12,
     "followers": 0,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
+      {
+        "name": "Omar-Ayman-Ali",
+        "description": "GitHub profile README for Omar Ayman Ali — AI student at National Ain Shams University focused on C++20 systems & competitive programming.",
+        "url": "https://github.com/Omar-Ayman-Ali/Omar-Ayman-Ali",
+        "homepage": "https://omar-ayman-ali.github.io/",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "size": 0,
+        "topics": [
+          "artificial-intelligence",
+          "competitive-programming",
+          "cpp",
+          "profile-readme"
+        ],
+        "license": "",
+        "createdAt": "2026-12-17T22:04:08Z",
+        "pushedAt": "2026-12-17T22:04:13Z"
+      },
+      {
+        "name": "Apple-Ultra-Website",
+        "description": "Interactive 3D product showcase for the Apple Watch Ultra built with Three.js, Lenis smooth scrolling, and GSAP ScrollTrigger.",
+        "url": "https://github.com/Omar-Ayman-Ali/Apple-Ultra-Website",
+        "homepage": "",
+        "language": "JavaScript",
+        "stars": 0,
+        "forks": 0,
+        "size": 19323,
+        "topics": [
+          "gsap",
+          "javascript",
+          "lenis",
+          "scrolltrigger",
+          "threejs",
+          "webgl"
+        ],
+        "license": "",
+        "createdAt": "2026-09-10T23:47:35Z",
+        "pushedAt": "2026-09-30T08:00:50Z"
+      },
+      {
+        "name": "portfolio-prestige",
+        "description": "Interactive creative-developer portfolio design study built with Vite, Three.js, GSAP, and Lenis.",
+        "url": "https://github.com/Omar-Ayman-Ali/portfolio-prestige",
+        "homepage": "https://portfolio-prestige.vercel.app",
+        "language": "HTML",
+        "stars": 0,
+        "forks": 0,
+        "size": 37,
+        "topics": [
+          "gsap",
+          "lenis",
+          "portfolio",
+          "threejs",
+          "vite",
+          "webgl"
+        ],
+        "license": "",
+        "createdAt": "2026-09-08T18:42:25Z",
+        "pushedAt": "2026-09-30T20:52:24Z"
+      },
+      {
+        "name": "java-project-roadmap",
+        "description": "Structured, curriculum-aligned project roadmap for mastering Java and Object-Oriented Programming from CLI fundamentals to design patterns.",
+        "url": "https://github.com/Omar-Ayman-Ali/java-project-roadmap",
+        "homepage": "",
+        "language": "Java",
+        "stars": 0,
+        "forks": 0,
+        "size": 132,
+        "topics": [
+          "design-patterns",
+          "java",
+          "learning-path",
+          "oop",
+          "roadmap"
+        ],
+        "license": "",
+        "createdAt": "2026-10-10T16:40:09Z",
+        "pushedAt": "2026-10-11T11:25:29Z"
+      },
+      {
+        "name": "ecommerce-summer-training",
+        "description": "Hardware Market — client-side PC hardware e-commerce storefront with browsing, filtering, cart, checkout, and admin views.",
+        "url": "https://github.com/Omar-Ayman-Ali/ecommerce-summer-training",
+        "homepage": "",
+        "language": "HTML",
+        "stars": 0,
+        "forks": 1,
+        "size": 162,
+        "topics": [
+          "css3",
+          "ecommerce",
+          "frontend",
+          "html5",
+          "javascript"
+        ],
+        "license": "",
+        "createdAt": "2026-08-11T13:02:23Z",
+        "pushedAt": "2026-09-30T20:54:22Z"
+      },
+      {
+        "name": "cf-dojo",
+        "description": "Local-first competitive programming training engine combining Codeforces submission analysis, daily problem planning, automated stress testing, and CS drills.",
+        "url": "https://github.com/Omar-Ayman-Ali/cf-dojo",
+        "homepage": "",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "size": 340,
+        "topics": [
+          "algorithms",
+          "cli",
+          "codeforces",
+          "competitive-programming",
+          "python",
+          "stress-testing"
+        ],
+        "license": "MIT",
+        "createdAt": "2026-10-10T17:02:14Z",
+        "pushedAt": "2026-10-10T17:12:17Z"
+      },
+      {
+        "name": "omarchy-phone-lock",
+        "description": "Omarchy shell plugin that automatically locks the screen when your Bluetooth phone disconnects",
+        "url": "https://github.com/Omar-Ayman-Ali/omarchy-phone-lock",
+        "homepage": "",
+        "language": "QML",
+        "stars": 0,
+        "forks": 0,
+        "size": 16,
+        "topics": [
+          "bluetooth",
+          "hyprland",
+          "linux",
+          "omarchy",
+          "qml",
+          "wayland"
+        ],
+        "license": "MIT",
+        "createdAt": "2026-12-07T19:04:55Z",
+        "pushedAt": "2026-12-07T19:05:10Z"
+      },
       {
         "name": "vencord-message-manager",
         "description": "Discrub-inspired Vencord userplugin for safe rate-limited mass deletion, closed-DM discovery, background jobs, and offline Discord-style HTML/ZIP exports.",
@@ -15006,7 +15149,13 @@
         "stars": 0,
         "forks": 0,
         "size": 130,
-        "topics": [],
+        "topics": [
+          "automation",
+          "discord",
+          "typescript",
+          "vencord",
+          "vencord-plugin"
+        ],
         "license": "",
         "createdAt": "2026-12-17T00:54:22Z",
         "pushedAt": "2026-12-17T20:13:51Z"
@@ -15020,94 +15169,17 @@
         "stars": 0,
         "forks": 0,
         "size": 44,
-        "topics": [],
+        "topics": [
+          "backend",
+          "database-management",
+          "hibernate",
+          "java",
+          "orm",
+          "postgresql"
+        ],
         "license": "",
         "createdAt": "2026-12-09T17:15:37Z",
         "pushedAt": "2026-12-17T16:34:39Z"
-      },
-      {
-        "name": "omarchy-phone-lock",
-        "description": "Omarchy shell plugin that automatically locks the screen when your Bluetooth phone disconnects",
-        "url": "https://github.com/Omar-Ayman-Ali/omarchy-phone-lock",
-        "homepage": "",
-        "language": "QML",
-        "stars": 0,
-        "forks": 0,
-        "size": 16,
-        "topics": [],
-        "license": "MIT",
-        "createdAt": "2026-12-07T19:04:55Z",
-        "pushedAt": "2026-12-07T19:05:10Z"
-      },
-      {
-        "name": "omar-ayman-ali.github.io",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/omar-ayman-ali.github.io",
-        "homepage": "https://omar-ayman-ali.github.io/",
-        "language": "JavaScript",
-        "stars": 1,
-        "forks": 0,
-        "size": 466,
-        "topics": [],
-        "license": "",
-        "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-17T21:29:15Z"
-      },
-      {
-        "name": "java-project-roadmap",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/java-project-roadmap",
-        "homepage": "",
-        "language": "Java",
-        "stars": 0,
-        "forks": 0,
-        "size": 132,
-        "topics": [],
-        "license": "",
-        "createdAt": "2026-10-10T16:40:09Z",
-        "pushedAt": "2026-10-11T11:25:29Z"
-      },
-      {
-        "name": "cf-dojo",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/cf-dojo",
-        "homepage": "",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "size": 340,
-        "topics": [],
-        "license": "MIT",
-        "createdAt": "2026-10-10T17:02:14Z",
-        "pushedAt": "2026-10-10T17:12:17Z"
-      },
-      {
-        "name": "ecommerce-summer-training",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/ecommerce-summer-training",
-        "homepage": "",
-        "language": "HTML",
-        "stars": 0,
-        "forks": 1,
-        "size": 162,
-        "topics": [],
-        "license": "",
-        "createdAt": "2026-08-11T13:02:23Z",
-        "pushedAt": "2026-09-30T20:54:22Z"
-      },
-      {
-        "name": "portfolio-prestige",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/portfolio-prestige",
-        "homepage": "https://portfolio-prestige.vercel.app",
-        "language": "HTML",
-        "stars": 0,
-        "forks": 0,
-        "size": 37,
-        "topics": [],
-        "license": "",
-        "createdAt": "2026-09-08T18:42:25Z",
-        "pushedAt": "2026-09-30T20:52:24Z"
       },
       {
         "name": "hospital-management-system-cpp",
@@ -15118,7 +15190,14 @@
         "stars": 0,
         "forks": 0,
         "size": 16,
-        "topics": [],
+        "topics": [
+          "cli",
+          "cpp",
+          "cpp20",
+          "data-structures",
+          "hospital-management-system",
+          "oop"
+        ],
         "license": "MIT",
         "createdAt": "2026-06-13T11:57:10Z",
         "pushedAt": "2026-09-30T20:47:17Z"
@@ -15127,35 +15206,46 @@
         "name": "codeforces-solutions",
         "description": "Personal archive of accepted Codeforces solutions, Assiut University Training Sheet exercises, and competitive programming problems in C++.",
         "url": "https://github.com/Omar-Ayman-Ali/codeforces-solutions",
-        "homepage": "",
+        "homepage": "https://omar-ayman-ali.github.io/archive.html",
         "language": "C++",
         "stars": 0,
         "forks": 0,
         "size": 381,
         "topics": [
+          "algorithms",
+          "assiut-sheet",
           "codeforces",
           "codeforces-solutions",
-          "codeforces-solutions-github",
-          "comptetive-programming",
-          "cpp"
+          "competitive-programming",
+          "cpp",
+          "cpp20",
+          "data-structures"
         ],
         "license": "MIT",
         "createdAt": "2026-08-31T16:51:48Z",
         "pushedAt": "2026-09-30T14:21:11Z"
       },
       {
-        "name": "Apple-Ultra-Website",
-        "description": "",
-        "url": "https://github.com/Omar-Ayman-Ali/Apple-Ultra-Website",
-        "homepage": "",
+        "name": "omar-ayman-ali.github.io",
+        "description": "Personal portfolio and live Codeforces/GitHub dashboard for Omar Ayman Ali — C++20 systems architecture & competitive programming.",
+        "url": "https://github.com/Omar-Ayman-Ali/omar-ayman-ali.github.io",
+        "homepage": "https://omar-ayman-ali.github.io/",
         "language": "JavaScript",
-        "stars": 0,
+        "stars": 1,
         "forks": 0,
-        "size": 19323,
-        "topics": [],
+        "size": 556,
+        "topics": [
+          "codeforces-api",
+          "competitive-programming",
+          "cpp",
+          "github-pages",
+          "gsap",
+          "javascript",
+          "portfolio"
+        ],
         "license": "",
-        "createdAt": "2026-09-10T23:47:35Z",
-        "pushedAt": "2026-09-30T08:00:50Z"
+        "createdAt": "2026-09-02T10:43:32Z",
+        "pushedAt": "2026-12-17T21:54:02Z"
       }
     ],
     "languages": [
@@ -15206,7 +15296,7 @@
       }
     ],
     "contributions": {
-      "total": 93,
+      "total": 95,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15229,7 +15319,7 @@
         "2026-10-11": 2,
         "2026-12-07": 2,
         "2026-12-09": 2,
-        "2026-12-17": 6
+        "2026-12-17": 8
       },
       "source": "github-graphql"
     }
