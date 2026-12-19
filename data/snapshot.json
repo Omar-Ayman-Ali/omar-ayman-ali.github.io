@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:52:24.152Z",
+  "generatedAt": "2026-12-19T19:48:15.384Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5037,7 +5037,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1797628418,
+    "lastOnlineAt": 1797696881,
     "contests": [
       {
         "contestId": 2227,
@@ -15233,7 +15233,7 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 565,
+        "size": 566,
         "topics": [
           "codeforces-api",
           "competitive-programming",
@@ -15245,7 +15245,7 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-19T10:42:56Z"
+        "pushedAt": "2026-12-19T15:52:25Z"
       }
     ],
     "languages": [
