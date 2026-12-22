@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:41:42.187Z",
+  "generatedAt": "2026-12-22T21:55:32.350Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -15233,7 +15233,7 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 567,
+        "size": 568,
         "topics": [
           "codeforces-api",
           "competitive-programming",
@@ -15245,54 +15245,54 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-19T22:58:57Z"
+        "pushedAt": "2026-12-22T16:41:43Z"
       }
     ],
     "languages": [
       {
         "name": "Python",
         "bytes": 684875,
-        "share": 0.30496574854480296
+        "share": 0.29361844243213603
       },
       {
         "name": "TypeScript",
         "bytes": 537967,
-        "share": 0.23954956575638184
+        "share": 0.2306362951193852
       },
       {
         "name": "JavaScript",
-        "bytes": 300317,
-        "share": 0.1337271746022699
+        "bytes": 344545,
+        "share": 0.14771274502322368
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.10806307397459372
+        "share": 0.10404221331821958
       },
       {
         "name": "CSS",
-        "bytes": 178012,
-        "share": 0.07926638120818758
+        "bytes": 203339,
+        "share": 0.08717514942976179
       },
       {
         "name": "HTML",
-        "bytes": 173847,
-        "share": 0.07741176198177531
+        "bytes": 191082,
+        "share": 0.08192034928536947
       },
       {
         "name": "Java",
         "bytes": 86180,
-        "share": 0.03837481030785343
+        "share": 0.03694694268122137
       },
       {
         "name": "QML",
         "bytes": 40476,
-        "share": 0.01802342564424084
+        "share": 0.01735280171693103
       },
       {
         "name": "Shell",
         "bytes": 1388,
-        "share": 0.0006180579798944136
+        "share": 0.0005950609937518596
       }
     ],
     "contributions": {
