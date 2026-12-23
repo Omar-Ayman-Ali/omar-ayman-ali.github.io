@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:15:46.718Z",
+  "generatedAt": "2026-12-23T21:55:02.093Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14993,10 +14993,24 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 12,
+    "publicRepos": 13,
     "followers": 0,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
+      {
+        "name": "omarchy-teach",
+        "description": "Omarchy shell teaching plugin: pen, vivid highlighter, fading laser, mouse spotlight, Hyprland zoom, and Miro-style infinite whiteboard with 30 shapes, lossless images, saved boards, and SVG/PNG export.",
+        "url": "https://github.com/Omar-Ayman-Ali/omarchy-teach",
+        "homepage": "",
+        "language": "QML",
+        "stars": 0,
+        "forks": 0,
+        "size": 236,
+        "topics": [],
+        "license": "MIT",
+        "createdAt": "2026-12-23T17:40:18Z",
+        "pushedAt": "2026-12-23T17:40:25Z"
+      },
       {
         "name": "Omar-Ayman-Ali",
         "description": "GitHub profile README for Omar Ayman Ali — AI student at National Ain Shams University focused on C++20 systems & competitive programming.",
@@ -15245,58 +15259,58 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-22T21:55:33Z"
+        "pushedAt": "2026-12-23T02:15:48Z"
       }
     ],
     "languages": [
       {
         "name": "Python",
-        "bytes": 684875,
-        "share": 0.29361844243213603
+        "bytes": 702020,
+        "share": 0.25732050481765767
       },
       {
         "name": "TypeScript",
         "bytes": 537967,
-        "share": 0.2306362951193852
+        "share": 0.19718802885279743
       },
       {
         "name": "JavaScript",
-        "bytes": 344545,
-        "share": 0.14771274502322368
+        "bytes": 470148,
+        "share": 0.17232945029915406
+      },
+      {
+        "name": "QML",
+        "bytes": 293387,
+        "share": 0.10753894610828486
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.10404221331821958
+        "share": 0.08895338416307058
       },
       {
         "name": "CSS",
         "bytes": 203339,
-        "share": 0.08717514942976179
+        "share": 0.0745324835889543
       },
       {
         "name": "HTML",
         "bytes": 191082,
-        "share": 0.08192034928536947
+        "share": 0.07003976624820898
       },
       {
         "name": "Java",
         "bytes": 86180,
-        "share": 0.03694694268122137
-      },
-      {
-        "name": "QML",
-        "bytes": 40476,
-        "share": 0.01735280171693103
+        "share": 0.03158867426168163
       },
       {
         "name": "Shell",
         "bytes": 1388,
-        "share": 0.0005950609937518596
+        "share": 0.0005087616601904631
       }
     ],
     "contributions": {
-      "total": 96,
+      "total": 99,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15320,7 +15334,8 @@
         "2026-12-07": 2,
         "2026-12-09": 2,
         "2026-12-17": 8,
-        "2026-12-18": 1
+        "2026-12-18": 1,
+        "2026-12-23": 3
       },
       "source": "github-graphql"
     }
