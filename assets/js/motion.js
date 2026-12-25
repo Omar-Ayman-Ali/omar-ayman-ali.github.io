@@ -11,11 +11,13 @@
  * takes over.
  */
 
+import { ICONS } from './icons.js';
+
 export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Wait for the GSAP/Lenis/Lucide globals the CDN tags provide. */
-export function waitForLibs(timeout = 8000) {
+/** Wait for the GSAP/Lenis globals the CDN tags provide. */
+export function waitForLibs(timeout = 2500) {
   const ready = () => window.gsap && window.ScrollTrigger && window.Lenis;
   if (ready()) return Promise.resolve(true);
 
@@ -33,9 +35,35 @@ export function waitForLibs(timeout = 8000) {
   });
 }
 
-export function drawIcons() {
-  window.lucide?.createIcons({
-    attrs: { 'stroke-width': 2, 'stroke-linecap': 'square', 'stroke-linejoin': 'miter' },
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+export function drawIcons(root = document) {
+  root.querySelectorAll('i[data-lucide]').forEach(placeholder => {
+    const name = placeholder.getAttribute('data-lucide');
+    const body = ICONS[name];
+    if (!body) {
+      console.warn(`[icons] unknown icon "${name}"`);
+      return;
+    }
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    for (const attr of placeholder.attributes) {
+      if (attr.name === 'data-lucide') continue;
+      svg.setAttribute(attr.name, attr.value);
+    }
+    const extraClass = placeholder.getAttribute('class');
+    svg.setAttribute('class', ['lucide', `lucide-${name}`, extraClass].filter(Boolean).join(' '));
+    svg.setAttribute('xmlns', SVG_NS);
+    svg.setAttribute('width', '24');
+    svg.setAttribute('height', '24');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'square');
+    svg.setAttribute('stroke-linejoin', 'miter');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = body;
+    placeholder.replaceWith(svg);
   });
 }
 
@@ -84,15 +112,59 @@ function scrollState(nav) {
   window.addEventListener('scroll', update, { passive: true });
 }
 
+function initNav(nav) {
+  const toggle = nav?.querySelector('[data-nav-toggle]');
+  const menu = nav?.querySelector('[data-nav-menu]');
+  if (!nav || !toggle || !menu || nav.dataset.navBound) return;
+  nav.dataset.navBound = '1';
+
+  const setOpen = (open, { returnFocus = false } = {}) => {
+    const isOpen = Boolean(open);
+    nav.toggleAttribute('data-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const label = toggle.querySelector('.nav-toggle__text');
+    if (label) label.textContent = isOpen ? 'Close' : 'Menu';
+
+    if (isOpen && window.gsap && !reducedMotion()) {
+      window.gsap.fromTo(
+        menu.querySelectorAll('a'),
+        { opacity: 0, y: -6 },
+        { opacity: 1, y: 0, duration: 0.22, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' },
+      );
+    }
+    if (!isOpen && returnFocus) toggle.focus();
+  };
+
+  toggle.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
+
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('click', event => {
+    if (nav.hasAttribute('data-open') && !nav.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+      setOpen(false, { returnFocus: true });
+    }
+  });
+
+  const mq = window.matchMedia('(min-width: 860px)');
+  mq.addEventListener('change', event => {
+    if (event.matches && nav.hasAttribute('data-open')) setOpen(false);
+  });
+}
+
 /**
  * Boot Lenis + ScrollTrigger and run every shared scroll effect.
  * Returns a handle with the Lenis instance, the GSAP context and a `destroy()`.
  */
 export function startMotion({ navSelector = '[data-nav]', onContext } = {}) {
-  drawIcons();
-
   const nav = document.querySelector(navSelector);
   scrollState(nav);
+  initNav(nav);
 
   if (reducedMotion() || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
     document.documentElement.classList.add('no-motion');
@@ -117,6 +189,7 @@ export function startMotion({ navSelector = '[data-nav]', onContext } = {}) {
     if (!target) return;
     event.preventDefault();
     lenis.scrollTo(target, { offset: -navHeight() });
+    if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     history.replaceState(null, '', link.hash);
   };
   document.addEventListener('click', onAnchor);
@@ -208,11 +281,15 @@ export function revealBatch({ gsap = window.gsap, ScrollTrigger = window.ScrollT
   if (!fresh.length) return;
 
   const cutoff = window.innerHeight * 0.9;
+  const measurements = fresh.map(el => ({
+    el,
+    inView: el.getBoundingClientRect().top < cutoff,
+  }));
   const shown = [];
   const later = [];
-  for (const el of fresh) {
+  for (const { el, inView } of measurements) {
     el.dataset.revealed = '1';
-    (el.getBoundingClientRect().top < cutoff ? shown : later).push(el);
+    (inView ? shown : later).push(el);
   }
 
   if (shown.length) {
@@ -240,21 +317,33 @@ export function countUp(gsap = window.gsap) {
   if (!gsap) return;
 
   const cutoff = window.innerHeight * 0.95;
+  const items = [];
 
-  gsap.utils.toArray('[data-count]').forEach(el => {
-    if (el.dataset.counted) return;
+  // Read pass: parse text and measure positions before mutating the DOM.
+  for (const el of gsap.utils.toArray('[data-count]')) {
+    if (el.dataset.counted) continue;
 
     const match = el.textContent.trim().match(/^([\d,]+)(.*)$/s);
-    if (!match) return;
+    if (!match) continue;
     const target = Number(match[1].replace(/,/g, ''));
-    if (!Number.isFinite(target)) return;
+    if (!Number.isFinite(target)) continue;
 
-    // 'pending' until the count actually plays; keepCounts relies on it.
-    el.dataset.counted = 'pending';
-    const suffix = match[2];
+    items.push({
+      el,
+      target,
+      suffix: match[2],
+      inView: el.getBoundingClientRect().top < cutoff,
+    });
+  }
+
+  // Write pass: initialise display text before ScrollTrigger measures triggers.
+  for (const item of items) {
+    item.el.dataset.counted = 'pending';
+    item.el.textContent = `0${item.suffix}`;
+  }
+
+  for (const { el, target, suffix, inView } of items) {
     const value = { n: 0 };
-    el.textContent = `0${suffix}`;
-
     const tween = {
       n: target,
       duration: 1.8,
@@ -265,9 +354,9 @@ export function countUp(gsap = window.gsap) {
       },
     };
 
-    if (el.getBoundingClientRect().top < cutoff) gsap.to(value, tween);
+    if (inView) gsap.to(value, tween);
     else gsap.to(value, { ...tween, scrollTrigger: { trigger: el, start: 'top 95%', once: true } });
-  });
+  }
 }
 
 const parseCount = text => {
@@ -365,7 +454,7 @@ export function boxHover(selector) {
   });
 }
 
-const HEAT_IDLE = 'Hover a day';
+const HEAT_IDLE = 'Tap or hover a day';
 
 function writeReadout(readout, text) {
   if (!readout || readout.textContent === text) return;
@@ -635,12 +724,12 @@ export function heatmapHover(root) {
     active = -1;
   };
 
-  grid.addEventListener('mouseover', event => {
+  const activateCell = cell => {
     if (cells[0] !== grid.firstElementChild) {
       cells = [...grid.children];
       active = -1;
     }
-    const i = cells.indexOf(event.target);
+    const i = cells.indexOf(cell);
     if (i < 0 || i === active) return;
     clear();
     active = i;
@@ -648,10 +737,20 @@ export function heatmapHover(root) {
     cells[i].style.outline = '2px solid var(--color-text)';
     ring(i).forEach(j => scale(cells[j], 1.3, 2));
     writeReadout(readout, cells[i].dataset.label ?? '');
-  });
+  };
+
+  grid.addEventListener('mouseover', event => activateCell(event.target));
+  grid.addEventListener('click', event => activateCell(event.target));
+  grid.addEventListener('focusin', event => activateCell(event.target));
 
   grid.addEventListener('mouseleave', () => {
     clear();
     writeReadout(readout, HEAT_IDLE);
+  });
+  grid.addEventListener('focusout', event => {
+    if (!grid.contains(event.relatedTarget)) {
+      clear();
+      writeReadout(readout, HEAT_IDLE);
+    }
   });
 }
