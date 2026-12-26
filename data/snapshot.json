@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T02:56:49.316Z",
+  "generatedAt": "2026-12-26T20:49:49.786Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14993,10 +14993,24 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 13,
+    "publicRepos": 14,
     "followers": 0,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
+      {
+        "name": "omarchy-savesync",
+        "description": "",
+        "url": "https://github.com/Omar-Ayman-Ali/omarchy-savesync",
+        "homepage": "",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "size": 1470,
+        "topics": [],
+        "license": "MIT",
+        "createdAt": "2026-12-26T19:11:56Z",
+        "pushedAt": "2026-12-26T19:25:28Z"
+      },
       {
         "name": "omarchy-teach",
         "description": "Omarchy shell teaching plugin: pen, vivid highlighter, fading laser, mouse spotlight, Hyprland zoom, and Miro-style infinite whiteboard with 30 shapes, lossless images, saved boards, and SVG/PNG export.",
@@ -15259,58 +15273,58 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-25T22:47:57Z"
+        "pushedAt": "2026-12-26T02:56:50Z"
       }
     ],
     "languages": [
       {
         "name": "Python",
-        "bytes": 735347,
-        "share": 0.2624389091404845
+        "bytes": 1096663,
+        "share": 0.3267410864187379
       },
       {
         "name": "TypeScript",
         "bytes": 537967,
-        "share": 0.19199571444988425
+        "share": 0.16028253167785286
       },
       {
         "name": "JavaScript",
-        "bytes": 477664,
-        "share": 0.1704741014727474
+        "bytes": 497235,
+        "share": 0.14814679086047502
       },
       {
         "name": "QML",
-        "bytes": 326325,
-        "share": 0.11646253676872091
+        "bytes": 491273,
+        "share": 0.14637046544671664
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.08661108204430162
+        "share": 0.07230496545818738
       },
       {
         "name": "CSS",
         "bytes": 203339,
-        "share": 0.07256990964227363
+        "share": 0.060583064962800554
       },
       {
         "name": "HTML",
         "bytes": 191082,
-        "share": 0.0681954936055795
+        "share": 0.05693119971683669
       },
       {
         "name": "Java",
         "bytes": 86180,
-        "share": 0.030756887822656457
+        "share": 0.02567657231762796
       },
       {
         "name": "Shell",
-        "bytes": 1388,
-        "share": 0.0004953650533516728
+        "bytes": 9946,
+        "share": 0.002963323140765
       }
     ],
     "contributions": {
-      "total": 102,
+      "total": 106,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15336,7 +15350,8 @@
         "2026-12-17": 8,
         "2026-12-18": 1,
         "2026-12-23": 3,
-        "2026-12-25": 3
+        "2026-12-25": 3,
+        "2026-12-26": 4
       },
       "source": "github-graphql"
     }
