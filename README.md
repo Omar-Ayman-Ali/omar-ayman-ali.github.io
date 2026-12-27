@@ -5,7 +5,7 @@ ScrollTrigger + Lenis, with every number pulled from a live API.
 
 | Page | File | What it shows |
 | --- | --- | --- |
-| Portfolio | `index.html` | Hero, capabilities, live Codeforces stats, live GitHub activity, repositories, contact |
+| Portfolio | `index.html` | Name in pixels, the featured plugins, a year of Codeforces solves, contact |
 | Problems archive | `archive.html` | All 256 accepted solutions — searchable, filterable, sortable |
 
 No framework and no build step: open `index.html` from any static host.

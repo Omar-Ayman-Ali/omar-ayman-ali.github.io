@@ -3,7 +3,7 @@
  * then hands the finished DOM to the shared GSAP/Lenis motion engine.
  */
 
-import { liveData, solvedCount } from './data.js';
+import { liveData, solvedCount, buildCalendar, solveTimes, daysFrom } from './data.js';
 import {
   startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts, reducedMotion,
 } from './motion.js';
@@ -43,6 +43,14 @@ const MARQUEE = [
 
 /* ------------------------------------------------------------- renderers -- */
 
+/** The last 12 months of solves, one square a day. */
+function renderYear(state) {
+  const { cells } = buildCalendar(daysFrom(solveTimes(state)), { unit: 'problems' });
+  $('[data-year-grid]').replaceChildren(
+    ...cells.map(c => el('span', { style: `background: var(--h${c.level})`, title: c.label })),
+  );
+}
+
 /** The live numbers, as a sentence. */
 function renderStats(state) {
   const cf = state.codeforces;
@@ -56,11 +64,10 @@ function renderStats(state) {
 }
 
 /**
- * One sheet per featured project: a looping recording of it at work, what it
- * is, and what it does. The sheets stick under one another as the page scrolls
- * (site.css), leaving each name showing as a tab. site.config.json picks them (featuredRepos, in
- * order) and describes them (projects); anything it leaves out falls back to
- * what GitHub says about the repository.
+ * The featured projects as a strip of slanted panes, one open at a time, with
+ * the open one's description beneath. site.config.json picks them
+ * (featuredRepos, in order) and describes them (projects); anything it leaves
+ * out falls back to what GitHub says about the repository.
  */
 function renderProjects(state) {
   const gh = state.github;
@@ -68,54 +75,140 @@ function renderProjects(state) {
 
   const details = state.config.projects ?? {};
   const byName = new Map(gh.repos.map(r => [r.name.toLowerCase(), r]));
-  const repos = (state.config.featuredRepos ?? [])
+  const projects = (state.config.featuredRepos ?? [])
     .map(name => byName.get(name.toLowerCase()))
-    .filter(Boolean);
+    .filter(Boolean)
+    .map(r => {
+      const p = details[r.name.toLowerCase()] ?? {};
+      return {
+        ...p,
+        id: p.page?.replace('.html', '') ?? r.name.toLowerCase(),
+        title: p.title ?? r.name,
+        kind: p.kind ?? r.language ?? 'Repository',
+        description: p.description ?? r.description ?? '',
+        url: r.url,
+      };
+    });
 
   // Live data repaints this section. If nothing shown here changed, keep the
   // nodes so the recordings do not restart.
-  const list = $('[data-projects]');
-  const key = JSON.stringify(repos.map(r => [r.name, r.url, r.description]));
-  if (list.dataset.key === key) return;
-  list.dataset.key = key;
+  const section = $('[data-projects]');
+  const key = JSON.stringify(projects.map(p => [p.title, p.url, p.description]));
+  if (!projects.length || section.dataset.key === key) return;
+  section.dataset.key = key;
 
-  list.replaceChildren(
-    ...repos.flatMap((r, i) => {
-      const p = details[r.name.toLowerCase()] ?? {};
-      const title = p.title ?? r.name;
-      const id = p.page?.replace('.html', '') ?? r.name.toLowerCase();
-
-      return [
-        // Marks where the sheet starts: once stuck, the sheet itself no longer
-        // says, so links aim at this instead.
-        el('span', { id, class: 'sheet-mark', style: `--i: ${i}` }),
-        el('article', { class: 'sheet', style: `--i: ${i}` }, [
-          el('header', { class: 'sheet__tab', 'data-tab': (i % 3) + 1 }, [
-            el('h2', {}, [el('a', { href: `#${id}`, text: title })]),
-            el('p', { text: p.kind ?? r.language ?? 'Repository' }),
-          ]),
-          el('div', { class: 'sheet__body' }, [
-            p.demo && el('figure', { class: 'sheet__demo', 'data-reveal': '' }, [
-              el('picture', {}, [
-                // A still frame for visitors who ask for less motion.
-                el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
-                // loading comes before src, or the browser starts fetching at once.
-                el('img', { loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
-              ]),
-            ]),
-            el('div', { class: 'sheet__copy', 'data-reveal': '' }, [
-              el('p', { class: 'sheet__lead', text: p.description ?? r.description ?? '' }),
-              p.does && el('ul', {}, p.does.map(t => el('li', { text: t }))),
-              el('div', { class: 'hero__links' }, [
-                p.page && el('a', { href: p.page, text: `Open ${title}` }),
-                el('a', { href: r.url, target: '_blank', rel: 'noopener', 'aria-label': `${title} on GitHub`, text: 'GitHub' }),
-              ]),
-            ]),
-          ]),
+  const panes = projects.map((p, i) =>
+    el('button', {
+      type: 'button',
+      class: 'pane',
+      role: 'tab',
+      id: `pane-${p.id}`,
+      'data-tab': (i % 3) + 1,
+      'aria-controls': `about-${p.id}`,
+      'aria-label': p.title,
+    }, [
+      el('span', { class: 'pane__shot' }, [
+        p.demo && el('picture', {}, [
+          // A still frame for visitors who ask for less motion.
+          el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
+          el('img', { decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
         ]),
-      ];
-    }),
+      ]),
+      el('span', { class: 'pane__name', text: p.title }),
+    ]),
   );
+
+  const texts = projects.map(p =>
+    el('article', { class: 'show__text', role: 'tabpanel', id: `about-${p.id}`, 'aria-labelledby': `pane-${p.id}` }, [
+      el('div', {}, [
+        el('h2', { text: p.title }),
+        el('p', { class: 'show__kind', text: p.kind }),
+      ]),
+      el('p', { class: 'show__lead', text: p.description }),
+      el('ul', {}, (p.does ?? []).map(t => el('li', { text: t }))),
+      el('div', { class: 'hero__links' }, [
+        p.page && el('a', { href: p.page, text: `Open ${p.title}` }),
+        el('a', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': `${p.title} on GitHub`, text: 'GitHub' }),
+      ]),
+    ]),
+  );
+
+  const strip = el('div', { class: 'show__strip', role: 'tablist', 'aria-label': 'Plugins', 'data-reveal': '' }, panes);
+  section.replaceChildren(strip, el('div', { class: 'show__texts' }, texts));
+  paneStrip(strip, panes, texts);
+}
+
+/** Opens whichever pane the pointer, a tap or the arrow keys land on. */
+let openPane = () => {};
+
+function paneStrip(strip, panes, texts) {
+  const moves = () => window.gsap && !reducedMotion();
+  let open = -1;
+
+  // Pixel widths, so the panes always fill the strip exactly: the open one
+  // fits its recording between its slanted sides and the rest share what's left.
+  const widths = () => {
+    const slant = parseFloat(getComputedStyle(panes[1] ?? panes[0]).marginLeft) * -1 + 10;
+    const full = $('.pane__shot', panes[0]).offsetWidth + slant * 2;
+    const total = strip.clientWidth + (panes.length - 1) * (slant - 10);
+    const shut = Math.max(slant * 2, (total - full) / Math.max(1, panes.length - 1));
+    return panes.map((_, i) => (i === open ? total - shut * (panes.length - 1) : shut));
+  };
+
+  const place = animate => {
+    const to = widths();
+    panes.forEach((pane, i) => {
+      const parts = [
+        [pane, { width: to[i] }],
+        [$('.pane__shot', pane), { opacity: i === open ? 1 : 0 }],
+        [$('.pane__name', pane), { opacity: i === open ? 0 : 1 }],
+      ];
+      for (const [node, vars] of parts) {
+        if (animate) window.gsap.to(node, { ...vars, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+        else if ('width' in vars) node.style.width = `${vars.width}px`;
+        else node.style.opacity = vars.opacity;
+      }
+    });
+  };
+
+  const show = index => {
+    if (index === open || !panes[index]) return;
+    const first = open < 0;
+    open = index;
+    panes.forEach((pane, i) => {
+      pane.setAttribute('aria-selected', String(i === open));
+      pane.tabIndex = i === open ? 0 : -1;
+      texts[i].classList.toggle('is-open', i === open);
+    });
+    place(!first && moves());
+    if (!first && moves()) {
+      window.gsap.fromTo(texts[open].children, { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.05, overwrite: 'auto' });
+    }
+  };
+
+  let waiting;
+  panes.forEach((pane, i) => {
+    pane.addEventListener('click', () => show(i));
+    pane.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      // A moment's pause, so crossing the strip does not flick through it.
+      clearTimeout(waiting);
+      waiting = setTimeout(() => show(i), 90);
+    });
+    pane.addEventListener('pointerleave', () => clearTimeout(waiting));
+  });
+  strip.addEventListener('keydown', event => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!by) return;
+    event.preventDefault();
+    show((open + by + panes.length) % panes.length);
+    panes[open].focus({ preventScroll: true });
+  });
+  new ResizeObserver(() => place(false)).observe(strip);
+
+  openPane = id => show(panes.findIndex(p => p.id === `pane-${id}`));
+  show(0);
 }
 
 function renderContacts(state) {
@@ -153,7 +246,7 @@ function renderFreshness(state) {
 
 /* ------------------------------------------------------------ page motion -- */
 
-/** The letters of the intro, as pixels. */
+/** The letters of the name, as pixels. */
 const GLYPHS = {
   O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
   M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
@@ -163,37 +256,132 @@ const GLYPHS = {
   I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
 };
 
-/** Where each pixel of the name goes, one line of it per entry of `lines`. */
-function namePixels(lines, width, height) {
+/** Where each pixel of the name goes to fill a box, in the box's own terms. */
+function namePixels({ width, height }) {
+  const lines = width / height > 3 ? ['OMAR ALI'] : ['OMAR', 'ALI'];
   const measure = line => [...line].reduce((w, c) => w + (GLYPHS[c]?.[0].length ?? 2) + 1, -1);
   const cols = Math.max(...lines.map(measure));
   const rows = lines.length * 9 - 2;
-  const unit = Math.floor(Math.min((width * 0.82) / cols, (height * 0.5) / rows));
-  const left = Math.round((width - cols * unit) / 2);
-  const top = Math.round((height - rows * unit) / 2);
+  const unit = Math.floor(Math.min(width / cols, height / rows) * 2) / 2;
+  const top = (height - rows * unit) / 2;
 
   const pixels = [];
   lines.forEach((line, l) => {
-    let col = 0;
+    let x = (width - measure(line) * unit) / 2;
     for (const letter of line) {
       const glyph = GLYPHS[letter];
       glyph?.forEach((row, r) => [...row].forEach((on, c) => {
         if (on !== '#') return;
-        // Four small squares to each pixel, for a finer grain in flight.
+        // Four small squares to each pixel, for a finer grain in motion.
         for (const [dx, dy] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5]]) {
-          pixels.push({ x: left + (col + c + dx) * unit, y: top + (l * 9 + r + dy) * unit });
+          pixels.push({ x: x + (c + dx) * unit, y: top + (l * 9 + r + dy) * unit });
         }
       }));
-      col += (glyph?.[0].length ?? 2) + 1;
+      x += ((glyph?.[0].length ?? 2) + 1) * unit;
     }
   });
   return { pixels, size: unit / 2 };
 }
 
+const themeColour = name => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+
+function fitCanvas(canvas, width, height) {
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  return ctx;
+}
+
 /**
- * The intro: pixels in the theme's colours rain in from all over, settle into
- * the name, and then the screen itself breaks into blocks that drop out to
- * uncover the page. Resolves as the page starts to show.
+ * The name at the top of the page. Its pixels scatter from the pointer and
+ * spring back, showing the theme's other colours while they are out of place.
+ * It only draws while something is moving, and takes on a new theme at once.
+ */
+function pixelName(box) {
+  const canvas = $('canvas', box);
+  const BLEED = 48; // matches .hero__name canvas in site.css
+  const REACH = 90;
+  let ctx;
+  let pixels = [];
+  let size = 0;
+  let colours = [];
+  let pointer = null;
+  let running = false;
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pixels.forEach((p, i) => {
+      const away = Math.abs(p.dx) + Math.abs(p.dy) > size;
+      ctx.fillStyle = colours[away ? 1 + (i % 2) : 0];
+      // A hairline between squares keeps them looking like pixels.
+      ctx.fillRect(BLEED + p.x + p.dx, BLEED + p.y + p.dy, size - 1, size - 1);
+    });
+  };
+
+  const step = () => {
+    let moving = false;
+    for (const p of pixels) {
+      let toX = 0;
+      let toY = 0;
+      if (pointer) {
+        const x = p.x + size / 2 - pointer.x;
+        const y = p.y + size / 2 - pointer.y;
+        const distance = Math.hypot(x, y) || 1;
+        if (distance < REACH) {
+          const push = (1 - distance / REACH) * BLEED * p.give;
+          toX = (x / distance) * push;
+          toY = (y / distance) * push;
+        }
+      }
+      p.dx += (toX - p.dx) * 0.16;
+      p.dy += (toY - p.dy) * 0.16;
+      if (Math.abs(toX - p.dx) + Math.abs(toY - p.dy) > 0.1) moving = true;
+      else { p.dx = toX; p.dy = toY; }
+    }
+    draw();
+    if (!moving) {
+      running = false;
+      window.gsap.ticker.remove(step);
+    }
+  };
+  const wake = () => {
+    if (running || !window.gsap || reducedMotion()) return;
+    running = true;
+    window.gsap.ticker.add(step);
+  };
+
+  const paint = () => {
+    colours = ['color-accent', 'tab-2', 'tab-3'].map(themeColour);
+    draw();
+  };
+  new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = box;
+    ctx = fitCanvas(canvas, width + BLEED * 2, height + BLEED * 2);
+    ({ pixels, size } = namePixels({ width, height }));
+    for (const p of pixels) Object.assign(p, { dx: 0, dy: 0, give: 0.5 + Math.random() * 0.5 });
+    paint();
+  }).observe(box);
+  new MutationObserver(() => ctx && paint())
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
+
+  window.addEventListener('pointermove', event => {
+    const rect = box.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const near = x > -REACH && y > -REACH && x < rect.width + REACH && y < rect.height + REACH;
+    if (!near && !pointer) return;
+    pointer = near ? { x, y } : null;
+    wake();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { pointer = null; wake(); });
+}
+
+/**
+ * The intro: pixels in the theme's colours fly in from all over and settle
+ * into the name, exactly where it sits on the page, and then the screen around
+ * it breaks into blocks that drop out. Resolves as the page starts to show.
  *
  * One canvas and two tweened numbers, so a frame is a few hundred rectangles
  * and no layout. It starts a frame after the heavy page setup so its first
@@ -209,35 +397,34 @@ function playIntro(gsap, lenis) {
   }
 
   lenis?.stop();
-  const canvas = $('[data-intro-canvas]', intro);
-  const ctx = canvas.getContext('2d');
   const width = window.innerWidth;
   const height = window.innerHeight;
-  const ratio = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  ctx.scale(ratio, ratio);
+  const ctx = fitCanvas($('[data-intro-canvas]', intro), width, height);
 
-  const css = getComputedStyle(document.documentElement);
-  const colour = name => css.getPropertyValue(`--${name}`).trim();
-  const back = colour('color-bg');
-  const settled = colour('color-accent');
-  const flying = [settled, colour('tab-2'), colour('tab-3'), colour('color-text')];
+  const back = themeColour('color-bg');
+  const settled = themeColour('color-accent');
+  const flying = [settled, ...['tab-2', 'tab-3', 'color-text'].map(themeColour)];
 
-  const { pixels, size } = namePixels(width < height ? ['OMAR', 'ALI'] : ['OMAR ALI'], width, height);
+  const box = $('[data-name]').getBoundingClientRect();
+  const { pixels, size } = namePixels(box);
   for (const p of pixels) {
+    p.x += box.left;
+    p.y += box.top;
     p.fromX = gsap.utils.snap(size, Math.random() * width);
     p.fromY = gsap.utils.snap(size, Math.random() * height);
     p.delay = (p.x / width) * 0.45 + Math.random() * 0.15;
     p.colour = gsap.utils.random(flying);
   }
 
-  // The cover, in blocks that go from the bottom left to the top right.
+  // The cover, in blocks that go from the name outwards.
   const block = Math.ceil(Math.max(width, height) / 26);
   const blocks = [];
+  const midX = box.left + box.width / 2;
+  const midY = box.top + box.height / 2;
+  const far = Math.hypot(Math.max(midX, width - midX), Math.max(midY, height - midY));
   for (let y = 0; y < height; y += block) {
     for (let x = 0; x < width; x += block) {
-      blocks.push({ x, y, at: ((x / width + 1 - y / height) / 2) * 0.7 + Math.random() * 0.3 });
+      blocks.push({ x, y, at: (Math.hypot(x + block / 2 - midX, y + block / 2 - midY) / far) * 0.7 + Math.random() * 0.3 });
     }
   }
 
@@ -250,11 +437,8 @@ function playIntro(gsap, lenis) {
     for (const p of pixels) {
       const t = gsap.utils.clamp(0, 1, (state.build - p.delay) / 0.4);
       if (t === 0) continue;
-      // The name goes with the part of the screen it is on.
-      if (state.leave && ((p.x / width + 1 - p.y / height) / 2) * 0.7 + 0.1 < state.leave) continue;
       const e = settle(t);
       ctx.fillStyle = t === 1 ? settled : p.colour;
-      // A hairline between squares keeps them looking like pixels.
       ctx.fillRect(p.fromX + (p.x - p.fromX) * e, p.fromY + (p.y - p.fromY) * e, size - 1, size - 1);
     }
   };
@@ -263,8 +447,8 @@ function playIntro(gsap, lenis) {
   return new Promise(resolve => {
     const tl = gsap.timeline({ paused: true, onUpdate: draw })
       .to(state, { build: 1, duration: 1.7, ease: 'none' })
-      .to(state, { leave: 1.01, duration: 0.9, ease: 'power1.inOut' }, '+=0.45')
-      .call(resolve, null, '-=0.55')
+      .to(state, { leave: 1.01, duration: 0.9, ease: 'power1.inOut' }, '+=0.35')
+      .call(resolve, null, '-=0.75')
       .add(() => {
         intro.remove();
         lenis?.start();
@@ -332,7 +516,7 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   // With the intro skipped, still wait two frames so the setup above is
   // painted before the hero's first frame.
   heroTimeline.call(settleHero); // releases queued live updates
-  playIntro(gsap, lenis, ease).then(() =>
+  playIntro(gsap, lenis).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(() => heroTimeline.play())),
   );
 }
@@ -416,6 +600,7 @@ function manifesto(gsap, ScrollTrigger, ease) {
 function paint(state, source) {
   if (!source || source === 'codeforces') {
     renderStats(state);
+    renderYear(state);
   }
   if (!source || source === 'github') renderProjects(state);
   renderFreshness(state);
@@ -423,6 +608,7 @@ function paint(state, source) {
 }
 
 async function main() {
+  pixelName($('[data-name]'));
   renderMarquee();
 
   // Something shown on the page changed (polls that bring back the same
@@ -441,6 +627,19 @@ async function main() {
 
   renderContacts(state);
   paint(state);
+
+  // An address ending in a plugin's name arrives with that pane open.
+  const wanted = location.hash.slice(1);
+  if (document.getElementById(`pane-${wanted}`)) {
+    openPane(wanted);
+    requestAnimationFrame(() => $('#plugins').scrollIntoView());
+  }
+
+  // Links to one plugin open its pane; the scroll itself is motion.js's job.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-open]');
+    if (link) openPane(link.dataset.open);
+  });
 
   await waitForLibs();
   if (!startMotion({ onContext: pageMotion }).lenis) settleHero(); // nothing to wait for

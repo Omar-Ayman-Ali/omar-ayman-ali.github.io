@@ -52,9 +52,9 @@
 
 <nav class="nav" data-nav>
   <a href="#hero" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a href="#dm-archive">DM Archive</a>
-  <a href="#teach">Teach</a>
-  <a href="#savesync">SaveSync</a>
+  <a href="#plugins" data-open="dm-archive">DM Archive</a>
+  <a href="#plugins" data-open="teach">Teach</a>
+  <a href="#plugins" data-open="savesync">SaveSync</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
@@ -62,6 +62,7 @@
 </nav>
 
 <section id="hero" class="hero">
+  <div class="hero__name" data-name aria-hidden="true"><canvas></canvas></div>
   <h1 class="hero__title">
     <span class="line-mask"><span data-line>I build what</span></span>
     <span class="line-mask"><span data-line>my desktop</span></span>
@@ -70,17 +71,18 @@
   <div class="hero__copy">
     <p data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University in Cairo. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
     <div class="hero__links" data-hero-cta>
-      <a href="#dm-archive">See my plugins</a>
+      <a href="#plugins" data-open="dm-archive">See my plugins</a>
       <a data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 
-<!-- One sheet per plugin; each slides over the last (portfolio.js). -->
-<div class="sheets" data-projects></div>
+<!-- The plugins, as panes that open when you move onto them (portfolio.js). -->
+<section id="plugins" class="show" data-projects></section>
 
 <main id="about" class="practice">
   <p class="practice__numbers" data-stats data-reveal></p>
+  <div class="year" data-year-grid data-reveal role="img" aria-label="Problems solved on each day of the last 12 months"></div>
   <div class="hero__links" data-reveal>
     <a href="activity.html">See the charts</a>
     <a href="archive.html">Browse solved problems</a>
