@@ -23,9 +23,10 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
 
-<!-- The intro plays once per browser session (tab): a refresh skips it. Runs
-     before first paint so the panel never flashes. -->
-<script>try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played')}catch(e){}</script>
+<!-- The intro plays when someone opens or refreshes the site. Coming from another
+     page here, going back, or following a link to one section skips it. Runs
+     before first paint so there is no flash. -->
+<script>try{const how=performance.getEntriesByType('navigation')[0]?.type;if(location.hash||how==='back_forward'||(how!=='reload'&&document.referrer.startsWith(location.origin+'/')))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 
 <!-- The saved theme, else the default for the system's mode. Before first paint. -->
 <script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
@@ -46,7 +47,7 @@
 
 <body>
 
-<!-- The intro: the name builds itself out of pixels (portfolio.js). Removed
+<!-- The intro: the name phases in, in pixels (portfolio.js). Removed
      outright when motion is off. -->
 <div class="intro" data-intro aria-hidden="true"><canvas data-intro-canvas></canvas></div>
 

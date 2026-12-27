@@ -236,12 +236,16 @@ html[data-fast-scroll] body { pointer-events: none; }
 
 /* --------------------------------------------------------------- intro --- */
 
-.intro { position: fixed; inset: 0; z-index: 100; }
+/* A plain cover until the script draws its own. If that never comes, it lifts. */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--color-bg); animation: intro-lift 0s 4s forwards; }
+.intro.is-playing { background: none; animation: none; }
+@keyframes intro-lift { to { visibility: hidden; } }
 .intro canvas { display: block; width: 100%; height: 100%; }
 
-/* Seen this session, or no motion engine to play it (libraries blocked). */
-html.intro-played .intro,
+/* Arrived from within the site, or no motion engine to play it (libraries blocked). */
+html.no-intro .intro,
 html.no-motion .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 
 /* ------------------------------------------------------------ headings --- */
 
@@ -249,7 +253,7 @@ html.no-motion .intro { display: none; }
    refresh, or the archive), hold the hero until its timeline has applied the
    entrance states; otherwise it paints, blinks out, and animates back in. */
 @media (prefers-reduced-motion: no-preference) {
-  html.intro-played:not(.no-motion):not(.hero-ready) .hero,
+  html.no-intro:not(.no-motion):not(.hero-ready) .hero,
   html.hero-hold:not(.no-motion):not(.hero-ready) .archive-header__inner { visibility: hidden; }
 }
 

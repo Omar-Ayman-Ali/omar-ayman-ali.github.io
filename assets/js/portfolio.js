@@ -379,42 +379,52 @@ function pixelName(box) {
 }
 
 /**
- * The intro: pixels in the theme's colours fly in from all over and settle
- * into the name, exactly where it sits on the page, and then the screen around
- * it breaks into blocks that drop out. Resolves as the page starts to show.
+ * The intro: the name, as large as the screen allows, phases in. Three copies
+ * of it in the theme's colours ripple out of step with each other, fill in
+ * pixel by pixel, and fall into step as one name. It then moves to its place on
+ * the page and the screen around it breaks into blocks that drop out.
+ * Resolves as the page starts to show. A click or a key hurries it along.
  *
- * One canvas and two tweened numbers, so a frame is a few hundred rectangles
+ * One canvas and a few tweened numbers, so a frame is a few hundred rectangles
  * and no layout. It starts a frame after the heavy page setup so its first
  * frames are not a jump.
  */
 function playIntro(gsap, lenis) {
   const intro = $('[data-intro]');
   if (!intro) return Promise.resolve();
-  // Already seen this session (flag read in <head>): straight to the hero.
-  if (document.documentElement.classList.contains('intro-played')) {
+  // Decided in <head>: arriving from another page here goes straight to the hero.
+  if (document.documentElement.classList.contains('no-intro')) {
     intro.remove();
     return Promise.resolve();
   }
 
   lenis?.stop();
+  // A refresh puts the page back where it was, at a moment of the browser's
+  // choosing. The intro ends at the top, so go there now and before landing.
+  const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
+  toTop();
   const width = window.innerWidth;
   const height = window.innerHeight;
   const ctx = fitCanvas($('[data-intro-canvas]', intro), width, height);
 
   const back = themeColour('color-bg');
-  const settled = themeColour('color-accent');
-  const flying = [settled, ...['tab-2', 'tab-3', 'color-text'].map(themeColour)];
+  // Drawn in this order, so the name itself ends up on top.
+  const copies = [
+    { colour: themeColour('tab-3'), phase: (Math.PI * 4) / 3 },
+    { colour: themeColour('tab-2'), phase: (Math.PI * 2) / 3 },
+    { colour: themeColour('color-accent'), phase: 0 },
+  ];
 
-  const box = $('[data-name]').getBoundingClientRect();
+  const name = $('[data-name]');
+  let box = name.getBoundingClientRect();
   const { pixels, size } = namePixels(box);
-  for (const p of pixels) {
-    p.x += box.left;
-    p.y += box.top;
-    p.fromX = gsap.utils.snap(size, Math.random() * width);
-    p.fromY = gsap.utils.snap(size, Math.random() * height);
-    p.delay = (p.x / width) * 0.45 + Math.random() * 0.15;
-    p.colour = gsap.utils.random(flying);
-  }
+  for (const p of pixels) p.at = Math.random();
+
+  // From the middle of the screen, enlarged, to where it sits on the page.
+  const large = Math.min((width * 0.88) / box.width, (height * 0.6) / box.height);
+  const startX = (width - box.width * large) / 2;
+  const startY = (height - box.height * large) / 2;
+  const reach = Math.min(width * 0.12, 150);
 
   // The cover, in blocks that go from the name outwards.
   const block = Math.ceil(Math.max(width, height) / 26);
@@ -428,38 +438,51 @@ function playIntro(gsap, lenis) {
     }
   }
 
-  const state = { build: 0, leave: 0 };
-  const settle = gsap.parseEase('power3.out');
+  const state = { show: 0, apart: 1, turn: 0, land: 0, leave: 0 };
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = back;
     for (const b of blocks) if (b.at >= state.leave) ctx.fillRect(b.x, b.y, block, block);
-    for (const p of pixels) {
-      const t = gsap.utils.clamp(0, 1, (state.build - p.delay) / 0.4);
-      if (t === 0) continue;
-      const e = settle(t);
-      ctx.fillStyle = t === 1 ? settled : p.colour;
-      ctx.fillRect(p.fromX + (p.x - p.fromX) * e, p.fromY + (p.y - p.fromY) * e, size - 1, size - 1);
+
+    // The page under the cover can still shift, as fonts arrive for one.
+    if (state.land) box = name.getBoundingClientRect();
+    const scale = gsap.utils.interpolate(large, 1, state.land);
+    const left = gsap.utils.interpolate(startX, box.left, state.land);
+    const top = gsap.utils.interpolate(startY, box.top, state.land);
+    const side = size * scale - 1;
+    // Once they are in step only the name itself is left to draw.
+    for (const { colour, phase } of state.apart ? copies : copies.slice(-1)) {
+      ctx.fillStyle = colour;
+      for (const p of pixels) {
+        if (p.at >= state.show) continue;
+        const ripple = Math.sin((p.y / box.height) * 5 + state.turn + phase) * reach * state.apart;
+        ctx.fillRect(left + p.x * scale + ripple, top + p.y * scale, side, side);
+      }
     }
   };
   draw();
+  intro.classList.add('is-playing'); // the canvas covers the page from here
 
   return new Promise(resolve => {
+    const hurry = () => tl.timeScale(5);
     const tl = gsap.timeline({ paused: true, onUpdate: draw })
-      .to(state, { build: 1, duration: 1.7, ease: 'none' })
-      .to(state, { leave: 1.01, duration: 0.9, ease: 'power1.inOut' }, '+=0.35')
+      .to(state, { show: 1, duration: 1.3, ease: 'power1.in' })
+      .to(state, { turn: Math.PI * 3, duration: 2.3, ease: 'none' }, 0)
+      .to(state, { apart: 0, duration: 2.1, ease: 'power2.inOut' }, 0.2)
+      .call(toTop, null, '+=0.4')
+      .to(state, { land: 1, duration: 0.8, ease: 'power3.inOut' }, '+=0.05')
+      .to(state, { leave: 1.01, duration: 0.9, ease: 'power1.inOut' }, '-=0.1')
       .call(resolve, null, '-=0.75')
       .add(() => {
         intro.remove();
+        window.removeEventListener('keydown', hurry);
         lenis?.start();
         window.ScrollTrigger?.refresh();
       });
+    intro.addEventListener('pointerdown', hurry);
+    window.addEventListener('keydown', hurry);
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      // Marked on start, so refreshing mid-intro skips it too.
-      try { sessionStorage.setItem('intro-played', '1'); } catch {}
-      tl.play();
-    }));
+    requestAnimationFrame(() => requestAnimationFrame(() => tl.play()));
   });
 }
 
