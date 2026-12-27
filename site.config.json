@@ -2,7 +2,7 @@
   "identity": {
     "name": "Omar Ayman Ali",
     "shortName": "Omar Ali",
-    "role": "AI student \u00b7 C++ systems \u00b7 Cairo",
+    "role": "AI student \u00b7 Cairo",
     "email": "omar.ayman.ali@outlook.com",
     "university": "National Ain Shams University",
     "linkedin": "https://www.linkedin.com/in/omar-ayman-el-sayed/"
@@ -21,8 +21,208 @@
     "nextRank": "Pupil"
   },
   "featuredRepos": [
-    "codeforces-solutions",
-    "hospital-management-system-cpp",
-    "ecommerce-summer-training"
-  ]
+    "vesktop-dm-archive",
+    "omarchy-teach",
+    "omarchy-savesync"
+  ],
+  "projectGroups": [
+    {
+      "title": "Plugins for Omarchy",
+      "repos": [
+        "omarchy-teach",
+        "omarchy-savesync",
+        "omarchy-phone-lock",
+        "omarchy-wifi-usage"
+      ]
+    },
+    {
+      "title": "Plugins for Vesktop",
+      "repos": [
+        "vesktop-dm-archive",
+        "vesktop-fast-search",
+        "vencord-message-manager"
+      ]
+    },
+    {
+      "title": "Practice and university",
+      "repos": [
+        "cf-dojo",
+        "codeforces-solutions",
+        "hospital-management-system-cpp",
+        "java-project-roadmap"
+      ]
+    },
+    {
+      "title": "Websites",
+      "repos": [
+        "omar-ayman-ali.github.io",
+        "ecommerce-summer-training"
+      ]
+    }
+  ],
+  "projects": {
+    "vesktop-dm-archive": {
+      "title": "DM Archive",
+      "kind": "A plugin for Vesktop",
+      "description": "When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.",
+      "demo": "assets/img/projects/dm-archive",
+      "alt": "DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat.",
+      "does": [
+        "Finds closed DMs, group chats and chats with deleted accounts",
+        "Searches them by name, username or year",
+        "Opens a chat without putting it back in your DM list"
+      ],
+      "page": "dm-archive.html"
+    },
+    "omarchy-teach": {
+      "title": "Teach",
+      "kind": "A plugin for Omarchy",
+      "description": "A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.",
+      "demo": "assets/img/projects/teach",
+      "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.",
+      "does": [
+        "Draws, highlights and points with a laser over any app",
+        "Zooms in, or dims everything except the area around your mouse",
+        "Builds diagrams from shapes, arrows and sticky notes"
+      ],
+      "page": "teach.html"
+    },
+    "omarchy-savesync": {
+      "title": "SaveSync",
+      "kind": "A plugin for Omarchy",
+      "description": "If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.",
+      "demo": "assets/img/projects/savesync",
+      "alt": "SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems.",
+      "does": [
+        "Shows which games are in sync and which have changed",
+        "Asks which save to keep when both sides changed",
+        "Backs up a save before replacing it"
+      ],
+      "page": "savesync.html"
+    },
+    "omarchy-phone-lock": {
+      "title": "Phone Lock",
+      "kind": "A plugin for Omarchy",
+      "description": "Locks your computer when you walk away with your phone. It watches the Bluetooth connection, and starts a countdown when the phone drops off.",
+      "demo": "assets/img/projects/phone-lock",
+      "alt": "Phone Lock picking a paired phone, counting down after it disconnects, then locking the screen.",
+      "does": [
+        "Waits up to a minute before locking, or locks at once",
+        "Cancels the countdown if the phone comes back",
+        "Only arms while your phone is connected, so you don\u2019t get locked out in a loop"
+      ]
+    },
+    "omarchy-wifi-usage": {
+      "title": "Wifi Usage",
+      "kind": "A plugin for Omarchy",
+      "description": "Shows how much each app downloads and uploads, counted separately for every Wi-Fi network you join and for Ethernet.",
+      "demo": "assets/img/projects/wifi-usage",
+      "alt": "Wifi Usage listing what each app downloaded, switching from today to 30 days, then opening a second network.",
+      "does": [
+        "Splits the total by app for each network",
+        "Covers today, 7 days, 30 days or everything so far",
+        "Keeps all of it on your computer"
+      ]
+    },
+    "vesktop-fast-search": {
+      "title": "FastSearch",
+      "kind": "A plugin for Vesktop",
+      "description": "Replaces Discord\u2019s search bar with one that answers as you type. Messages you\u2019ve already seen show up first, then Discord\u2019s own search fills in the rest.",
+      "demo": "assets/img/projects/fast-search",
+      "alt": "FastSearch looking for \u201csegment tree\u201d across a server, filtering to messages with files and jumping to the result.",
+      "does": [
+        "Searches one chat, a server, your DMs or everything",
+        "Narrows results with filters such as from:me and has:file",
+        "Finds channels, people and servers in the same box"
+      ]
+    },
+    "vencord-message-manager": {
+      "title": "Message Manager",
+      "kind": "A plugin for Vesktop",
+      "description": "Cleans up your own Discord messages in bulk. Filter them, check what will go, and it deletes them slowly in the background while you keep chatting.",
+      "demo": "assets/img/projects/message-manager",
+      "alt": "Message Manager loading messages from a DM, filtering them to \u201ctest\u201d, confirming, and deleting the four matches in the background.",
+      "does": [
+        "Filters by author, text or attachments first",
+        "Exports a chat to HTML, JSON, CSV or text",
+        "Automating an account can break Discord\u2019s rules, and deleted messages can\u2019t be restored"
+      ]
+    },
+    "cf-dojo": {
+      "title": "Dojo",
+      "kind": "A training tool in Python",
+      "description": "Plans my Codeforces practice. It reads my submissions, works out which topics are weak, and sets a few problems for each day.",
+      "demo": "assets/img/projects/dojo",
+      "alt": "Dojo showing a daily plan, a table of weak topics and a rating chart in the browser.",
+      "does": [
+        "Brings back problems that took several tries",
+        "Runs and stress-tests solutions on your computer",
+        "Drills logic, binary and statistics for university courses"
+      ]
+    },
+    "codeforces-solutions": {
+      "title": "Solutions",
+      "kind": "C++ on Codeforces",
+      "description": "Every problem I\u2019ve had accepted on Codeforces, with the code. The recording shows the page on this site where you can search them.",
+      "demo": "assets/img/projects/codeforces-solutions",
+      "alt": "The solved problems page being searched for \u201cstring\u201d and scrolled through.",
+      "does": [
+        "Covers public rounds and private training groups",
+        "Groups solutions by rating and by contest",
+        "Links each problem to its code"
+      ],
+      "page": "archive.html",
+      "pageLabel": "Search the solutions"
+    },
+    "hospital-management-system-cpp": {
+      "title": "Hospital",
+      "kind": "A university team project in C++",
+      "description": "A console program for a hospital\u2019s front desk, made with a team at university. Patients book their own appointments, and staff manage the doctors.",
+      "demo": "assets/img/projects/hospital",
+      "alt": "The hospital program in a terminal: a booking refused because the doctor is off that day, then accepted on another.",
+      "does": [
+        "Turns down a booking outside the doctor\u2019s days or hours",
+        "Catches two appointments at the same time",
+        "Saves everything to text files"
+      ]
+    },
+    "java-project-roadmap": {
+      "title": "Java Roadmap",
+      "kind": "Course practice in Java",
+      "description": "Fourteen small programs that follow my Java course, each one harder than the last. Seven are finished. The recording shows the sixth, a wallet.",
+      "demo": "assets/img/projects/java-roadmap",
+      "alt": "The wallet program in a terminal, sending money from one wallet to another and printing a statement.",
+      "does": [
+        "Starts with basic input and ends with design patterns",
+        "Has a finished version and a practice version of each",
+        "Covers classes, arrays and encapsulation so far"
+      ]
+    },
+    "omar-ayman-ali.github.io": {
+      "title": "This site",
+      "kind": "A website",
+      "description": "The site you\u2019re on. It has no framework, and takes its numbers from Codeforces and GitHub as you read.",
+      "demo": "assets/img/projects/this-site",
+      "alt": "This site\u2019s intro, its plugin panes opening, and its colours changing as the pointer moves along the theme strip.",
+      "does": [
+        "Changes to any of 24 Omarchy colour themes",
+        "Draws my name in pixels that move away from the pointer",
+        "Works without motion if you\u2019ve asked for less of it"
+      ],
+      "page": "index.html",
+      "pageLabel": "Back to the start"
+    },
+    "ecommerce-summer-training": {
+      "title": "Hardware Market",
+      "kind": "Summer training",
+      "description": "The front end of a shop for computer parts, built in summer training. You can browse, fill a cart and go through checkout. It has no server, so nothing is really sold.",
+      "demo": "assets/img/projects/hardware-market",
+      "alt": "Hardware Market being filtered to graphics cards, then one added to the cart and its quantity changed.",
+      "does": [
+        "Filters parts by category and price",
+        "Keeps your cart when you leave and come back",
+        "Includes an admin view for products and orders"
+      ]
+    }
+  }
 }

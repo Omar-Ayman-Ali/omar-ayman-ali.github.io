@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveSync — Omar Ayman Ali</title>
+<meta name="description" content="If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.">
+<meta name="author" content="Omar Ayman Ali">
+<meta name="theme-color" content="#1a1b26">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="SaveSync — Omar Ayman Ali">
+<meta property="og:description" content="If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://codeforces.com" crossorigin>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
+
+<!-- Hold the header until its entrance takes it (see .archive-header__inner in
+     site.css); set here so the hold never applies without JavaScript. -->
+<script>document.documentElement.classList.add('hero-hold')</script>
+
+<!-- The saved theme, else the default for the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/subpage.js"></script>
+</head>
+
+<body id="top" data-plugin-page>
+
+<nav class="nav" data-nav>
+  <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
+  <a href="#features">Features</a>
+  <a href="#install">Install</a>
+  <a href="https://github.com/Omar-Ayman-Ali/omarchy-savesync" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+  <button type="button" class="theme-pick" data-theme-pick aria-label="Choose a theme" title="Choose a theme (T)"><i data-lucide="palette"></i></button>
+</nav>
+
+<header class="opened">
+  <div class="opened__inner archive-header__inner">
+    <div class="opened__copy">
+    <span class="kicker" data-hero-kicker><i data-lucide="gamepad-2"></i>SaveSync, a plugin for Omarchy</span>
+    <h1 class="display display--archive">
+      <span class="line-mask"><span data-line>One save,</span></span>
+      <span class="line-mask"><span data-line>both systems.</span></span>
+    </h1>
+    <p class="lead" data-hero-sub>If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.</p>
+    <div class="cta-row" data-hero-cta>
+      <a class="btn btn-primary btn-inline" href="#install"><i data-lucide="download"></i>Install</a>
+      <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/omarchy-savesync" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+    </div>
+    <figure class="opened__demo" data-tab="3">
+      <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/savesync.webp">
+      <img src="assets/img/projects/savesync.gif" width="960" height="600" alt="SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems.">
+    </picture>
+    </figure>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section id="features" class="section">
+    <div class="section-head" data-reveal>
+      <div>
+        <h2 class="h2">What it does.</h2>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature" data-reveal>
+        <h3>Shows every game</h3>
+        <p>A full-screen library with each game’s sync status, and a button to play.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Lets you choose</h3>
+        <p>When both sides changed, it shows the two saves side by side and asks which to keep.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Backs up first</h3>
+        <p>A save is backed up before it’s replaced. The last 10 backups of each game are kept.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Needs nothing on Windows</h3>
+        <p>It runs on the Linux side and reads the Windows drive directly.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Stops when it isn’t safe</h3>
+        <p>It won’t write while a game is running, or if Windows is hibernated or its drive is locked.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Can run by itself</h3>
+        <p>Optional background sync at login, after you close a game and before shutdown.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="install" class="section about">
+    <div data-reveal>
+      <h2 class="h2">Get it running.</h2>
+      <p class="aside">You need Omarchy and Windows on the same PC, plus the python-yaml package.</p>
+      <p class="aside aside--note">Deleted saves are never copied across. Games that use Steam Cloud are skipped unless you turn them on.</p>
+    </div>
+    <ol class="steps">
+      <li data-reveal>
+        <h3>Add the plugin</h3>
+        <pre class="cmd" tabindex="0"><code>omarchy plugin add https://github.com/Omar-Ayman-Ali/omarchy-savesync.git --enable</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Find your games</h3>
+        <pre class="cmd" tabindex="0"><code>~/.config/omarchy/plugins/arslan.savesync/bin/savesync setup --write</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Try it safely</h3>
+        <pre class="cmd" tabindex="0"><code>~/.config/omarchy/plugins/arslan.savesync/bin/savesync sync --auto --dry-run</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Open it</h3>
+        <p>Left-click the icon in the bar.</p>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="shortcuts" class="section about">
+    <div data-reveal>
+      <h2 class="h2">On the keyboard.</h2>
+    </div>
+    <dl class="keys" data-reveal>
+      <div><dt><kbd>Enter</kbd></dt><dd>Play</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Sync the selected game</dd></div>
+      <div><dt><kbd>Shift+S</kbd></dt><dd>Sync everything</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Restore a backup</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Filter</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="poster" data-tab="1">
+  <div class="shell poster--archive">
+    <div>
+      <span class="poster__label">Next plugin</span>
+      <h2>DM Archive</h2>
+    </div>
+    <a class="poster__back" href="dm-archive.html">See DM Archive</a>
+  </div>
+</section>
+
+<footer class="shell site-footer site-footer--archive">
+  <span>© 2026 Omar Ayman Ali</span>
+  <a class="btn-inline" href="#top">Back to top</a>
+</footer>
+
+</body>
+</html>

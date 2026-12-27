@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Omar Ayman Ali</title>
+<meta name="description" content="Every project Omar Ayman Ali has made public on GitHub, each with a recording of it running.">
+<meta name="author" content="Omar Ayman Ali">
+<meta name="theme-color" content="#1a1b26">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Omar Ayman Ali">
+<meta property="og:description" content="Every project Omar Ayman Ali has made public on GitHub, each with a recording of it running.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
+
+<!-- Hold the header until its entrance takes it (see .archive-header__inner in
+     site.css); set here so the hold never applies without JavaScript. -->
+<script>document.documentElement.classList.add('hero-hold')</script>
+
+<!-- The saved theme, else the default for the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/projects.js"></script>
+</head>
+
+<body id="top">
+
+<nav class="nav" data-nav>
+  <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
+  <a href="activity.html">Activity</a>
+  <a href="archive.html">Solved problems</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+  <button type="button" class="theme-pick" data-theme-pick aria-label="Choose a theme" title="Choose a theme (T)"><i data-lucide="palette"></i></button>
+</nav>
+
+<header class="opened">
+  <div class="opened__inner archive-header__inner">
+    <h1 class="display display--archive">
+      <span class="line-mask"><span data-line>My projects</span></span>
+      <span class="line-mask"><span data-line>on GitHub.</span></span>
+    </h1>
+    <p class="lead" data-hero-sub>Plugins, practice and coursework. Open a pane to watch one running.</p>
+  </div>
+</header>
+
+<!-- One strip of panes per group, from site.config.json (projects.js). -->
+<main data-groups></main>
+
+<footer class="shell site-footer site-footer--archive">
+  <span>© 2026 Omar Ayman Ali</span>
+  <a class="btn-inline" href="#top">Back to top</a>
+</footer>
+
+</body>
+</html>

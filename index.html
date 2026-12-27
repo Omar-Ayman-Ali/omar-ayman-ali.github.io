@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omar Ayman Ali — C++ systems &amp; competitive programming</title>
-<meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University working in C++ system architecture and competitive programming. Live Codeforces and GitHub data.">
+<title>Omar Ayman Ali — Linux desktop and Discord plugins</title>
+<meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University who builds plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f3f2f2">
+<meta name="theme-color" content="#1a1b26">
 <link rel="canonical" href="https://omar-ayman-ali.github.io/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Omar Ayman Ali — C++ systems &amp; competitive programming">
-<meta property="og:description" content="Algorithms over abstractions. Efficiency over bloat. Live Codeforces and GitHub data.">
+<meta property="og:title" content="Omar Ayman Ali — Linux desktop and Discord plugins">
+<meta property="og:description" content="Plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,13 +21,19 @@
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
 
-<!-- The intro plays once per browser session (tab): a refresh skips it. Runs
-     before first paint so the panel never flashes. -->
-<script>try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played')}catch(e){}</script>
+<!-- The intro plays when someone opens or refreshes the site. Coming from another
+     page here, going back, or following a link to one section skips it. Runs
+     before first paint so there is no flash. -->
+<script>try{const how=performance.getEntriesByType('navigation')[0]?.type;if(location.hash||how==='back_forward'||(how!=='reload'&&document.referrer.startsWith(location.origin+'/')))document.documentElement.classList.add('no-intro')}catch(e){}</script>
+
+<!-- The saved theme, else the default for the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
@@ -35,219 +41,64 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/theme.js"></script>
 <script type="module" src="assets/js/portfolio.js"></script>
 </head>
 
 <body>
 
-<!-- Compile-sequence preloader. Removed outright when motion is off. -->
-<div class="intro" data-intro aria-hidden="true">
-  <div class="intro__body">
-    <span class="intro__kicker label" data-intro-kicker><span class="mark"></span>Compiling portfolio · g++ -O3 -std=c++20</span>
-    <div class="intro__name">
-      <div class="intro__mask"><div data-intro-word>Omar</div></div>
-      <div class="intro__mask"><div data-intro-word class="accent">Ayman Ali.</div></div>
-    </div>
-  </div>
-  <div class="intro__foot">
-    <div class="intro__status">
-      <span class="intro__log" data-intro-log>Linking modules</span>
-      <span class="intro__count" data-intro-count>000</span>
-    </div>
-    <div class="intro__rail"><div class="intro__bar" data-intro-bar></div></div>
-  </div>
-</div>
+<!-- The intro: the name phases in, in pixels (portfolio.js). Removed
+     outright when motion is off. -->
+<div class="intro" data-intro aria-hidden="true"><canvas data-intro-canvas></canvas></div>
 
 <nav class="nav" data-nav>
-  <span class="nav-brand"><span class="mark"></span>Omar Ali</span>
-  <a href="#about">About</a>
-  <a href="#work">Capabilities</a>
-  <a href="#codeforces">Codeforces</a>
-  <a href="#github">GitHub</a>
-  <a href="archive.html">Archive</a>
-  <a href="#projects">Projects</a>
-  <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
+  <a href="#hero" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a href="#plugins" data-open="dm-archive">DM Archive</a>
+  <a href="#plugins" data-open="teach">Teach</a>
+  <a href="#plugins" data-open="savesync">SaveSync</a>
+  <a href="projects.html">Projects</a>
+  <a href="#about" class="nav-about">About</a>
+  <a href="#contact" class="nav-contact">Contact</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+  <button type="button" class="theme-pick" data-theme-pick aria-label="Choose a theme" title="Choose a theme (T)"><i data-lucide="palette"></i></button>
 </nav>
 
 <section id="hero" class="hero">
-  <div class="shell hero__inner">
-    <div>
-      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · C++ systems · Cairo</span>
-      <h1 class="display">
-        <span class="line-mask"><span data-line>Algorithms over</span></span>
-        <span class="line-mask"><span data-line>abstractions.</span></span>
-        <span class="line-mask"><span data-line class="accent">Efficiency over bloat.<span class="caret" data-cursor></span></span></span>
-      </h1>
-      <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University, focused on C++ system architecture and competitive problem-solving.</p>
-      <div class="cta-row" data-hero-cta>
-        <a class="btn btn-primary btn-inline" data-magnet data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-solved-cta>Codeforces</span>
-        </a>
-        <a class="btn btn-ghost btn-inline" href="#projects">Selected projects <i data-lucide="arrow-down-right"></i></a>
-      </div>
+  <div class="hero__name" data-name aria-hidden="true"><canvas></canvas></div>
+  <h1 class="hero__title">
+    <span class="line-mask"><span data-line>I build what</span></span>
+    <span class="line-mask"><span data-line>my desktop</span></span>
+    <span class="line-mask"><span data-line>was missing.<span class="caret" data-cursor></span></span></span>
+  </h1>
+  <div class="hero__copy">
+    <p data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University in Cairo. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
+    <div class="hero__links" data-hero-cta>
+      <a href="#plugins" data-open="dm-archive">See my plugins</a>
+      <a href="projects.html">All my projects</a>
+      <a data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub</a>
     </div>
-
-    <figure class="code-figure" data-hero-fig>
-      <figcaption>
-        <span class="btn-inline"><i data-lucide="file-code-2"></i>segment_tree.cpp</span>
-        <span style="color: var(--color-accent-700)">C++20 · -O3</span>
-      </figcaption>
-      <pre><div class="ln"><span class="no">1</span><code><span class="t-cmt">// point update · O(log N)</span></code></div><div class="ln"><span class="no">2</span><code><span class="t-key">template</span>&lt;<span class="t-key">typename</span> <span class="t-typ">T</span>&gt;</code></div><div class="ln"><span class="no">3</span><code><span class="t-key">class</span> <span class="t-typ">SegmentTree</span> {</code></div><div class="ln"><span class="no">4</span><code>  <span class="t-key">int</span> <span class="t-var">n</span>; <span class="t-typ">std</span>::<span class="t-typ">vector</span>&lt;<span class="t-typ">T</span>&gt; <span class="t-var">tree</span>;</code></div><div class="ln"><span class="no">5</span><code><span class="t-key">public</span>:</code></div><div class="ln"><span class="no">6</span><code>  <span class="t-key">void</span> <span class="t-fn">update</span>(<span class="t-key">int</span> <span class="t-var">node</span>, <span class="t-key">int</span> <span class="t-var">l</span>, <span class="t-key">int</span> <span class="t-var">r</span>, <span class="t-key">int</span> <span class="t-var">idx</span>, <span class="t-typ">T</span> <span class="t-var">val</span>) {</code></div><div class="ln"><span class="no">7</span><code>    <span class="t-ctl">if</span> (<span class="t-var">l</span> == <span class="t-var">r</span>) { <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">val</span>; <span class="t-ctl">return</span>; }</code></div><div class="ln"><span class="no">8</span><code>    <span class="t-key">int</span> <span class="t-var">mid</span> = (<span class="t-var">l</span> + <span class="t-var">r</span>) &gt;&gt; <span class="t-num">1</span>;</code></div><div class="ln"><span class="no">9</span><code>    <span class="t-ctl">if</span> (<span class="t-var">idx</span> &lt;= <span class="t-var">mid</span>) <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>, <span class="t-var">l</span>, <span class="t-var">mid</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">10</span><code>    <span class="t-ctl">else</span> <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>, <span class="t-var">mid</span> + <span class="t-num">1</span>, <span class="t-var">r</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>] + <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>];</code></div><div class="ln"><span class="no">12</span><code>  }</code></div><div class="ln"><span class="no">13</span><code>};</code></div></pre>
-      <div class="code-figure__metrics">
-        <div><div class="k">Latency</div><div class="v" style="color: oklch(0.52 0.14 160)">0.04 ms</div></div>
-        <div><div class="k">Memory</div><div class="v" style="color: oklch(0.58 0.17 50)">3.8 MB</div></div>
-        <div><div class="k">Complexity</div><div class="v" style="color: oklch(0.5 0.2 330)">O(log N)</div></div>
-      </div>
-    </figure>
   </div>
 </section>
+
+<!-- The plugins, as panes that open when you move onto them (portfolio.js). -->
+<section id="plugins" class="show" data-projects></section>
+
+<main id="about" class="practice">
+  <p class="practice__numbers" data-stats data-reveal></p>
+  <div class="year" data-year-grid data-reveal role="img" aria-label="Problems solved on each day of the last 12 months"></div>
+  <div class="hero__links" data-reveal>
+    <a href="activity.html">See the charts</a>
+    <a href="archive.html">Browse solved problems</a>
+  </div>
+</main>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" data-marquee></div>
 </div>
 
-<main class="shell">
-
-  <section aria-label="At a glance" class="stat-grid" data-stats></section>
-
-  <hr class="hr" data-rule>
-
-  <section id="about" class="section about">
-    <div data-reveal>
-      <span class="eyebrow">01 — About</span>
-      <h2 class="h2">Foundational C++ architectures before surface-level frameworks.</h2>
-    </div>
-    <div class="prose" data-reveal>
-      <p>I study Artificial Intelligence at National Ain Shams University, with an emphasis on discrete mathematics and systems. Most of my time goes into C++: data structures, algorithms, and the competitive programming that keeps it honest.</p>
-      <p>Frameworks change; asymptotic bounds don’t. I’m building toward mastery one submission at a time.</p>
-      <div class="facts" data-facts></div>
-    </div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="work" class="section--head">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">02 — What I do</span>
-        <h2 class="h2">Two core capabilities.</h2>
-      </div>
-    </div>
-    <div class="cell-grid cell-grid--2" data-pillars></div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="arsenal" class="section">
-    <div data-reveal>
-      <span class="eyebrow">03 — Technical arsenal</span>
-      <h2 class="h2" style="margin-bottom: 40px">Tools I reach for.</h2>
-    </div>
-    <div class="cell-grid cell-grid--3" data-arsenal></div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="codeforces" class="section">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">04 — Competitive programming</span>
-        <h2 class="h2">Codeforces, by the numbers.</h2>
-      </div>
-      <div class="cta-row" style="margin: 0">
-        <a class="btn btn-primary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems archive</a>
-        <a class="btn btn-secondary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
-        </a>
-      </div>
-    </div>
-
-    <div class="cf-grid">
-      <div class="kv-grid" data-cf-stats></div>
-      <figure class="chart" data-chart data-reveal>
-        <figcaption>
-          <span class="btn-inline"><i data-lucide="trending-up"></i>Rating trajectory</span>
-          <span style="color: var(--color-accent-700)" data-cf-target>Target</span>
-        </figcaption>
-        <div class="bars" data-cf-bars></div>
-        <div class="bar-labels" data-cf-bar-labels></div>
-      </figure>
-    </div>
-
-    <div class="heat-box heat-box--cf" data-heat-box>
-      <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
-        <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
-      </div>
-      <div class="heat-scroll">
-        <div class="heat-layout">
-          <span></span>
-          <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-          <div class="heat-grid" data-heat></div>
-        </div>
-      </div>
-      <div class="heat-stats" data-heat-stats></div>
-    </div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="github" class="section">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">05 — GitHub</span>
-        <h2 class="h2">Codebase activity.</h2>
-      </div>
-      <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-        <i data-lucide="git-branch"></i><span data-gh-handle>GitHub</span> <i data-lucide="arrow-up-right"></i>
-      </a>
-    </div>
-
-    <div class="langs" data-reveal>
-      <div class="langs__head"><span>Language concentration</span><span style="color: var(--color-accent-700)" data-gh-repo-count>Public repositories</span></div>
-      <div class="langs__bar" data-langs-bar></div>
-      <div class="langs__key" data-langs-key></div>
-    </div>
-
-    <div class="heat-box heat-box--gh" data-heat-box>
-      <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
-        <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
-      </div>
-      <div class="heat-scroll">
-        <div class="heat-layout">
-          <span></span>
-          <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-          <div class="heat-grid" data-heat></div>
-        </div>
-      </div>
-      <div class="heat-stats" data-heat-stats></div>
-    </div>
-  </section>
-</main>
-
-<section id="projects" class="projects">
-  <div class="shell section-head" style="margin-bottom: 0">
-    <div data-reveal>
-      <span class="eyebrow">06 — Selected projects</span>
-      <h2 class="h2" data-projects-title>Repositories.</h2>
-    </div>
-    <a class="btn btn-ghost btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-      <i data-lucide="git-branch"></i>All on GitHub <i data-lucide="arrow-up-right"></i>
-    </a>
-  </div>
-  <div class="shell">
-    <div class="project-grid" data-projects></div>
-  </div>
-</section>
-
-<section id="manifesto" class="poster">
+<section id="manifesto" class="poster" data-tab="1">
   <div class="shell poster__inner">
-    <span class="poster__label" data-manifesto-label>Manifesto</span>
+    <span class="poster__label" data-manifesto-label>How I think about code</span>
     <h2 data-manifesto>
       <span class="poster__line">Code is <span class="poster__decay" data-decay>temporary.</span></span>
       <span class="poster__line">Time complexity is <span class="poster__eternal" data-eternal>eternal.</span></span>
@@ -255,16 +106,15 @@
   </div>
 </section>
 
-<section id="contact" class="shell" style="padding-top: 96px; padding-bottom: 56px">
+<section id="contact" class="contact">
   <div data-reveal>
-    <span class="eyebrow">07 — Contact</span>
-    <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com <i data-lucide="arrow-up-right"></i></a>
+    <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com</a>
   </div>
   <div class="contact-grid" data-contacts></div>
   <footer class="site-footer">
-    <span>© <span data-year>2026</span> Omar Ayman Ali · National Ain Shams University</span>
+    <span>© <span data-year>2026</span> Omar Ayman Ali, National Ain Shams University</span>
     <span class="freshness" data-freshness></span>
-    <a class="btn-inline" href="#hero">Back to top <i data-lucide="arrow-up"></i></a>
+    <a class="btn-inline" href="#hero">Back to top</a>
   </footer>
 </section>
 

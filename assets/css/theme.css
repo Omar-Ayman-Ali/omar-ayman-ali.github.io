@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Colour, on top of themes.css, which holds the base colours of each Omarchy
+   theme. <html> carries data-palette (the theme) and data-theme (whether it is
+   light or dark), set before first paint and changed by theme.js.
+   ========================================================================== */
+
+:root {
+  --bar: 60px;
+  --edge: clamp(18px, 3vw, 48px);
+  --font-heading-weight: 800;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* A block painted in one of the theme's three tab colours. Everything inside
+   it, buttons included, is drawn in the text colour that reads on it. */
+[data-tab='1'] { --color-bg: var(--tab-1); --color-text: var(--on-tab-1); }
+[data-tab='2'] { --color-bg: var(--tab-2); --color-text: var(--on-tab-2); }
+[data-tab='3'] { --color-bg: var(--tab-3); --color-text: var(--on-tab-3); }
+[data-tab] {
+  --color-accent: var(--color-text);
+  --on-accent: var(--color-bg);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Ramps run from the background towards the text, so they flip by themselves:
+   low numbers are faint lines and fills, high numbers are readable text. */
+:root,
+[data-tab] {
+  --poster: var(--color-bg);
+  --poster-text: var(--color-text);
+  --color-surface: color-mix(in oklab, var(--color-text) 5%, var(--color-bg));
+  --color-divider: color-mix(in srgb, var(--color-text) 36%, transparent);
+
+  --color-neutral-100: color-mix(in oklab, var(--color-text) 4%, var(--color-bg));
+  --color-neutral-200: color-mix(in oklab, var(--color-text) 9%, var(--color-bg));
+  --color-neutral-300: color-mix(in oklab, var(--color-text) 18%, var(--color-bg));
+  --color-neutral-400: color-mix(in oklab, var(--color-text) 34%, var(--color-bg));
+  --color-neutral-500: color-mix(in oklab, var(--color-text) 48%, var(--color-bg));
+  --color-neutral-600: color-mix(in oklab, var(--color-text) 60%, var(--color-bg));
+  --color-neutral-700: color-mix(in oklab, var(--color-text) 84%, var(--color-bg));
+  --color-neutral-800: color-mix(in oklab, var(--color-text) 90%, var(--color-bg));
+  --color-neutral-900: color-mix(in oklab, var(--color-text) 94%, var(--color-bg));
+
+  --color-accent-100: color-mix(in oklab, var(--color-accent) 9%, var(--color-bg));
+  --color-accent-200: color-mix(in oklab, var(--color-accent) 18%, var(--color-bg));
+  --color-accent-300: color-mix(in oklab, var(--color-accent) 34%, var(--color-bg));
+  --color-accent-400: color-mix(in oklab, var(--color-accent) 58%, var(--color-bg));
+  --color-accent-500: var(--color-accent);
+  --color-accent-600: color-mix(in oklab, var(--color-accent) 88%, var(--color-text));
+  --color-accent-700: color-mix(in oklab, var(--color-accent) 80%, var(--color-text));
+  --color-accent-800: color-mix(in oklab, var(--color-accent) 60%, var(--color-text));
+  --color-accent-900: color-mix(in oklab, var(--color-accent) 40%, var(--color-text));
+
+  --panel-line: color-mix(in oklab, var(--panel-text) 26%, var(--panel));
+  --panel-muted: color-mix(in oklab, var(--panel-text) 76%, var(--panel));
+}

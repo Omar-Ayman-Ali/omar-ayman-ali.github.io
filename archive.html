@@ -6,7 +6,7 @@
 <title>Problems Archive — Omar Ayman Ali</title>
 <meta name="description" content="Every accepted Codeforces submission by Omar Ayman Ali: C++ solutions for Codeforces rounds, Assiut University training sheets, acmASCIS Level 1 training and IEEE CodeRefine.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f3f2f2">
+<meta name="theme-color" content="#1a1b26">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Problems Archive — Omar Ayman Ali">
@@ -19,19 +19,25 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
+<!-- The saved theme, else the default for the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
+
 <link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/theme.js"></script>
 <script type="module" src="assets/js/archive.js"></script>
 </head>
 
@@ -39,27 +45,29 @@
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#difficulty">Difficulty</a>
   <a href="#index">Index</a>
-  <a class="btn btn-primary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-    <span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
+  <a data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
+    <span data-cf-handle>Codeforces</span>
   </a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+  <button type="button" class="theme-pick" data-theme-pick aria-label="Choose a theme" title="Choose a theme (T)"><i data-lucide="palette"></i></button>
 </nav>
 
 <header class="archive-header">
   <div class="shell archive-header__inner">
-    <span class="kicker" data-hero-kicker><i data-lucide="archive"></i>Codeforces archive · <span data-repo-slug>codeforces-solutions</span></span>
+    <span class="kicker" data-hero-kicker><i data-lucide="archive"></i><span data-repo-slug>codeforces-solutions</span></span>
     <h1 class="display display--archive">
       <span class="line-mask"><span data-line>Every accepted</span></span>
-      <span class="line-mask"><span data-line class="accent">submission.</span></span>
+      <span class="line-mask"><span data-line>submission.</span></span>
     </h1>
     <p class="lead" data-hero-sub>C++ solutions for Codeforces rounds, Assiut University training sheets, acmASCIS Level 1 training and IEEE CodeRefine. Each one is tested and accepted, and synced automatically from Codeforces into the repository.</p>
     <div class="cta-row" data-hero-cta>
       <a class="btn btn-primary btn-inline" data-repo-link href="https://github.com/Omar-Ayman-Ali/codeforces-solutions" target="_blank" rel="noopener">
         <i data-lucide="git-branch"></i>View on GitHub
       </a>
-      <a class="btn btn-ghost btn-inline" href="#index">Browse the index <i data-lucide="arrow-down-right"></i></a>
+      <a class="btn btn-ghost btn-inline" href="#index">Browse the index</a>
     </div>
   </div>
 </header>
@@ -73,7 +81,6 @@
   <section id="difficulty" class="section split">
     <div>
       <div data-reveal>
-        <span class="eyebrow">01 — Difficulty breakdown</span>
         <h2 class="h2" style="margin-bottom: 12px" data-difficulty-title>Difficulty.</h2>
         <p style="font-size: 16px; line-height: 26px; margin: 0 0 32px; max-width: 48ch" data-difficulty-note></p>
       </div>
@@ -98,7 +105,6 @@
 
     <div>
       <div data-reveal>
-        <span class="eyebrow">02 — Top tags</span>
         <h2 class="h2" style="margin-bottom: 12px">What I practise.</h2>
         <p style="font-size: 16px; line-height: 26px; margin: 0 0 32px; max-width: 48ch">Click a tag to filter the index below.</p>
       </div>
@@ -111,7 +117,6 @@
   <section id="index" class="section">
     <div class="section-head" data-reveal style="margin-bottom: 32px">
       <div>
-        <span class="eyebrow">03 — Solved problems index</span>
         <h2 class="h2">Search the archive.</h2>
       </div>
       <span class="index-count"><strong data-match-count>0</strong> of <span data-total>0</span> indexed</span>
@@ -164,7 +169,7 @@
     <h2>
       <span class="poster__line"><span data-word>One</span> <span data-word>submission</span> <span data-word>at</span> <span data-word>a</span> <span data-word>time.</span></span>
     </h2>
-    <a class="poster__back" href="index.html"><i data-lucide="arrow-left"></i>Back to portfolio</a>
+    <a class="poster__back" href="index.html">Back to portfolio</a>
   </div>
 </section>
 

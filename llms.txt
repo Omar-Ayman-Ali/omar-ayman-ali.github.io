@@ -1,17 +1,17 @@
-# Omar Ayman Ali (Itz_Arslan) — C++ systems & competitive programming
+# Omar Ayman Ali (Itz_Arslan) — plugins for Omarchy and Vesktop
 > Second-year Artificial Intelligence student at National Ain Shams University, Cairo.
-> Focused on C++ system architecture, data structures and competitive programming.
+> Builds plugins for Omarchy and Vesktop, and practises C++ on Codeforces.
 
 ## Canonical pages
 - Portfolio: https://omar-ayman-ali.github.io/
+- Projects (every public project, with recordings): https://omar-ayman-ali.github.io/projects.html
 - Solved problems archive (every accepted Codeforces solution, live): https://omar-ayman-ali.github.io/archive.html
 - Codeforces: https://codeforces.com/profile/Itz_Arslan
 - GitHub: https://github.com/Omar-Ayman-Ali
 - Solutions repository: https://github.com/Omar-Ayman-Ali/codeforces-solutions
 - LinkedIn: https://www.linkedin.com/in/omar-ayman-el-sayed/
 
-## Core competencies
-- C++20: templates, STL internals, memory layout, fast I/O
-- Data structures: segment trees (lazy propagation), DSU, sparse tables, treaps, heavy-light decomposition
-- Algorithms: dynamic programming, graph algorithms (Tarjan's SCC, 2-SAT, max-flow/min-cut), number theory
-- Competitive programming on Codeforces, including private training groups (acmASCIS, Assiut Newcomers, IEEE CodeRefine)
+## Plugins
+- DM Archive (Vesktop): https://omar-ayman-ali.github.io/dm-archive.html
+- Teach (Omarchy): https://omar-ayman-ali.github.io/teach.html
+- SaveSync (Omarchy): https://omar-ayman-ali.github.io/savesync.html
