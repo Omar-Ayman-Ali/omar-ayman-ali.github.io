@@ -6,7 +6,7 @@
 <title>Omar Ayman Ali — Linux desktop and Discord plugins</title>
 <meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University who builds plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#eff1f5">
+<meta name="theme-color" content="#87e09c">
 <link rel="canonical" href="https://omar-ayman-ali.github.io/">
 
 <meta property="og:type" content="website">
@@ -21,14 +21,14 @@
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#0b4a20">
 
 <!-- The intro plays once per browser session (tab): a refresh skips it. Runs
      before first paint so the panel never flashes. -->
 <script>try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played')}catch(e){}</script>
 
-<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
-<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
+<!-- Light or dark, and the site's hue: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var r=document.documentElement,t,h;try{t=localStorage.getItem('theme');h=localStorage.getItem('hue')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(h)r.style.setProperty('--hue',h)})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -45,21 +45,13 @@
 
 <body>
 
-<!-- Compile-sequence preloader. Removed outright when motion is off. -->
+<!-- The intro: every colour the site comes in, which then folds into the
+     control at the top right. Removed outright when motion is off. -->
 <div class="intro" data-intro aria-hidden="true">
-  <div class="intro__body">
-    <span class="intro__kicker label" data-intro-kicker><span class="mark"></span>Loading portfolio</span>
-    <div class="intro__name">
-      <div class="intro__mask"><div data-intro-word>Omar</div></div>
-      <div class="intro__mask"><div data-intro-word class="accent">Ayman Ali.</div></div>
-    </div>
-  </div>
-  <div class="intro__foot">
-    <div class="intro__status">
-      <span class="intro__log" data-intro-log>Loading projects</span>
-      <span class="intro__count" data-intro-count>000</span>
-    </div>
-    <div class="intro__rail"><div class="intro__bar" data-intro-bar></div></div>
+  <div class="intro__bars" data-intro-bars><span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 2"></span><span style="--i: 3"></span><span style="--i: 4"></span><span style="--i: 5"></span><span style="--i: 6"></span><span style="--i: 7"></span><span style="--i: 8"></span><span style="--i: 9"></span><span style="--i: 10"></span><span style="--i: 11"></span></div>
+  <div class="intro__name">
+    <div class="intro__mask"><div data-intro-word>Omar</div></div>
+    <div class="intro__mask"><div data-intro-word>Ayman Ali</div></div>
   </div>
 </div>
 
@@ -69,76 +61,42 @@
   <a href="#teach">Teach</a>
   <a href="#savesync">SaveSync</a>
   <a href="#about">About</a>
-  <span class="nav__clock" data-clock></span>
-  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
+  <a href="#contact">Contact</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact</a>
+  <label class="hue" data-hue title="Move across to change the site’s colours"><span class="visually-hidden">Site colour</span><input type="range" min="0" max="359" step="1" value="150"></label>
 </nav>
 
-<!-- A tiled desktop: this workspace, then one per plugin (portfolio.js). -->
-<section id="hero" class="desktop" data-desktop>
-  <div class="desktop__track" data-track>
-    <div class="ws ws--home">
-      <div class="win" data-active>
-        <div class="win__body">
-          <h1 class="display">
-            <span class="line-mask"><span data-line>I build what</span></span>
-            <span class="line-mask"><span data-line>my desktop</span></span>
-            <span class="line-mask"><span data-line>was missing.<span class="caret" data-cursor></span></span></span>
-          </h1>
-          <div>
-            <p data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University in Cairo. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
-            <div class="cta-row" data-hero-cta>
-              <a class="btn btn-primary btn-inline" data-magnet href="#dm-archive">See my plugins</a>
-              <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <a class="win win--open" href="#teach" data-hero-fig>
-        <picture data-hero-media>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
-          <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting code on a desktop, then drawing a diagram on its whiteboard.">
-        </picture>
-        <span class="win__title"><b>Teach</b> <span>Draw on your screen</span></span>
-      </a>
-      <a class="win win--open" href="#dm-archive" data-hero-fig>
-        <picture data-hero-media>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/dm-archive.webp">
-          <img src="assets/img/projects/dm-archive.gif" width="960" height="600" alt="DM Archive listing closed Discord chats.">
-        </picture>
-        <span class="win__title"><b>DM Archive</b> <span>Find closed chats</span></span>
-      </a>
-      <a class="win win--open" href="#savesync" data-hero-fig>
-        <picture data-hero-media>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/savesync.webp">
-          <img src="assets/img/projects/savesync.gif" width="960" height="600" alt="SaveSync syncing a library of games.">
-        </picture>
-        <span class="win__title"><b>SaveSync</b> <span>One save, two systems</span></span>
-      </a>
+<section id="hero" class="hero">
+  <h1 class="hero__title">
+    <span class="line-mask"><span data-line>I build what</span></span>
+    <span class="line-mask"><span data-line>my desktop</span></span>
+    <span class="line-mask"><span data-line>was missing.<span class="caret" data-cursor></span></span></span>
+  </h1>
+  <div class="hero__copy">
+    <p data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University in Cairo. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
+    <div class="hero__links" data-hero-cta>
+      <a href="#dm-archive">See my plugins</a>
+      <a data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div data-projects></div>
   </div>
 </section>
+
+<!-- One coloured sheet per plugin; each slides over the last (portfolio.js). -->
+<div class="sheets" data-projects></div>
+
+<main id="about" class="practice tone" style="--shift: 160">
+  <p class="practice__numbers" data-stats data-reveal></p>
+  <div class="hero__links" data-reveal>
+    <a href="activity.html">See the charts</a>
+    <a href="archive.html">Browse solved problems</a>
+  </div>
+</main>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" data-marquee></div>
 </div>
 
-<main id="about" class="shell practice">
-  <div data-reveal>
-    <h2 class="h2">I learn by building things and shipping them.</h2>
-  </div>
-  <div data-reveal>
-    <p class="practice__numbers" data-stats></p>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-inline" href="activity.html">See the charts</a>
-      <a class="btn btn-secondary btn-inline" href="archive.html">Browse solved problems</a>
-    </div>
-  </div>
-</main>
-
-<section id="manifesto" class="poster">
+<section id="manifesto" class="poster tone" style="--shift: 200">
   <div class="shell poster__inner">
     <span class="poster__label" data-manifesto-label>How I think about code</span>
     <h2 data-manifesto>
@@ -148,7 +106,7 @@
   </div>
 </section>
 
-<section id="contact" class="shell" style="padding-top: 96px; padding-bottom: 56px">
+<section id="contact" class="contact">
   <div data-reveal>
     <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com</a>
   </div>

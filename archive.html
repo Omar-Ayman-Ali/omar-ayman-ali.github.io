@@ -6,7 +6,7 @@
 <title>Problems Archive — Omar Ayman Ali</title>
 <meta name="description" content="Every accepted Codeforces submission by Omar Ayman Ali: C++ solutions for Codeforces rounds, Assiut University training sheets, acmASCIS Level 1 training and IEEE CodeRefine.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#eff1f5">
+<meta name="theme-color" content="#87e09c">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Problems Archive — Omar Ayman Ali">
@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#0b4a20">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
-<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
+<!-- Light or dark, and the site's hue: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var r=document.documentElement,t,h;try{t=localStorage.getItem('theme');h=localStorage.getItem('hue')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(h)r.style.setProperty('--hue',h)})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -47,11 +47,11 @@
   <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#difficulty">Difficulty</a>
   <a href="#index">Index</a>
-  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
-  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <a class="btn btn-primary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
+  <a data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
     <span data-cf-handle>Codeforces</span>
   </a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+  <label class="hue" data-hue title="Move across to change the site’s colours"><span class="visually-hidden">Site colour</span><input type="range" min="0" max="359" step="1" value="150"></label>
 </nav>
 
 <header class="archive-header">

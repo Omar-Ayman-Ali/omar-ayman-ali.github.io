@@ -1,84 +1,54 @@
 /* ==========================================================================
-   Colour themes — the ones that ship with Omarchy, whose plugins this site is
-   about. Hex values come from basecamp/omarchy (MIT), themes/<name>/colors.toml.
-   Every tint is mixed from the base colours, so a new theme is one block here
-   and one entry in theme.js. data-theme (light or dark) and data-palette are
-   set on <html> before first paint, and by theme.js.
+   Colour — the whole site is mixed from one number, --hue, which the control
+   at the top right changes (theme.js). Lightness is fixed and only the hue
+   turns, so text stays readable at every setting. data-theme (light or dark)
+   and --hue are set on <html> before first paint.
+
+   .tone repaints a block some degrees further round (--shift), so the sheets
+   differ from each other and still move together.
    ========================================================================== */
 
-/* Catppuccin Latte, the default in light mode. */
 :root {
-  color-scheme: light;
-  --color-bg: #eff1f5;
-  --color-text: #4c4f69;
-  --color-accent: #1e66f5;
-  --on-accent: #ffffff;
-  --wall: #d7d8dc;
-  --panel: #303446;
-  --panel-text: #eff1f5;
-  --panel-accent: #8caaee;
-  --win-edge: #acb0be;
-
-  --bar: 48px;
-  --gap: 10px;
-  --font-heading-weight: 700;
+  --hue: 150;
+  --bar: 60px;
+  --edge: clamp(18px, 3vw, 48px);
+  --font-heading-weight: 800;
 }
 
-:root[data-theme='light'][data-palette='flexoki-light'] {
-  --color-bg: #fffcf0;
-  --color-text: #100f0f;
-  --color-accent: #205ea6;
-  --wall: #e5e2d8;
-  --panel: #1c1b1a;
-  --panel-text: #fffcf0;
-  --panel-accent: #8bb4e0;
-  --win-edge: #b7b5ac;
+:root,
+.tone {
+  --tone: calc(var(--hue) + var(--shift, 0));
+  --color-bg: oklch(0.83 0.13 var(--tone));
+  --color-text: oklch(0.2 0.06 var(--tone));
+  --color-accent: oklch(0.38 0.13 var(--tone));
+  --on-accent: oklch(0.96 0.04 var(--tone));
+  --panel: oklch(0.2 0.06 var(--tone));
+  --panel-text: oklch(0.93 0.06 var(--tone));
+  --panel-accent: oklch(0.83 0.13 var(--tone));
 }
+:root { color-scheme: light; }
 
-/* Tokyo Night, the default in dark mode. */
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --color-bg: #1a1b26;
-  --color-text: #c0caf5;
-  --color-accent: #7aa2f7;
-  --on-accent: #1a1b26;
-  --wall: #0e0e14;
-  --panel: #24283b;
-  --panel-text: #c0caf5;
-  --panel-accent: #7aa2f7;
-  --win-edge: #414868;
+:root[data-theme='dark'],
+[data-theme='dark'] .tone {
+  --color-bg: oklch(0.25 0.065 var(--tone));
+  --color-text: oklch(0.92 0.07 var(--tone));
+  --color-accent: oklch(0.83 0.14 var(--tone));
+  --on-accent: oklch(0.2 0.06 var(--tone));
+  --panel: oklch(0.17 0.045 var(--tone));
+  --panel-text: oklch(0.92 0.07 var(--tone));
+  --panel-accent: oklch(0.83 0.14 var(--tone));
 }
+:root[data-theme='dark'] { color-scheme: dark; }
 
-:root[data-theme='dark'][data-palette='gruvbox'] {
-  --color-bg: #282828;
-  --color-text: #d4be98;
-  --color-accent: #7daea3;
-  --on-accent: #282828;
-  --wall: #161616;
-  --panel: #3c3836;
-  --panel-text: #d4be98;
-  --panel-accent: #7daea3;
-  --win-edge: #665c54;
-}
-
-:root[data-theme='dark'][data-palette='everforest'] {
-  --color-bg: #2d353b;
-  --color-text: #d3c6aa;
-  --color-accent: #7fbbb3;
-  --on-accent: #2d353b;
-  --wall: #181d20;
-  --panel: #343f44;
-  --panel-text: #d3c6aa;
-  --panel-accent: #7fbbb3;
-  --win-edge: #475258;
-}
+.tone { background-color: var(--color-bg); color: var(--color-text); }
 
 /* Ramps run from the background towards the text, so they flip by themselves:
    low numbers are faint lines and fills, high numbers are readable text. */
 :root,
-:root[data-theme] {
-  --poster: var(--color-accent);
-  --poster-text: var(--on-accent);
+:root[data-theme],
+.tone {
+  --poster: var(--color-bg);
+  --poster-text: var(--color-text);
   --color-surface: color-mix(in oklab, var(--color-text) 5%, var(--color-bg));
   --color-divider: color-mix(in srgb, var(--color-text) 36%, transparent);
 

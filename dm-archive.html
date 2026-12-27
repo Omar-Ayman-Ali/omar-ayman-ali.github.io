@@ -6,7 +6,7 @@
 <title>DM Archive — Omar Ayman Ali</title>
 <meta name="description" content="When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#eff1f5">
+<meta name="theme-color" content="#87e09c">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="DM Archive — Omar Ayman Ali">
@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#0b4a20">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
-<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
+<!-- Light or dark, and the site's hue: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var r=document.documentElement,t,h;try{t=localStorage.getItem('theme');h=localStorage.getItem('hue')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(h)r.style.setProperty('--hue',h)})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -40,21 +40,21 @@
 <script type="module" src="assets/js/subpage.js"></script>
 </head>
 
-<body id="top" data-plugin-page>
+<body id="top" class="tone" style="--shift: 40" data-plugin-page>
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
   <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#features">Features</a>
   <a href="#install">Install</a>
-  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
+  <a href="https://github.com/Omar-Ayman-Ali/vesktop-dm-archive" target="_blank" rel="noopener">GitHub</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/vesktop-dm-archive" target="_blank" rel="noopener">GitHub</a>
+  <label class="hue" data-hue title="Move across to change the site’s colours"><span class="visually-hidden">Site colour</span><input type="range" min="0" max="359" step="1" value="150"></label>
 </nav>
 
 <header class="opened">
   <div class="opened__inner archive-header__inner">
-    <div class="win win--name">
+    <div class="opened__copy">
     <span class="kicker" data-hero-kicker><i data-lucide="archive"></i>DM Archive, a plugin for Vesktop</span>
     <h1 class="display display--archive">
       <span class="line-mask"><span data-line>Find the DMs</span></span>
@@ -66,7 +66,7 @@
       <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/vesktop-dm-archive" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
     </div>
-    <figure class="win win--demo">
+    <figure class="opened__demo">
       <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/dm-archive.webp">
       <img src="assets/img/projects/dm-archive.gif" width="960" height="600" alt="DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat.">
@@ -158,7 +158,7 @@ pnpm build</code></pre>
   </section>
 </main>
 
-<section class="poster">
+<section class="poster tone" style="--shift: 80">
   <div class="shell poster--archive">
     <div>
       <span class="poster__label">Next plugin</span>

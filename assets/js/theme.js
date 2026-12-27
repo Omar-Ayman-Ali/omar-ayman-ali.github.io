@@ -1,17 +1,9 @@
 /**
- * Colour themes. The inline script in each page's <head> picks one before
- * first paint: the visitor's saved mode and theme, or their system's mode.
- * This runs the light/dark button and the theme menu, and follows the system
- * until they choose. Each mode remembers its own theme. Colours: theme.css.
+ * Colour. The inline script in each page's <head> restores the visitor's mode
+ * and hue before first paint. This runs the light/dark button, which follows
+ * the system until used, and the colour control: moving the pointer across it
+ * turns --hue, and theme.css mixes the whole site from that.
  */
-
-const THEMES = [
-  { id: 'tokyo-night', name: 'Tokyo Night', mode: 'dark', swatch: ['#1a1b26', '#c0caf5', '#7aa2f7'] },
-  { id: 'gruvbox', name: 'Gruvbox', mode: 'dark', swatch: ['#282828', '#d4be98', '#7daea3'] },
-  { id: 'everforest', name: 'Everforest', mode: 'dark', swatch: ['#2d353b', '#d3c6aa', '#7fbbb3'] },
-  { id: 'catppuccin-latte', name: 'Catppuccin Latte', mode: 'light', swatch: ['#eff1f5', '#4c4f69', '#1e66f5'] },
-  { id: 'flexoki-light', name: 'Flexoki Light', mode: 'light', swatch: ['#fffcf0', '#100f0f', '#205ea6'] },
-];
 
 const root = document.documentElement;
 const system = window.matchMedia('(prefers-color-scheme: dark)');
@@ -23,83 +15,72 @@ const save = (key, value) => {
   try { localStorage.setItem(key, value); } catch {}
 };
 
-/** The theme a mode uses: the saved one, else the first listed for it. */
-const themeFor = mode =>
-  THEMES.find(t => t.mode === mode && t.id === load(`palette-${mode}`)) ?? THEMES.find(t => t.mode === mode);
+/** The browser's own toolbar takes the page colour too. */
+function paintToolbar() {
+  const bg = getComputedStyle(document.querySelector('[data-nav]')).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+}
 
-function apply(theme) {
-  root.dataset.theme = theme.mode;
-  root.dataset.palette = theme.id;
+/* ------------------------------------------------------- light and dark ---- */
 
-  const next = theme.mode === 'dark' ? 'light' : 'dark';
+function setMode(mode) {
+  root.dataset.theme = mode;
+  const next = mode === 'dark' ? 'light' : 'dark';
   document.querySelectorAll('[data-theme-toggle]').forEach(button => {
     button.setAttribute('aria-label', `Switch to ${next} mode`);
     button.title = `Switch to ${next} mode`;
   });
-  document.querySelectorAll('[data-theme-id]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.themeId === theme.id));
-  });
-  const bg = getComputedStyle(root).getPropertyValue('--color-bg').trim();
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
-}
-
-/* ---------------------------------------------------------------- menu ---- */
-
-const picker = document.querySelector('[data-theme-pick]');
-const menu = document.createElement('div');
-menu.className = 'theme-menu';
-menu.id = 'theme-menu';
-menu.hidden = true;
-menu.setAttribute('role', 'group');
-menu.setAttribute('aria-label', 'Theme');
-menu.append(...THEMES.map(theme => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.dataset.themeId = theme.id;
-  const swatch = document.createElement('span');
-  swatch.className = 'theme-menu__swatch';
-  swatch.append(...theme.swatch.map(colour => {
-    const chip = document.createElement('span');
-    chip.style.background = colour;
-    return chip;
-  }));
-  button.append(theme.name, swatch);
-  return button;
-}));
-picker?.after(menu);
-picker?.setAttribute('aria-controls', menu.id);
-
-function setMenu(open) {
-  menu.hidden = !open;
-  picker?.setAttribute('aria-expanded', String(open));
+  paintToolbar();
 }
 
 document.addEventListener('click', event => {
-  const choice = event.target.closest('[data-theme-id]');
-  if (choice) {
-    // The menu stays open, so themes can be tried one after another.
-    const theme = THEMES.find(t => t.id === choice.dataset.themeId);
-    save('theme', theme.mode);
-    save(`palette-${theme.mode}`, theme.id);
-    apply(theme);
-    return;
-  }
-  if (event.target.closest('[data-theme-toggle]')) {
-    const mode = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    save('theme', mode);
-    apply(themeFor(mode));
-  }
-  setMenu(Boolean(event.target.closest('[data-theme-pick]')) && menu.hidden);
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || menu.hidden) return;
-  setMenu(false);
-  picker.focus();
+  if (!event.target.closest('[data-theme-toggle]')) return;
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  save('theme', next);
+  setMode(next);
 });
 
 system.addEventListener('change', event => {
-  if (!load('theme')) apply(themeFor(event.matches ? 'dark' : 'light'));
+  if (!load('theme')) setMode(event.matches ? 'dark' : 'light');
 });
 
-apply(themeFor(root.dataset.theme === 'dark' ? 'dark' : 'light'));
+/* -------------------------------------------------------------- colour ---- */
+
+const control = document.querySelector('[data-hue]');
+const input = control?.querySelector('input');
+
+let hue = null;
+let queued = false;
+let saving;
+
+/** Repaints at most once a frame, however fast the pointer moves. */
+function setHue(value) {
+  hue = Math.round(Math.max(0, Math.min(359, value)));
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    root.style.setProperty('--hue', hue);
+    input.value = hue;
+    clearTimeout(saving);
+    saving = setTimeout(() => {
+      save('hue', hue);
+      paintToolbar();
+    }, 150);
+  });
+}
+
+if (control) {
+  input.value = getComputedStyle(root).getPropertyValue('--hue');
+
+  const fromPointer = event => {
+    const box = control.getBoundingClientRect();
+    setHue(((event.clientX - box.left) / box.width) * 360);
+  };
+  // A mouse only has to pass over it; a finger drags.
+  control.addEventListener('pointermove', fromPointer);
+  control.addEventListener('pointerdown', fromPointer);
+  input.addEventListener('input', () => setHue(input.valueAsNumber));
+}
+
+setMode(root.dataset.theme === 'dark' ? 'dark' : 'light');

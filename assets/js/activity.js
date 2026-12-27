@@ -4,7 +4,7 @@
 
 import { liveData, buildCalendar, streaks, solveTimes, daysFrom, solvedCount } from './data.js';
 import {
-  startMotion, waitForLibs, drawIcons, heatmapHover, countUp, revealBatch, keepCounts, boxHover, heatFocus,
+  startMotion, waitForLibs, drawIcons, heatmapHover, countUp, reducedMotion, revealBatch, keepCounts, boxHover, heatFocus,
 } from './motion.js';
 import { headerEntrance } from './subpage.js';
 
@@ -335,8 +335,10 @@ async function main() {
   const state = await liveData((next, source) => settled.then(() => {
     paint(next, source);
     $$('[data-heat-box]').forEach(heatmapHover);
-    revealBatch();
-    countUp();
+    if (!reducedMotion()) {
+      revealBatch();
+      countUp();
+    }
     window.ScrollTrigger?.refresh();
   }));
   paint(state);

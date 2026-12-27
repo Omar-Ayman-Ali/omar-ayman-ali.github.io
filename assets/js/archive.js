@@ -11,7 +11,7 @@
  */
 
 import { liveData, pendingSolves } from './data.js';
-import { startMotion, waitForLibs, drawIcons, revealBatch, countUp, keepCounts, boxHover } from './motion.js';
+import { startMotion, waitForLibs, drawIcons, revealBatch, countUp, reducedMotion, keepCounts, boxHover } from './motion.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -694,8 +694,10 @@ async function main() {
     state.problems = rows(next);
     renderArchive();
     render();
-    revealBatch();
-    countUp();
+    if (!reducedMotion()) {
+      revealBatch();
+      countUp();
+    }
     $('[data-freshness]').textContent =
       `Archive live · ${new Date().toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })}`;
   }), { problems: true });

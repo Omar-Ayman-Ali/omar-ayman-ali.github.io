@@ -5,7 +5,7 @@
 
 import { liveData, solvedCount } from './data.js';
 import {
-  startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts,
+  startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts, reducedMotion,
 } from './motion.js';
 
 /* --------------------------------------------------------------- utils --- */
@@ -56,8 +56,9 @@ function renderStats(state) {
 }
 
 /**
- * One workspace per featured project: a looping recording of it at work, what
- * it is, and what it does. site.config.json picks them (featuredRepos, in
+ * One sheet per featured project: a looping recording of it at work, what it
+ * is, and what it does. The sheets stick under one another as the page scrolls
+ * (site.css), leaving each name showing as a tab. site.config.json picks them (featuredRepos, in
  * order) and describes them (projects); anything it leaves out falls back to
  * what GitHub says about the repository.
  */
@@ -79,46 +80,40 @@ function renderProjects(state) {
   list.dataset.key = key;
 
   list.replaceChildren(
-    ...repos.map((r, i) => {
+    ...repos.flatMap((r, i) => {
       const p = details[r.name.toLowerCase()] ?? {};
       const title = p.title ?? r.name;
       const id = p.page?.replace('.html', '') ?? r.name.toLowerCase();
 
-      return el('article', { class: `ws ws--${'abc'[i % 3]}`, id }, [
-        el('div', { class: 'win win--name' }, [
-          el('div', { class: 'win__body' }, [
-            el('div', {}, [
-              el('h2', { text: title }),
-              el('p', { class: 'win__kind', text: p.kind ?? r.language ?? 'Repository' }),
+      return [
+        // Marks where the sheet starts: once stuck, the sheet itself no longer
+        // says, so links aim at this instead.
+        el('span', { id, class: 'sheet-mark', style: `--i: ${i}` }),
+        el('article', { class: 'sheet tone', style: `--i: ${i}; --shift: ${(i + 1) * 40}` }, [
+          el('header', { class: 'sheet__tab' }, [
+            el('h2', {}, [el('a', { href: `#${id}`, text: title })]),
+            el('p', { text: p.kind ?? r.language ?? 'Repository' }),
+          ]),
+          el('div', { class: 'sheet__body' }, [
+            p.demo && el('figure', { class: 'sheet__demo', 'data-reveal': '' }, [
+              el('picture', {}, [
+                // A still frame for visitors who ask for less motion.
+                el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
+                // loading comes before src, or the browser starts fetching at once.
+                el('img', { loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
+              ]),
             ]),
-            el('div', {}, [
-              el('p', { text: p.description ?? r.description ?? '' }),
-              el('div', { class: 'cta-row' }, [
-                p.page && el('a', { class: 'btn btn-primary btn-inline', href: p.page, text: `Open ${title}` }),
-                el('a', {
-                  class: 'btn btn-secondary btn-inline',
-                  href: r.url,
-                  target: '_blank',
-                  rel: 'noopener',
-                  'aria-label': `${title} on GitHub`,
-                  text: 'GitHub',
-                }),
+            el('div', { class: 'sheet__copy', 'data-reveal': '' }, [
+              el('p', { class: 'sheet__lead', text: p.description ?? r.description ?? '' }),
+              p.does && el('ul', {}, p.does.map(t => el('li', { text: t }))),
+              el('div', { class: 'hero__links' }, [
+                p.page && el('a', { href: p.page, text: `Open ${title}` }),
+                el('a', { href: r.url, target: '_blank', rel: 'noopener', 'aria-label': `${title} on GitHub`, text: 'GitHub' }),
               ]),
             ]),
           ]),
         ]),
-        p.demo && el('figure', { class: 'win win--demo', 'data-active': '' }, [
-          el('picture', {}, [
-            // A still frame for visitors who ask for less motion.
-            el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
-            // loading comes before src, or the browser starts fetching at once.
-            el('img', { loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
-          ]),
-        ]),
-        p.does && el('div', { class: 'win win--does' }, [
-          el('ul', {}, p.does.map(t => el('li', { text: t }))),
-        ]),
-      ]);
+      ];
     }),
   );
 }
@@ -136,17 +131,6 @@ function renderContacts(state) {
       el('a', { class: 'contact-item', href: c.url, 'data-reveal': '', target: '_blank', rel: 'noopener', text: c.label }),
     ),
   );
-}
-
-/** Cairo time in the bar, for anyone deciding when to write. */
-function startClock() {
-  const clock = $('[data-clock]');
-  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' });
-  const tick = () => {
-    clock.textContent = `${time.format(new Date())} in Cairo`;
-    setTimeout(tick, 60000 - (Date.now() % 60000));
-  };
-  tick();
 }
 
 function renderMarquee() {
@@ -170,13 +154,13 @@ function renderFreshness(state) {
 /* ------------------------------------------------------------ page motion -- */
 
 /**
- * The compile-sequence preloader. Resolves once the page is revealed.
+ * The intro: twelve bands, one for each stretch of the colour control, rise to
+ * fill the screen behind the name. Then the whole spectrum shrinks into the
+ * control at the top right, uncovering the page and showing where the colours
+ * live. Resolves as the page is uncovered.
  *
- * Kept cheap per frame so it holds 60fps: only transforms and opacity are
- * tweened (the exit slides the panel away instead of animating a full-screen
- * clip-path, which repaints every pixel each frame), text nodes are only
- * written when their value actually changes, and the timeline is started a
- * frame after the heavy page setup so its first frames are not a jump.
+ * Only transforms and opacity are tweened, and the timeline starts a frame
+ * after the heavy page setup so its first frames are not a jump.
  */
 function playIntro(gsap, lenis, ease) {
   const intro = $('[data-intro]');
@@ -188,50 +172,31 @@ function playIntro(gsap, lenis, ease) {
   }
 
   lenis?.stop();
-  const count = intro.querySelector('[data-intro-count]');
-  const log = intro.querySelector('[data-intro-log]');
-  const steps = ['Loading projects', 'Reading Codeforces', 'Reading GitHub', 'Ready'];
-  const progress = { p: 0 };
-  let shownCount = -1;
-  let shownStep = -1;
-
-  const LOAD = 2.4; // counter + rail duration, seconds
-  const EXIT = 1;
-
-  const tl = gsap.timeline({ paused: true, defaults: { ease } })
-    .from('[data-intro-kicker]', { y: 16, opacity: 0, duration: 0.7 })
-    .from('[data-intro-word]', { yPercent: 110, duration: 1.3, stagger: 0.14 }, 0.1)
-    .to(progress, {
-      p: 100,
-      duration: LOAD,
-      ease: 'power2.inOut',
-      onUpdate: () => {
-        const n = Math.round(progress.p);
-        if (n !== shownCount) {
-          shownCount = n;
-          count.textContent = String(n).padStart(3, '0');
-        }
-        const step = Math.min(3, Math.floor(progress.p / 34));
-        if (step !== shownStep) {
-          shownStep = step;
-          log.textContent = steps[step];
-        }
-      },
-    }, 0.2)
-    .to('[data-intro-bar]', { scaleX: 1, duration: LOAD, ease: 'power2.inOut' }, 0.2)
-    .to('[data-intro-word]', { yPercent: -110, duration: 0.7, stagger: 0.06, ease: 'power3.in' }, '+=0.15')
-    .to(intro, { yPercent: -100, duration: EXIT, ease: 'expo.inOut' }, '-=0.2')
-    .add(() => {
-      intro.remove();
-      lenis?.start();
-      window.ScrollTrigger?.refresh();
-    });
-
-  // Hand the hero its cue as the panel starts to leave.
-  const exitAt = tl.duration() - EXIT;
+  const bars = $('[data-intro-bars]', intro);
+  const control = () => $('[data-hue]').getBoundingClientRect();
 
   return new Promise(resolve => {
-    tl.call(resolve, null, exitAt);
+    const tl = gsap.timeline({ paused: true, defaults: { ease } })
+      .from(bars.children, { yPercent: 101, duration: 0.9, ease: 'expo.out', stagger: 0.05 })
+      .from('[data-intro-word]', { yPercent: 135, duration: 1, stagger: 0.1 }, 0.5)
+      .to('[data-intro-word]', { yPercent: -135, duration: 0.5, stagger: 0.05, ease: 'power3.in' }, 1.9)
+      .add('fold', 2.3)
+      .set(intro, { backgroundColor: 'transparent' }, 'fold')
+      .to(bars, {
+        x: () => control().left,
+        y: () => control().top,
+        scaleX: () => control().width / window.innerWidth,
+        scaleY: () => control().height / window.innerHeight,
+        duration: 1,
+        ease: 'expo.inOut',
+      }, 'fold')
+      .call(resolve, null, 'fold+=0.45')
+      .add(() => {
+        intro.remove();
+        lenis?.start();
+        window.ScrollTrigger?.refresh();
+      });
+
     // Wait for webfonts (so the name never reflows mid-animation) and for two
     // frames, so the page setup that ran this tick has been painted.
     const fonts = Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1200))]);
@@ -247,13 +212,9 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   const heroTimeline = gsap.timeline({ paused: true, defaults: { ease } })
     .from('[data-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.3)
     .from('[data-hero-sub]', { y: 24, opacity: 0, duration: 0.8 }, '-=0.8')
-    .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6')
-    .from('[data-hero-fig]', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'expo.inOut' }, 0.5)
-    .from('[data-hero-fig] [data-hero-media]', { opacity: 0, y: 10, duration: 0.6 }, '-=0.3');
+    .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6');
   // The from-states are applied now, so the CSS hold on the hero can lift.
   document.documentElement.classList.add('hero-ready');
-
-  workspaces(gsap, ScrollTrigger, lenis);
 
   // The infinite loops only run while they are on screen: created paused,
   // and their triggers start them (onToggle also fires on load when in range).
@@ -303,84 +264,6 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   playIntro(gsap, lenis, ease).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(() => heroTimeline.play())),
   );
-}
-
-/**
- * Pins the desktop and slides from one workspace to the next as you scroll.
- * Each one holds still for a while before the next slides in. Too small a
- * screen for tiles leaves the workspaces stacked, as the stylesheet has them.
- */
-function workspaces(gsap, ScrollTrigger, lenis) {
-  const desktop = $('[data-desktop]');
-  const track = $('[data-track]');
-  const nav = $('[data-nav]');
-  const panels = () => $$('.ws', track);
-  const links = $$('a[href^="#"]', nav);
-
-  const mark = panel => links.forEach(link => {
-    const here = panel && (link.hash === `#${panel.id}` || (!panel.id && link.hash === '#hero'));
-    if (here) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
-
-  gsap.matchMedia().add('(min-width: 1000px) and (min-height: 600px)', () => {
-    const last = panels().length - 1;
-    if (last < 1) return undefined;
-    desktop.classList.add('is-sliding');
-
-    const HOLD = 0.6; // against a slide of 1
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: desktop,
-        start: () => `top ${nav.offsetHeight}px`,
-        end: () => `+=${last * window.innerHeight * 1.1}`,
-        pin: true,
-        scrub: true,
-        onToggle: self => mark(self.isActive ? panels()[at(self.progress)] : null),
-        onUpdate: self => mark(self.isActive ? panels()[at(self.progress)] : null),
-      },
-    });
-    const at = progress => Math.round(progress * last);
-    timeline.to({}, { duration: HOLD / 2 });
-    for (let i = 1; i <= last; i++) {
-      timeline
-        .to(track, { xPercent: -100 * i, duration: 1, ease: 'power2.inOut' })
-        .to({}, { duration: i === last ? HOLD / 2 : HOLD });
-    }
-    const st = timeline.scrollTrigger;
-    // Short of the very end for the last one, so the desktop is still pinned.
-    const show = i => lenis.scrollTo(st.start + (st.end - st.start) * Math.min(i / last, 0.98));
-
-    // Every workspace shares one scroll position, so links to them (and the
-    // keyboard reaching into one) are turned into a place along the pin.
-    const onClick = event => {
-      const link = event.target.closest?.('a[href^="#"]');
-      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey) return;
-      const i = panels().findIndex(p => p.id && `#${p.id}` === link.hash);
-      if (i < 0) return;
-      event.preventDefault();
-      show(i);
-      history.replaceState(null, '', link.hash);
-    };
-    const onFocus = event => {
-      if (!event.target.matches(':focus-visible')) return;
-      const i = panels().findIndex(p => p.contains(event.target));
-      if (i >= 0 && i !== at(st.progress)) show(i);
-    };
-    document.addEventListener('click', onClick, true);
-    track.addEventListener('focusin', onFocus);
-
-    // Arriving on a link to one plugin.
-    const linked = panels().findIndex(p => p.id && `#${p.id}` === window.location.hash);
-    if (linked > 0) setTimeout(() => show(linked), 500);
-
-    return () => {
-      desktop.classList.remove('is-sliding');
-      document.removeEventListener('click', onClick, true);
-      track.removeEventListener('focusin', onFocus);
-      mark(null);
-    };
-  });
 }
 
 /**
@@ -469,7 +352,6 @@ function paint(state, source) {
 }
 
 async function main() {
-  startClock();
   renderMarquee();
 
   // Something shown on the page changed (polls that bring back the same
@@ -479,8 +361,10 @@ async function main() {
   // refresh cost a few frames, so they wait out the intro and hero entrance.
   const state = await liveData((next, source) => heroSettled.then(() => {
     paint(next, source);
-    revealBatch();
-    countUp();
+    if (!reducedMotion()) {
+      revealBatch();
+      countUp();
+    }
     window.ScrollTrigger?.refresh();
   }));
 
