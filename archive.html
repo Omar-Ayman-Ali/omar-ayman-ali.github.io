@@ -6,7 +6,7 @@
 <title>Problems Archive — Omar Ayman Ali</title>
 <meta name="description" content="Every accepted Codeforces submission by Omar Ayman Ali: C++ solutions for Codeforces rounds, Assiut University training sheets, acmASCIS Level 1 training and IEEE CodeRefine.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f2f4f8">
+<meta name="theme-color" content="#eff1f5">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Problems Archive — Omar Ayman Ali">
@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#2440e0">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark: the saved choice, else the system's. Before first paint. -->
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -44,28 +44,29 @@
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#difficulty">Difficulty</a>
   <a href="#index">Index</a>
+  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
   <a class="btn btn-primary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-    <span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
+    <span data-cf-handle>Codeforces</span>
   </a>
 </nav>
 
 <header class="archive-header">
   <div class="shell archive-header__inner">
-    <span class="kicker" data-hero-kicker><i data-lucide="archive"></i>Codeforces archive · <span data-repo-slug>codeforces-solutions</span></span>
+    <span class="kicker" data-hero-kicker><i data-lucide="archive"></i><span data-repo-slug>codeforces-solutions</span></span>
     <h1 class="display display--archive">
       <span class="line-mask"><span data-line>Every accepted</span></span>
-      <span class="line-mask"><span data-line class="accent">submission.</span></span>
+      <span class="line-mask"><span data-line>submission.</span></span>
     </h1>
     <p class="lead" data-hero-sub>C++ solutions for Codeforces rounds, Assiut University training sheets, acmASCIS Level 1 training and IEEE CodeRefine. Each one is tested and accepted, and synced automatically from Codeforces into the repository.</p>
     <div class="cta-row" data-hero-cta>
       <a class="btn btn-primary btn-inline" data-repo-link href="https://github.com/Omar-Ayman-Ali/codeforces-solutions" target="_blank" rel="noopener">
         <i data-lucide="git-branch"></i>View on GitHub
       </a>
-      <a class="btn btn-ghost btn-inline" href="#index">Browse the index <i data-lucide="arrow-down-right"></i></a>
+      <a class="btn btn-ghost btn-inline" href="#index">Browse the index</a>
     </div>
   </div>
 </header>
@@ -79,7 +80,6 @@
   <section id="difficulty" class="section split">
     <div>
       <div data-reveal>
-        <span class="eyebrow">01 — Difficulty breakdown</span>
         <h2 class="h2" style="margin-bottom: 12px" data-difficulty-title>Difficulty.</h2>
         <p style="font-size: 16px; line-height: 26px; margin: 0 0 32px; max-width: 48ch" data-difficulty-note></p>
       </div>
@@ -104,7 +104,6 @@
 
     <div>
       <div data-reveal>
-        <span class="eyebrow">02 — Top tags</span>
         <h2 class="h2" style="margin-bottom: 12px">What I practise.</h2>
         <p style="font-size: 16px; line-height: 26px; margin: 0 0 32px; max-width: 48ch">Click a tag to filter the index below.</p>
       </div>
@@ -117,7 +116,6 @@
   <section id="index" class="section">
     <div class="section-head" data-reveal style="margin-bottom: 32px">
       <div>
-        <span class="eyebrow">03 — Solved problems index</span>
         <h2 class="h2">Search the archive.</h2>
       </div>
       <span class="index-count"><strong data-match-count>0</strong> of <span data-total>0</span> indexed</span>
@@ -170,7 +168,7 @@
     <h2>
       <span class="poster__line"><span data-word>One</span> <span data-word>submission</span> <span data-word>at</span> <span data-word>a</span> <span data-word>time.</span></span>
     </h2>
-    <a class="poster__back" href="index.html"><i data-lucide="arrow-left"></i>Back to portfolio</a>
+    <a class="poster__back" href="index.html">Back to portfolio</a>
   </div>
 </section>
 

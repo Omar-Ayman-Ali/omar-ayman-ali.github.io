@@ -5,7 +5,7 @@
 
 import { liveData, solvedCount } from './data.js';
 import {
-  startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts, boxHover,
+  startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts,
 } from './motion.js';
 
 /* --------------------------------------------------------------- utils --- */
@@ -36,45 +36,6 @@ const fmt = n => Number(n).toLocaleString('en');
 
 /* --------------------------------------------------- static page content -- */
 
-// Everything here should be checkable against a public repository.
-const PILLARS = [
-  {
-    num: '01',
-    icon: 'monitor',
-    title: 'Linux desktop plugins',
-    body: 'Plugins for the Omarchy shell: drawing and presenting on screen, syncing game saves with Windows, and locking the PC when a phone disconnects.',
-    tags: ['Teach', 'SaveSync', 'Phone Lock'],
-  },
-  {
-    num: '02',
-    icon: 'message-square',
-    title: 'Discord plugins',
-    body: 'Plugins for Vencord and Vesktop: finding closed DMs, searching messages quickly, and managing or exporting your own messages.',
-    tags: ['DM Archive', 'Fast Search', 'Message Manager'],
-  },
-];
-
-const ARSENAL = [
-  {
-    label: 'Platforms',
-    icon: 'layers',
-    items: [
-      { name: 'Omarchy', note: 'Shell plugins for a Linux desktop' },
-      { name: 'Vencord & Vesktop', note: 'Plugins for the Discord client' },
-      { name: 'The web', note: 'This site, and a storefront training project' },
-    ],
-  },
-  {
-    label: 'C++ practice',
-    icon: 'code',
-    items: [
-      { name: 'Codeforces', note: 'Implementation, math, greedy and sorting' },
-      { name: 'Training sheets', note: 'Assiut University, acmASCIS, IEEE CodeRefine' },
-      { name: 'Hospital system', note: 'A university team project for the terminal' },
-    ],
-  },
-];
-
 const MARQUEE = [
   'C++', 'Omarchy', 'Java', 'Vesktop', 'Python',
   'JavaScript', 'Vencord', 'Codeforces',
@@ -82,87 +43,21 @@ const MARQUEE = [
 
 /* ------------------------------------------------------------- renderers -- */
 
+/** The live numbers, as a sentence. */
 function renderStats(state) {
   const cf = state.codeforces;
-  const stats = [
-    { icon: 'folder-git-2', value: fmt(state.github?.publicRepos ?? 0), label: 'Public repositories' },
-    { icon: 'check-check', value: fmt(solvedCount(state)), label: 'Problems solved on Codeforces' },
-    {
-      icon: 'trending-up',
-      value: cf ? fmt(cf.maxRating) : '—',
-      label: cf ? `Peak rating · ${cf.contests.length} rated round${cf.contests.length === 1 ? '' : 's'}` : 'Peak rating',
-    },
-    { icon: 'graduation-cap', value: 'ASU', label: 'AI Department, Year 2' },
-  ];
+  const count = n => el('span', { 'data-count': '', text: fmt(n) });
 
-  keepCounts($('[data-stats]'), root => root.replaceChildren(
-    ...stats.map(s =>
-      el('div', { class: 'stat', 'data-reveal': '', 'data-box': '' }, [
-        icon(s.icon),
-        el('p', { class: 'stat__value', 'data-count': '', text: s.value }),
-        el('p', { class: 'stat__label', text: s.label }),
-      ]),
-    ),
-  ));
-}
-
-function renderFacts(state) {
-  const cf = state.codeforces;
-  const facts = [
-    { icon: 'map-pin', k: 'Based in', v: 'Cairo, Egypt' },
-    { icon: 'crosshair', k: 'Focus', v: 'Omarchy and Vesktop plugins' },
-    { icon: 'at-sign', k: 'Handle', v: cf?.handle ?? state.config.handles.codeforces },
-    { icon: 'building-2', k: 'Organization', v: cf?.organization || state.config.identity.university },
-  ];
-
-  $('[data-facts]').replaceChildren(
-    ...facts.map(f =>
-      el('div', { class: 'fact' }, [
-        icon(f.icon),
-        el('span', { class: 'k', text: f.k }),
-        el('span', { class: 'v', text: f.v }),
-      ]),
-    ),
-  );
-}
-
-function renderPillars() {
-  $('[data-pillars]').replaceChildren(
-    ...PILLARS.map(p =>
-      el('article', { class: 'pillar', 'data-reveal': '' }, [
-        el('div', { class: 'pillar__top' }, [
-          el('span', { class: 'pillar__icon' }, [icon(p.icon)]),
-          el('span', { class: 'pillar__num', text: p.num }),
-        ]),
-        el('h3', { text: p.title }),
-        el('p', { text: p.body }),
-        el('div', { class: 'tags' }, p.tags.map(t => el('span', { class: 'tag tag-outline', text: t }))),
-      ]),
-    ),
-  );
-}
-
-function renderArsenal() {
-  $('[data-arsenal]').replaceChildren(
-    ...ARSENAL.map(g =>
-      el('div', { class: 'arsenal', 'data-reveal': '' }, [
-        el('div', { class: 'arsenal__head' }, [icon(g.icon), g.label]),
-        el('div', { class: 'arsenal__list' },
-          g.items.map(it =>
-            el('div', { class: 'arsenal__item' }, [
-              el('div', { class: 'n', text: it.name }),
-              el('div', { class: 'note', text: it.note }),
-            ]),
-          ),
-        ),
-      ]),
-    ),
-  );
+  keepCounts($('[data-stats]'), root => root.replaceChildren(...[
+    'Since October 2025 I’ve solved ', count(solvedCount(state)), ' problems on Codeforces in C++',
+    ...(cf ? [', with a peak rating of ', count(cf.maxRating)] : []),
+    '. My code is public: ', count(state.github?.publicRepos ?? 0), ' repositories on GitHub, and every solution I get accepted.',
+  ]));
 }
 
 /**
- * The featured projects: a looping recording of each one at work, a short
- * description and its link. site.config.json picks them (featuredRepos, in
+ * One workspace per featured project: a looping recording of it at work, what
+ * it is, and what it does. site.config.json picks them (featuredRepos, in
  * order) and describes them (projects); anything it leaves out falls back to
  * what GitHub says about the repository.
  */
@@ -187,9 +82,32 @@ function renderProjects(state) {
     ...repos.map((r, i) => {
       const p = details[r.name.toLowerCase()] ?? {};
       const title = p.title ?? r.name;
+      const id = p.page?.replace('.html', '') ?? r.name.toLowerCase();
 
-      return el('article', { class: 'project', 'data-reveal': '' }, [
-        p.demo && el('figure', { class: 'project__demo' }, [
+      return el('article', { class: `ws ws--${'abc'[i % 3]}`, id }, [
+        el('div', { class: 'win win--name' }, [
+          el('div', { class: 'win__body' }, [
+            el('div', {}, [
+              el('h2', { text: title }),
+              el('p', { class: 'win__kind', text: p.kind ?? r.language ?? 'Repository' }),
+            ]),
+            el('div', {}, [
+              el('p', { text: p.description ?? r.description ?? '' }),
+              el('div', { class: 'cta-row' }, [
+                p.page && el('a', { class: 'btn btn-primary btn-inline', href: p.page, text: `Open ${title}` }),
+                el('a', {
+                  class: 'btn btn-secondary btn-inline',
+                  href: r.url,
+                  target: '_blank',
+                  rel: 'noopener',
+                  'aria-label': `${title} on GitHub`,
+                  text: 'GitHub',
+                }),
+              ]),
+            ]),
+          ]),
+        ]),
+        p.demo && el('figure', { class: 'win win--demo', 'data-active': '' }, [
           el('picture', {}, [
             // A still frame for visitors who ask for less motion.
             el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
@@ -197,23 +115,10 @@ function renderProjects(state) {
             el('img', { loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
           ]),
         ]),
-        el('div', { class: 'project__copy' }, [
-          el('span', { class: 'project__kind', text: `${String(i + 1).padStart(2, '0')} — ${p.kind ?? r.language ?? 'Repository'}` }),
-          el('h3', { text: title }),
-          el('p', { text: p.description ?? r.description ?? '' }),
-          p.does && el('ul', { class: 'project__does' }, p.does.map(t => el('li', { text: t }))),
-          el('div', { class: 'project__links' }, [
-            p.page && el('a', { class: 'project__link', href: p.page }, [`About ${title}`, icon('arrow-right')]),
-            el('a', {
-              class: 'project__link project__link--quiet',
-              href: r.url,
-              target: '_blank',
-              rel: 'noopener',
-              'aria-label': `${title} on GitHub`,
-            }, ['GitHub', icon('arrow-up-right')]),
-          ].filter(Boolean)),
+        p.does && el('div', { class: 'win win--does' }, [
+          el('ul', {}, p.does.map(t => el('li', { text: t }))),
         ]),
-      ].filter(Boolean));
+      ]);
     }),
   );
 }
@@ -221,28 +126,27 @@ function renderProjects(state) {
 function renderContacts(state) {
   const { identity, handles } = state.config;
   const contacts = [
-    { icon: 'mail', label: 'Email', value: identity.email, url: `mailto:${identity.email}` },
-    { icon: 'git-branch', label: 'GitHub', value: handles.github, url: `https://github.com/${handles.github}` },
-    { icon: 'trophy', label: 'Codeforces', value: handles.codeforces, url: `https://codeforces.com/profile/${handles.codeforces}` },
-    { icon: 'briefcase', label: 'LinkedIn', value: identity.linkedin.replace(/.*\/in\/|\/$/g, ''), url: identity.linkedin },
+    { label: 'GitHub', url: `https://github.com/${handles.github}` },
+    { label: 'Codeforces', url: `https://codeforces.com/profile/${handles.codeforces}` },
+    { label: 'LinkedIn', url: identity.linkedin },
   ];
 
   $('[data-contacts]').replaceChildren(
     ...contacts.map(c =>
-      el('a', {
-        class: 'contact-item',
-        href: c.url,
-        'data-reveal': '',
-        ...(c.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' }),
-      }, [
-        el('span', { class: 'contact-item__icon' }, [icon(c.icon)]),
-        el('span', { class: 'contact-item__text' }, [
-          el('span', { class: 'contact-item__label', text: c.label }),
-          el('span', { class: 'contact-item__value', text: c.value }),
-        ]),
-      ]),
+      el('a', { class: 'contact-item', href: c.url, 'data-reveal': '', target: '_blank', rel: 'noopener', text: c.label }),
     ),
   );
+}
+
+/** Cairo time in the bar, for anyone deciding when to write. */
+function startClock() {
+  const clock = $('[data-clock]');
+  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' });
+  const tick = () => {
+    clock.textContent = `${time.format(new Date())} in Cairo`;
+    setTimeout(tick, 60000 - (Date.now() % 60000));
+  };
+  tick();
 }
 
 function renderMarquee() {
@@ -259,7 +163,7 @@ function renderFreshness(state) {
   if (!stamp) return;
   const when = new Date(stamp);
   $('[data-freshness]').textContent =
-    `Data ${state.refreshedAt ? 'live' : 'synced'} · ${when.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    `Data ${state.refreshedAt ? 'live' : 'synced'}, ${when.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })}`;
   $('[data-year]').textContent = String(new Date().getFullYear());
 }
 
@@ -341,8 +245,7 @@ function playIntro(gsap, lenis, ease) {
 
 function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   const heroTimeline = gsap.timeline({ paused: true, defaults: { ease } })
-    .from('[data-hero-kicker]', { y: 20, opacity: 0, duration: 0.6 })
-    .from('[data-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, '-=0.3')
+    .from('[data-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.3)
     .from('[data-hero-sub]', { y: 24, opacity: 0, duration: 0.8 }, '-=0.8')
     .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6')
     .from('[data-hero-fig]', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'expo.inOut' }, 0.5)
@@ -350,11 +253,7 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   // The from-states are applied now, so the CSS hold on the hero can lift.
   document.documentElement.classList.add('hero-ready');
 
-  gsap.to('[data-hero-fig]', {
-    yPercent: -10,
-    ease: 'none',
-    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
+  workspaces(gsap, ScrollTrigger, lenis);
 
   // The infinite loops only run while they are on screen: created paused,
   // and their triggers start them (onToggle also fires on load when in range).
@@ -404,6 +303,84 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   playIntro(gsap, lenis, ease).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(() => heroTimeline.play())),
   );
+}
+
+/**
+ * Pins the desktop and slides from one workspace to the next as you scroll.
+ * Each one holds still for a while before the next slides in. Too small a
+ * screen for tiles leaves the workspaces stacked, as the stylesheet has them.
+ */
+function workspaces(gsap, ScrollTrigger, lenis) {
+  const desktop = $('[data-desktop]');
+  const track = $('[data-track]');
+  const nav = $('[data-nav]');
+  const panels = () => $$('.ws', track);
+  const links = $$('a[href^="#"]', nav);
+
+  const mark = panel => links.forEach(link => {
+    const here = panel && (link.hash === `#${panel.id}` || (!panel.id && link.hash === '#hero'));
+    if (here) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+
+  gsap.matchMedia().add('(min-width: 1000px) and (min-height: 600px)', () => {
+    const last = panels().length - 1;
+    if (last < 1) return undefined;
+    desktop.classList.add('is-sliding');
+
+    const HOLD = 0.6; // against a slide of 1
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: desktop,
+        start: () => `top ${nav.offsetHeight}px`,
+        end: () => `+=${last * window.innerHeight * 1.1}`,
+        pin: true,
+        scrub: true,
+        onToggle: self => mark(self.isActive ? panels()[at(self.progress)] : null),
+        onUpdate: self => mark(self.isActive ? panels()[at(self.progress)] : null),
+      },
+    });
+    const at = progress => Math.round(progress * last);
+    timeline.to({}, { duration: HOLD / 2 });
+    for (let i = 1; i <= last; i++) {
+      timeline
+        .to(track, { xPercent: -100 * i, duration: 1, ease: 'power2.inOut' })
+        .to({}, { duration: i === last ? HOLD / 2 : HOLD });
+    }
+    const st = timeline.scrollTrigger;
+    // Short of the very end for the last one, so the desktop is still pinned.
+    const show = i => lenis.scrollTo(st.start + (st.end - st.start) * Math.min(i / last, 0.98));
+
+    // Every workspace shares one scroll position, so links to them (and the
+    // keyboard reaching into one) are turned into a place along the pin.
+    const onClick = event => {
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey) return;
+      const i = panels().findIndex(p => p.id && `#${p.id}` === link.hash);
+      if (i < 0) return;
+      event.preventDefault();
+      show(i);
+      history.replaceState(null, '', link.hash);
+    };
+    const onFocus = event => {
+      if (!event.target.matches(':focus-visible')) return;
+      const i = panels().findIndex(p => p.contains(event.target));
+      if (i >= 0 && i !== at(st.progress)) show(i);
+    };
+    document.addEventListener('click', onClick, true);
+    track.addEventListener('focusin', onFocus);
+
+    // Arriving on a link to one plugin.
+    const linked = panels().findIndex(p => p.id && `#${p.id}` === window.location.hash);
+    if (linked > 0) setTimeout(() => show(linked), 500);
+
+    return () => {
+      desktop.classList.remove('is-sliding');
+      document.removeEventListener('click', onClick, true);
+      track.removeEventListener('focusin', onFocus);
+      mark(null);
+    };
+  });
 }
 
 /**
@@ -485,7 +462,6 @@ function manifesto(gsap, ScrollTrigger, ease) {
 function paint(state, source) {
   if (!source || source === 'codeforces') {
     renderStats(state);
-    renderFacts(state);
   }
   if (!source || source === 'github') renderProjects(state);
   renderFreshness(state);
@@ -493,8 +469,7 @@ function paint(state, source) {
 }
 
 async function main() {
-  renderPillars();
-  renderArsenal();
+  startClock();
   renderMarquee();
 
   // Something shown on the page changed (polls that bring back the same
@@ -514,7 +489,6 @@ async function main() {
 
   await waitForLibs();
   if (!startMotion({ onContext: pageMotion }).lenis) settleHero(); // nothing to wait for
-  boxHover('[data-stats]');
 }
 
 let settleHero;

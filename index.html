@@ -6,7 +6,7 @@
 <title>Omar Ayman Ali — Linux desktop and Discord plugins</title>
 <meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University who builds plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f2f4f8">
+<meta name="theme-color" content="#eff1f5">
 <link rel="canonical" href="https://omar-ayman-ali.github.io/">
 
 <meta property="og:type" content="website">
@@ -21,14 +21,14 @@
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#2440e0">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
 
 <!-- The intro plays once per browser session (tab): a refresh skips it. Runs
      before first paint so the panel never flashes. -->
 <script>try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played')}catch(e){}</script>
 
-<!-- Light or dark: the saved choice, else the system's. Before first paint. -->
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -64,48 +64,60 @@
 </div>
 
 <nav class="nav" data-nav>
-  <span class="nav-brand"><span class="mark"></span>Omar Ali</span>
-  <a href="#projects">Projects</a>
+  <a href="#hero" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a href="#dm-archive">DM Archive</a>
+  <a href="#teach">Teach</a>
+  <a href="#savesync">SaveSync</a>
   <a href="#about">About</a>
-  <a href="#work">What I build</a>
-  <a href="#practice">Practice</a>
+  <span class="nav__clock" data-clock></span>
+  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
+  <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact</a>
 </nav>
 
-<section id="hero" class="hero">
-  <div class="shell hero__inner">
-    <div class="hero__title">
-      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · Cairo</span>
-      <h1 class="display">
-        <span class="line-mask"><span data-line>I build what</span></span>
-        <span class="line-mask"><span data-line>my desktop</span></span>
-        <span class="line-mask"><span data-line class="accent">was missing.<span class="caret" data-cursor></span></span></span>
-      </h1>
-    </div>
-    <div class="hero__copy">
-      <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
-      <div class="cta-row" data-hero-cta>
-        <a class="btn btn-primary btn-inline" data-magnet href="#projects">See my plugins <i data-lucide="arrow-down-right"></i></a>
-        <a class="btn btn-ghost btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
+<!-- A tiled desktop: this workspace, then one per plugin (portfolio.js). -->
+<section id="hero" class="desktop" data-desktop>
+  <div class="desktop__track" data-track>
+    <div class="ws ws--home">
+      <div class="win" data-active>
+        <div class="win__body">
+          <h1 class="display">
+            <span class="line-mask"><span data-line>I build what</span></span>
+            <span class="line-mask"><span data-line>my desktop</span></span>
+            <span class="line-mask"><span data-line>was missing.<span class="caret" data-cursor></span></span></span>
+          </h1>
+          <div>
+            <p data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University in Cairo. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
+            <div class="cta-row" data-hero-cta>
+              <a class="btn btn-primary btn-inline" data-magnet href="#dm-archive">See my plugins</a>
+              <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
       </div>
+      <a class="win win--open" href="#teach" data-hero-fig>
+        <picture data-hero-media>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
+          <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting code on a desktop, then drawing a diagram on its whiteboard.">
+        </picture>
+        <span class="win__title"><b>Teach</b> <span>Draw on your screen</span></span>
+      </a>
+      <a class="win win--open" href="#dm-archive" data-hero-fig>
+        <picture data-hero-media>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/dm-archive.webp">
+          <img src="assets/img/projects/dm-archive.gif" width="960" height="600" alt="DM Archive listing closed Discord chats.">
+        </picture>
+        <span class="win__title"><b>DM Archive</b> <span>Find closed chats</span></span>
+      </a>
+      <a class="win win--open" href="#savesync" data-hero-fig>
+        <picture data-hero-media>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/savesync.webp">
+          <img src="assets/img/projects/savesync.gif" width="960" height="600" alt="SaveSync syncing a library of games.">
+        </picture>
+        <span class="win__title"><b>SaveSync</b> <span>One save, two systems</span></span>
+      </a>
     </div>
-
-    <figure class="code-figure" data-hero-fig>
-      <figcaption>
-        <span class="btn-inline"><i data-lucide="pen-tool"></i>Teach</span>
-        <span style="color: var(--color-accent-700)">Omarchy plugin</span>
-      </figcaption>
-      <picture data-hero-media>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
-        <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting code on a desktop, then drawing a diagram on its whiteboard.">
-      </picture>
-      <nav class="code-figure__metrics" aria-label="Plugins">
-        <a href="dm-archive.html">DM Archive</a>
-        <a href="teach.html">Teach</a>
-        <a href="savesync.html">SaveSync</a>
-      </nav>
-    </figure>
+    <div data-projects></div>
   </div>
 </section>
 
@@ -113,78 +125,22 @@
   <div class="marquee__track" data-marquee></div>
 </div>
 
-<section id="projects" class="projects">
-  <div class="shell">
-    <div class="section-head">
-      <div data-reveal>
-        <span class="eyebrow">01 — Selected projects</span>
-        <h2 class="h2">Things I’ve made.</h2>
-      </div>
-      <a class="btn btn-inline projects__all" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-        <i data-lucide="git-branch"></i>All on GitHub <i data-lucide="arrow-up-right"></i>
-      </a>
-    </div>
-    <hr class="hr" data-rule>
-    <div class="project-list" data-projects></div>
+<main id="about" class="shell practice">
+  <div data-reveal>
+    <h2 class="h2">I learn by building things and shipping them.</h2>
   </div>
-</section>
-
-<main class="shell">
-
-  <section id="about" class="section about">
-    <div data-reveal>
-      <span class="eyebrow">02 — About</span>
-      <h2 class="h2">I learn by building things and shipping them.</h2>
+  <div data-reveal>
+    <p class="practice__numbers" data-stats></p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-inline" href="activity.html">See the charts</a>
+      <a class="btn btn-secondary btn-inline" href="archive.html">Browse solved problems</a>
     </div>
-    <div class="prose" data-reveal>
-      <p>I study Artificial Intelligence at National Ain Shams University. Outside class I build plugins for Omarchy and Vesktop.</p>
-      <p>I also practise problem-solving in C++ on Codeforces, where I started in October 2025. Every accepted solution goes into a public archive.</p>
-      <div class="facts" data-facts></div>
-    </div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="work" class="section--head">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">03 — What I build</span>
-        <h2 class="h2">Two kinds of plugin.</h2>
-      </div>
-    </div>
-    <div class="cell-grid cell-grid--2" data-pillars></div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="arsenal" class="section">
-    <div data-reveal>
-      <span class="eyebrow">04 — Tools</span>
-      <h2 class="h2" style="margin-bottom: 40px">What I build with.</h2>
-    </div>
-    <div class="cell-grid cell-grid--3" data-arsenal></div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="practice" class="section">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">05 — Practice</span>
-        <h2 class="h2">Codeforces and GitHub.</h2>
-      </div>
-      <div class="cta-row" style="margin: 0">
-        <a class="btn btn-primary btn-inline" href="activity.html"><i data-lucide="calendar-days"></i>See the charts</a>
-        <a class="btn btn-secondary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems</a>
-      </div>
-    </div>
-    <div class="stat-grid stat-grid--ruled" data-stats></div>
-  </section>
+  </div>
 </main>
 
 <section id="manifesto" class="poster">
   <div class="shell poster__inner">
-    <span class="poster__label" data-manifesto-label>Manifesto</span>
+    <span class="poster__label" data-manifesto-label>How I think about code</span>
     <h2 data-manifesto>
       <span class="poster__line">Code is <span class="poster__decay" data-decay>temporary.</span></span>
       <span class="poster__line">Time complexity is <span class="poster__eternal" data-eternal>eternal.</span></span>
@@ -194,14 +150,13 @@
 
 <section id="contact" class="shell" style="padding-top: 96px; padding-bottom: 56px">
   <div data-reveal>
-    <span class="eyebrow">06 — Contact</span>
-    <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com <i data-lucide="arrow-up-right"></i></a>
+    <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com</a>
   </div>
   <div class="contact-grid" data-contacts></div>
   <footer class="site-footer">
-    <span>© <span data-year>2026</span> Omar Ayman Ali · National Ain Shams University</span>
+    <span>© <span data-year>2026</span> Omar Ayman Ali, National Ain Shams University</span>
     <span class="freshness" data-freshness></span>
-    <a class="btn-inline" href="#hero">Back to top <i data-lucide="arrow-up"></i></a>
+    <a class="btn-inline" href="#hero">Back to top</a>
   </footer>
 </section>
 

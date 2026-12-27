@@ -6,7 +6,7 @@
 <title>Teach — Omar Ayman Ali</title>
 <meta name="description" content="A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f2f4f8">
+<meta name="theme-color" content="#eff1f5">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Teach — Omar Ayman Ali">
@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#2440e0">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark: the saved choice, else the system's. Before first paint. -->
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -44,49 +44,46 @@
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#features">Features</a>
   <a href="#install">Install</a>
+  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
+  <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">GitHub</a>
 </nav>
 
-<header class="archive-header">
-  <div class="shell archive-header__inner">
-    <span class="kicker" data-hero-kicker><i data-lucide="pen-tool"></i>Teach · Linux desktop plugin</span>
+<header class="opened">
+  <div class="opened__inner archive-header__inner">
+    <div class="win win--name">
+    <span class="kicker" data-hero-kicker><i data-lucide="pen-tool"></i>Teach, a plugin for Omarchy</span>
     <h1 class="display display--archive">
       <span class="line-mask"><span data-line>Explain it</span></span>
-      <span class="line-mask"><span data-line class="accent">on screen.</span></span>
+      <span class="line-mask"><span data-line>on screen.</span></span>
     </h1>
     <p class="lead" data-hero-sub>A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.</p>
     <div class="cta-row" data-hero-cta>
       <a class="btn btn-primary btn-inline" href="#install"><i data-lucide="download"></i>Install</a>
-      <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">Source on GitHub <i data-lucide="arrow-up-right"></i></a>
+      <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
-  </div>
-</header>
-
-<section class="demo" aria-label="Demo">
-  <div class="shell">
-    <figure class="project__demo" data-reveal>
+    </div>
+    <figure class="win win--demo">
       <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
-        <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.">
-      </picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
+      <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.">
+    </picture>
     </figure>
   </div>
-</section>
+</header>
 
 <main class="shell">
 
   <section id="features" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">01 — Features</span>
         <h2 class="h2">What it does.</h2>
       </div>
     </div>
-    <div class="cell-grid cell-grid--3 feature-grid">
+    <div class="features">
       <div class="feature" data-reveal>
         <h3>Draws on your screen</h3>
         <p>A smooth pen, a bright highlighter and an eraser, on top of whatever is open.</p>
@@ -118,7 +115,6 @@
 
   <section id="install" class="section about">
     <div data-reveal>
-      <span class="eyebrow">02 — Install</span>
       <h2 class="h2">Get it running.</h2>
       <p class="aside">You need Omarchy 4.5 or newer.</p>
     </div>
@@ -138,7 +134,6 @@
 
   <section id="shortcuts" class="section about">
     <div data-reveal>
-      <span class="eyebrow">03 — Shortcuts</span>
       <h2 class="h2">On the keyboard.</h2>
     </div>
     <dl class="keys" data-reveal>
@@ -158,13 +153,13 @@
       <span class="poster__label">Next plugin</span>
       <h2>SaveSync</h2>
     </div>
-    <a class="poster__back" href="savesync.html">See SaveSync<i data-lucide="arrow-right"></i></a>
+    <a class="poster__back" href="savesync.html">See SaveSync</a>
   </div>
 </section>
 
 <footer class="shell site-footer site-footer--archive">
   <span>© 2026 Omar Ayman Ali</span>
-  <a class="btn-inline" href="#top">Back to top <i data-lucide="arrow-up"></i></a>
+  <a class="btn-inline" href="#top">Back to top</a>
 </footer>
 
 </body>

@@ -151,10 +151,10 @@ activity.html                  Codeforces and GitHub charts
 archive.html                   solved problems
 site.config.json               handles, repo, targets, featured projects and their copy
 assets/css/tokens.css          the Modernist design system, unmodified
-assets/css/theme.css           the palette, light and dark (overrides tokens.css)
+assets/css/theme.css           the colour themes, from Omarchy (overrides tokens.css)
 assets/css/site.css            the prototype's inline styles as real classes
 assets/img/projects/           a looping .gif and a still .webp per featured project
-assets/js/theme.js             the dark mode button
+assets/js/theme.js             the theme menu and dark mode button
 assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)

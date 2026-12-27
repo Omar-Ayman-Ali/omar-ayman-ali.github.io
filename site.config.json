@@ -28,7 +28,7 @@
   "projects": {
     "vesktop-dm-archive": {
       "title": "DM Archive",
-      "kind": "Discord plugin",
+      "kind": "A plugin for Vesktop",
       "description": "When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.",
       "demo": "assets/img/projects/dm-archive",
       "alt": "DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat.",
@@ -41,7 +41,7 @@
     },
     "omarchy-teach": {
       "title": "Teach",
-      "kind": "Linux desktop plugin",
+      "kind": "A plugin for Omarchy",
       "description": "A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.",
       "demo": "assets/img/projects/teach",
       "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.",
@@ -54,7 +54,7 @@
     },
     "omarchy-savesync": {
       "title": "SaveSync",
-      "kind": "Linux desktop plugin",
+      "kind": "A plugin for Omarchy",
       "description": "If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.",
       "demo": "assets/img/projects/savesync",
       "alt": "SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems.",

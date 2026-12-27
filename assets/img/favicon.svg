@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!-- Modernist: the ground, a 2px rule and the accent mark. No radius. -->
-  <rect width="32" height="32" fill="#f2f4f8"/>
-  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#10172b" stroke-width="2"/>
-  <rect x="9" y="9" width="14" height="14" fill="#2440e0"/>
+  <rect width="32" height="32" fill="#eff1f5"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#303446" stroke-width="2"/>
+  <rect x="9" y="9" width="14" height="14" fill="#1e66f5"/>
 </svg>

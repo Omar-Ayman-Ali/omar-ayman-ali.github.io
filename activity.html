@@ -6,7 +6,7 @@
 <title>Activity — Omar Ayman Ali</title>
 <meta name="description" content="Omar Ayman Ali’s Codeforces and GitHub activity, updated from live data.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f2f4f8">
+<meta name="theme-color" content="#eff1f5">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Activity — Omar Ayman Ali">
@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#2440e0">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#1e66f5">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark: the saved choice, else the system's. Before first paint. -->
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<!-- Light or dark, and which theme: the saved choice, else the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{p=localStorage.getItem('palette-'+t)}catch(e){}d.theme=t;if(p)d.palette=p})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -44,10 +44,11 @@
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
-  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a class="btn-inline" href="index.html">Portfolio</a>
   <a href="#codeforces">Codeforces</a>
   <a href="#github">GitHub</a>
   <a href="archive.html">Archive</a>
+  <button type="button" class="theme-pick" data-theme-pick aria-haspopup="true" aria-expanded="false">Theme</button>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
 </nav>
 
@@ -56,12 +57,12 @@
     <span class="kicker" data-hero-kicker><i data-lucide="calendar-days"></i>Live from Codeforces and GitHub</span>
     <h1 class="display display--archive">
       <span class="line-mask"><span data-line>My practice,</span></span>
-      <span class="line-mask"><span data-line class="accent">day by day.</span></span>
+      <span class="line-mask"><span data-line>day by day.</span></span>
     </h1>
     <p class="lead" data-hero-sub>Every Codeforces solve and GitHub contribution from the last 12 months, updated from live data.</p>
     <div class="cta-row" data-hero-cta>
       <a class="btn btn-primary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems</a>
-      <a class="btn btn-ghost btn-inline" href="index.html#projects">My plugins <i data-lucide="arrow-right"></i></a>
+      <a class="btn btn-ghost btn-inline" href="index.html">My plugins</a>
     </div>
   </div>
 </header>
@@ -71,13 +72,12 @@
   <section id="codeforces" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">01 — Competitive programming</span>
         <h2 class="h2">Codeforces, by the numbers.</h2>
       </div>
       <div class="cta-row" style="margin: 0">
         <a class="btn btn-primary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems archive</a>
         <a class="btn btn-secondary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
+          <i data-lucide="trophy"></i><span data-cf-handle>Codeforces</span>
         </a>
       </div>
     </div>
@@ -96,7 +96,7 @@
 
     <div class="heat-box heat-box--cf" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved · last 12 months</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved in the last 12 months</span>
         <span class="heat-readout" data-heat-readout>Hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
@@ -117,11 +117,10 @@
   <section id="github" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">02 — GitHub</span>
         <h2 class="h2">Codebase activity.</h2>
       </div>
       <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-        <i data-lucide="git-branch"></i><span data-gh-handle>GitHub</span> <i data-lucide="arrow-up-right"></i>
+        <i data-lucide="git-branch"></i><span data-gh-handle>GitHub</span>
       </a>
     </div>
 
@@ -133,7 +132,7 @@
 
     <div class="heat-box heat-box--gh" data-heat-box>
       <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions · last 12 months</span>
+        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions in the last 12 months</span>
         <span class="heat-readout" data-heat-readout>Hover a day</span>
         <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
       </div>
@@ -152,7 +151,7 @@
 
 <footer class="shell site-footer site-footer--archive">
   <span>© 2026 Omar Ayman Ali</span>
-  <a class="btn-inline" href="#top">Back to top <i data-lucide="arrow-up"></i></a>
+  <a class="btn-inline" href="#top">Back to top</a>
 </footer>
 
 </body>
