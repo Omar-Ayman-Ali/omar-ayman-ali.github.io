@@ -864,8 +864,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   background: var(--color-bg);
 }
 
-/* Three repositories: the first runs full width with its stats beside the
-   copy, the other two sit side by side beneath it. */
+/* The first repository runs full width with its stats beside the copy, the
+   rest sit in pairs beneath it, so an odd total leaves no gap. */
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

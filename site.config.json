@@ -22,7 +22,25 @@
   },
   "featuredRepos": [
     "codeforces-solutions",
+    "omarchy-teach",
+    "omarchy-savesync",
+    "vesktop-fast-search",
+    "vesktop-dm-archive",
+    "vencord-message-manager",
+    "omarchy-phone-lock",
     "hospital-management-system-cpp",
     "ecommerce-summer-training"
-  ]
+  ],
+  "repoDetails": {
+    "omarchy-teach": { "kind": "Linux desktop plugin", "icon": "pen-tool" },
+    "omarchy-savesync": {
+      "kind": "Linux desktop plugin",
+      "icon": "gamepad-2",
+      "description": "Omarchy shell plugin that syncs game saves between Omarchy (Proton / Wine) and Windows on a dual-boot PC, with a fullscreen console-style library and no Windows app required."
+    },
+    "vesktop-fast-search": { "kind": "Discord plugin", "icon": "search" },
+    "vesktop-dm-archive": { "kind": "Discord plugin", "icon": "archive" },
+    "vencord-message-manager": { "kind": "Discord plugin", "icon": "message-square" },
+    "omarchy-phone-lock": { "kind": "Linux desktop plugin", "icon": "smartphone" }
+  }
 }

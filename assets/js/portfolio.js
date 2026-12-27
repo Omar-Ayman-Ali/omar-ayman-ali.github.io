@@ -366,8 +366,11 @@ function renderGitHub(state) {
 
 function renderProjects(state, gh) {
   // Only the repositories named in site.config.json, in that order. Live data
-  // still fills in their descriptions, pushes and stars.
+  // still fills in their descriptions, pushes and stars; repoDetails can name a
+  // better kind and icon than the language implies, and stands in for a
+  // description GitHub does not have.
   const featured = (state.config.featuredRepos ?? []).map(name => name.toLowerCase());
+  const details = state.config.repoDetails ?? {};
   const byName = new Map(gh.repos.map(r => [r.name.toLowerCase(), r]));
   const repos = featured.map(name => byName.get(name)).filter(Boolean);
 
@@ -377,7 +380,8 @@ function renderProjects(state, gh) {
 
   $('[data-projects]').replaceChildren(
     ...repos.map((r, i) => {
-      const preset = REPO_KIND[r.language] ?? { kind: 'Repository', icon: 'folder-git-2' };
+      const detail = details[r.name.toLowerCase()] ?? {};
+      const preset = { kind: 'Repository', icon: 'folder-git-2', ...REPO_KIND[r.language], ...detail };
       const pushed = new Date(r.pushedAt);
       const tags = (r.topics?.length ? r.topics : [r.language].filter(Boolean)).slice(0, 4);
 
@@ -388,7 +392,7 @@ function renderProjects(state, gh) {
         ]),
         el('div', { class: 'project__body' }, [
           el('h3', { text: r.name }),
-          el('p', { text: r.description || 'No description on GitHub yet.' }),
+          el('p', { text: r.description || detail.description || 'No description on GitHub yet.' }),
           el('div', { class: 'tags' }, tags.map(t => el('span', { class: 'tag tag-neutral', text: t }))),
         ]),
         el('div', { class: 'project__meta' }, [
