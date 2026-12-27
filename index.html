@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omar Ayman Ali — C++ systems &amp; competitive programming</title>
-<meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University working in C++ system architecture and competitive programming. Live Codeforces and GitHub data.">
+<title>Omar Ayman Ali — Linux desktop and Discord plugins</title>
+<meta name="description" content="Portfolio of Omar Ayman Ali, an Artificial Intelligence student at National Ain Shams University who builds plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="author" content="Omar Ayman Ali">
 <meta name="theme-color" content="#f3f2f2">
 <link rel="canonical" href="https://omar-ayman-ali.github.io/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Omar Ayman Ali — C++ systems &amp; competitive programming">
-<meta property="og:description" content="Algorithms over abstractions. Efficiency over bloat. Live Codeforces and GitHub data.">
+<meta property="og:title" content="Omar Ayman Ali — Linux desktop and Discord plugins">
+<meta property="og:description" content="Plugins for the Linux desktop and Discord. Live Codeforces and GitHub data.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
 <!-- Compile-sequence preloader. Removed outright when motion is off. -->
 <div class="intro" data-intro aria-hidden="true">
   <div class="intro__body">
-    <span class="intro__kicker label" data-intro-kicker><span class="mark"></span>Compiling portfolio · g++ -O3 -std=c++20</span>
+    <span class="intro__kicker label" data-intro-kicker><span class="mark"></span>Loading portfolio</span>
     <div class="intro__name">
       <div class="intro__mask"><div data-intro-word>Omar</div></div>
       <div class="intro__mask"><div data-intro-word class="accent">Ayman Ali.</div></div>
@@ -51,7 +51,7 @@
   </div>
   <div class="intro__foot">
     <div class="intro__status">
-      <span class="intro__log" data-intro-log>Linking modules</span>
+      <span class="intro__log" data-intro-log>Loading projects</span>
       <span class="intro__count" data-intro-count>000</span>
     </div>
     <div class="intro__rail"><div class="intro__bar" data-intro-bar></div></div>
@@ -62,7 +62,7 @@
   <span class="nav-brand"><span class="mark"></span>Omar Ali</span>
   <a href="#projects">Projects</a>
   <a href="#about">About</a>
-  <a href="#work">Capabilities</a>
+  <a href="#work">What I build</a>
   <a href="#codeforces">Codeforces</a>
   <a href="#github">GitHub</a>
   <a href="archive.html">Archive</a>
@@ -72,15 +72,15 @@
 <section id="hero" class="hero">
   <div class="shell hero__inner">
     <div class="hero__title">
-      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · C++ systems · Cairo</span>
+      <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · Cairo</span>
       <h1 class="display">
-        <span class="line-mask"><span data-line>Algorithms over</span></span>
-        <span class="line-mask"><span data-line>abstractions.</span></span>
-        <span class="line-mask"><span data-line class="accent">Efficiency over bloat.<span class="caret" data-cursor></span></span></span>
+        <span class="line-mask"><span data-line>Plugins for</span></span>
+        <span class="line-mask"><span data-line>Linux desktops</span></span>
+        <span class="line-mask"><span data-line class="accent">and Discord.<span class="caret" data-cursor></span></span></span>
       </h1>
     </div>
     <div class="hero__copy">
-      <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University, focused on C++ system architecture and competitive problem-solving.</p>
+      <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University. I build desktop and Discord plugins, and practise problem-solving in C++ on Codeforces.</p>
       <div class="cta-row" data-hero-cta>
         <a class="btn btn-primary btn-inline" data-magnet data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
           <i data-lucide="trophy"></i><span data-cf-solved-cta>Codeforces</span>
@@ -91,14 +91,14 @@
 
     <figure class="code-figure" data-hero-fig>
       <figcaption>
-        <span class="btn-inline"><i data-lucide="file-code-2"></i>segment_tree.cpp</span>
-        <span style="color: var(--color-accent-700)">C++20 · -O3</span>
+        <span class="btn-inline"><i data-lucide="file-code-2"></i>student_network.cpp</span>
+        <span style="color: var(--color-accent-700)">C++23</span>
       </figcaption>
-      <pre><div class="ln"><span class="no">1</span><code><span class="t-cmt">// point update · O(log N)</span></code></div><div class="ln"><span class="no">2</span><code><span class="t-key">template</span>&lt;<span class="t-key">typename</span> <span class="t-typ">T</span>&gt;</code></div><div class="ln"><span class="no">3</span><code><span class="t-key">class</span> <span class="t-typ">SegmentTree</span> {</code></div><div class="ln"><span class="no">4</span><code>  <span class="t-key">int</span> <span class="t-var">n</span>; <span class="t-typ">std</span>::<span class="t-typ">vector</span>&lt;<span class="t-typ">T</span>&gt; <span class="t-var">tree</span>;</code></div><div class="ln"><span class="no">5</span><code><span class="t-key">public</span>:</code></div><div class="ln"><span class="no">6</span><code>  <span class="t-key">void</span> <span class="t-fn">update</span>(<span class="t-key">int</span> <span class="t-var">node</span>, <span class="t-key">int</span> <span class="t-var">l</span>, <span class="t-key">int</span> <span class="t-var">r</span>, <span class="t-key">int</span> <span class="t-var">idx</span>, <span class="t-typ">T</span> <span class="t-var">val</span>) {</code></div><div class="ln"><span class="no">7</span><code>    <span class="t-ctl">if</span> (<span class="t-var">l</span> == <span class="t-var">r</span>) { <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">val</span>; <span class="t-ctl">return</span>; }</code></div><div class="ln"><span class="no">8</span><code>    <span class="t-key">int</span> <span class="t-var">mid</span> = (<span class="t-var">l</span> + <span class="t-var">r</span>) &gt;&gt; <span class="t-num">1</span>;</code></div><div class="ln"><span class="no">9</span><code>    <span class="t-ctl">if</span> (<span class="t-var">idx</span> &lt;= <span class="t-var">mid</span>) <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>, <span class="t-var">l</span>, <span class="t-var">mid</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">10</span><code>    <span class="t-ctl">else</span> <span class="t-fn">update</span>(<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>, <span class="t-var">mid</span> + <span class="t-num">1</span>, <span class="t-var">r</span>, <span class="t-var">idx</span>, <span class="t-var">val</span>);</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-var">tree</span>[<span class="t-var">node</span>] = <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span>] + <span class="t-var">tree</span>[<span class="t-var">node</span> &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>];</code></div><div class="ln"><span class="no">12</span><code>  }</code></div><div class="ln"><span class="no">13</span><code>};</code></div></pre>
+      <pre><div class="ln"><span class="no">1</span><code><span class="t-key">void</span> <span class="t-fn">dfs</span>(<span class="t-typ">ll</span> x) {</code></div><div class="ln"><span class="no">2</span><code>    <span class="t-var">vis</span>[x] = <span class="t-key">true</span>;</code></div><div class="ln"><span class="no">3</span><code>    <span class="t-var">node</span>++;</code></div><div class="ln"><span class="no">4</span><code>    <span class="t-ctl">for</span> (<span class="t-key">auto</span> v : <span class="t-var">adj</span>[x]) {</code></div><div class="ln"><span class="no">5</span><code>        <span class="t-var">e</span>++;</code></div><div class="ln"><span class="no">6</span><code>        <span class="t-ctl">if</span> (!<span class="t-var">vis</span>[v]) <span class="t-fn">dfs</span>(v);</code></div><div class="ln"><span class="no">7</span><code>    }</code></div><div class="ln"><span class="no">8</span><code>}</code></div><div class="ln"><span class="no">9</span><code> </code></div><div class="ln"><span class="no">10</span><code><span class="t-ctl">for</span> (<span class="t-typ">ll</span> i = <span class="t-num">1</span>; i &lt;= n; i++) {</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-ctl">if</span> (<span class="t-var">vis</span>[i]) <span class="t-ctl">continue</span>;</code></div><div class="ln"><span class="no">12</span><code>    e =<span class="t-num">0</span>; node=<span class="t-num">0</span>;</code></div><div class="ln"><span class="no">13</span><code>    <span class="t-fn">dfs</span>(i);</code></div><div class="ln"><span class="no">14</span><code>    e /=<span class="t-num">2</span>;</code></div><div class="ln"><span class="no">15</span><code>    <span class="t-ctl">if</span> (e == node-<span class="t-num">1</span>) ans++;</code></div><div class="ln"><span class="no">16</span><code>}</code></div></pre>
       <div class="code-figure__metrics">
-        <div><div class="k">Latency</div><div class="v" style="color: oklch(0.52 0.14 160)">0.04 ms</div></div>
-        <div><div class="k">Memory</div><div class="v" style="color: oklch(0.58 0.17 50)">3.8 MB</div></div>
-        <div><div class="k">Complexity</div><div class="v" style="color: oklch(0.5 0.2 330)">O(log N)</div></div>
+        <div><div class="k">Time</div><div class="v" style="color: oklch(0.52 0.14 160)">265 ms</div></div>
+        <div><div class="k">Memory</div><div class="v" style="color: oklch(0.58 0.17 50)">4.1 MB</div></div>
+        <div><div class="k">Verdict</div><div class="v" style="color: oklch(0.5 0.2 330)">Accepted</div></div>
       </div>
     </figure>
   </div>
@@ -133,11 +133,11 @@
   <section id="about" class="section about">
     <div data-reveal>
       <span class="eyebrow">02 — About</span>
-      <h2 class="h2">Foundational C++ architectures before surface-level frameworks.</h2>
+      <h2 class="h2">I learn by building things and shipping them.</h2>
     </div>
     <div class="prose" data-reveal>
-      <p>I study Artificial Intelligence at National Ain Shams University, with an emphasis on discrete mathematics and systems. Most of my time goes into C++: data structures, algorithms, and the competitive programming that keeps it honest.</p>
-      <p>Frameworks change; asymptotic bounds don’t. I’m building toward mastery one submission at a time.</p>
+      <p>I study Artificial Intelligence at National Ain Shams University. Outside class I build plugins: annotation, game-save and phone-lock tools for the Omarchy Linux desktop, and search and archive tools for Discord.</p>
+      <p>I also practise problem-solving in C++ on Codeforces, where I started in October 2025. Every accepted solution goes into a public archive.</p>
       <div class="facts" data-facts></div>
     </div>
   </section>
@@ -147,8 +147,8 @@
   <section id="work" class="section--head">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">03 — What I do</span>
-        <h2 class="h2">Two core capabilities.</h2>
+        <span class="eyebrow">03 — What I build</span>
+        <h2 class="h2">Two kinds of plugin.</h2>
       </div>
     </div>
     <div class="cell-grid cell-grid--2" data-pillars></div>
@@ -158,8 +158,8 @@
 
   <section id="arsenal" class="section">
     <div data-reveal>
-      <span class="eyebrow">04 — Technical arsenal</span>
-      <h2 class="h2" style="margin-bottom: 40px">Tools I reach for.</h2>
+      <span class="eyebrow">04 — Tools</span>
+      <h2 class="h2" style="margin-bottom: 40px">What I build with.</h2>
     </div>
     <div class="cell-grid cell-grid--3" data-arsenal></div>
   </section>

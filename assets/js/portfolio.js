@@ -39,20 +39,21 @@ const range = r => (r ? Array.from({ length: r[1] - r[0] + 1 }, (_, k) => r[0] +
 
 /* --------------------------------------------------- static page content -- */
 
+// Everything here should be checkable against a public repository.
 const PILLARS = [
   {
     num: '01',
-    icon: 'gauge',
-    title: 'Algorithmic optimization',
-    body: 'Reducing time and space complexity through DP state compression, greedy exchange arguments and amortized analysis.',
-    tags: ['DP optimization', 'Divide & conquer', 'Branch & bound'],
+    icon: 'monitor',
+    title: 'Linux desktop plugins',
+    body: 'Plugins for the Omarchy shell: drawing and presenting on screen, syncing game saves with Windows, and locking the PC when a phone disconnects.',
+    tags: ['Teach', 'SaveSync', 'Phone Lock'],
   },
   {
     num: '02',
-    icon: 'network',
-    title: 'High-performance data structures',
-    body: 'Tree structures, persistent tries and range-query engines built for sub-millisecond updates across millions of elements.',
-    tags: ['Lazy segment trees', 'DSU with rollback', 'Fenwick trees'],
+    icon: 'message-square',
+    title: 'Discord plugins',
+    body: 'Plugins for Vencord and Vesktop: finding closed DMs, searching messages quickly, and managing or exporting your own messages.',
+    tags: ['DM Archive', 'Fast Search', 'Message Manager'],
   },
 ];
 
@@ -61,36 +62,36 @@ const ARSENAL = [
     label: 'Languages',
     icon: 'braces',
     items: [
-      { name: 'C++20', note: 'Concepts, templates, STL internals, fast I/O' },
-      { name: 'C', note: 'Pointers, memory layout, manual buffers' },
+      { name: 'TypeScript', note: 'Discord plugins' },
+      { name: 'QML', note: 'Teach and Phone Lock' },
+      { name: 'Python', note: 'SaveSync and a Codeforces practice tool' },
     ],
   },
   {
-    label: 'Structures',
+    label: 'Platforms',
     icon: 'layers',
     items: [
-      { name: 'Segment trees', note: 'Lazy propagation, point updates' },
-      { name: 'DSU & sparse tables', note: 'Path compression, O(1) static RMQ' },
-      { name: 'Treaps & HLD', note: 'Implicit keys, heavy-light decomposition' },
+      { name: 'Omarchy', note: 'Shell plugins for a Linux desktop' },
+      { name: 'Vencord & Vesktop', note: 'Plugins for the Discord client' },
+      { name: 'The web', note: 'This site, and a storefront training project' },
     ],
   },
   {
-    label: 'Graphs & math',
-    icon: 'sigma',
+    label: 'C++ practice',
+    icon: 'code',
     items: [
-      { name: 'Tarjan’s & 2-SAT', note: 'SCCs, implication graphs' },
-      { name: 'Max-flow / min-cut', note: 'Dinic’s, bipartite matching' },
-      { name: 'Number theory', note: 'Matrix exponentiation, modular inverse' },
+      { name: 'Codeforces', note: 'Implementation, math, greedy and sorting' },
+      { name: 'Training sheets', note: 'Assiut University, acmASCIS, IEEE CodeRefine' },
+      { name: 'Hospital system', note: 'A university team project for the terminal' },
     ],
   },
 ];
 
 const MARQUEE = [
-  'C++20', 'Segment trees', 'Dynamic programming', 'DSU', 'Max-flow',
-  'Treaps & HLD', 'Number theory', '2-SAT', 'Codeforces',
+  'TypeScript', 'QML', 'Python', 'C++', 'JavaScript',
+  'Omarchy', 'Vencord', 'Vesktop', 'Codeforces',
 ];
 
-/** Repository presentation, keyed by the language GitHub reports. */
 /** Colours for the language bar, reused by index so the key always matches. */
 const LANG_COLORS = [
   'var(--color-accent)',       // vivid red
@@ -106,7 +107,7 @@ const LANG_COLORS = [
 function renderStats(state) {
   const cf = state.codeforces;
   const stats = [
-    { icon: 'cpu', value: 'C++20', label: 'Primary systems language' },
+    { icon: 'folder-git-2', value: fmt(state.github?.publicRepos ?? 0), label: 'Public repositories' },
     { icon: 'check-check', value: fmt(solvedCount(state)), label: 'Problems solved on Codeforces' },
     {
       icon: 'trending-up',
@@ -131,7 +132,7 @@ function renderFacts(state) {
   const cf = state.codeforces;
   const facts = [
     { icon: 'map-pin', k: 'Based in', v: cf?.country ? `${cf.country} · Cairo & Banha` : 'Cairo & Banha, Egypt' },
-    { icon: 'crosshair', k: 'Focus', v: 'C++ system architecture & CP' },
+    { icon: 'crosshair', k: 'Focus', v: 'Desktop and Discord plugins' },
     { icon: 'at-sign', k: 'Handle', v: cf?.handle ?? state.config.handles.codeforces },
     { icon: 'building-2', k: 'Organization', v: cf?.organization || state.config.identity.university },
   ];
@@ -548,7 +549,7 @@ function playIntro(gsap, lenis, ease) {
   lenis?.stop();
   const count = intro.querySelector('[data-intro-count]');
   const log = intro.querySelector('[data-intro-log]');
-  const steps = ['Linking modules', 'Building segment trees', 'Optimizing O(log N)', 'Ready'];
+  const steps = ['Loading projects', 'Reading Codeforces', 'Reading GitHub', 'Ready'];
   const progress = { p: 0 };
   let shownCount = -1;
   let shownStep = -1;
