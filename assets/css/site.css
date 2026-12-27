@@ -229,10 +229,12 @@ html[data-fast-scroll] body { pointer-events: none; }
 /* Two lines on a phone: name and controls, then the places to go. */
 @media (max-width: 899px) {
   :root { --bar: 96px; }
-  .nav { flex-wrap: wrap; align-content: center; gap: 6px 16px; }
+  .nav { flex-wrap: wrap; align-content: center; gap: 6px 12px; }
   .nav::before { content: ''; order: 1; flex-basis: 100%; }
   .nav > a:not(.nav-brand) { order: 2; font-size: 15px; }
+  .nav > .nav-about { display: none; } /* the rest then fits one line */
 }
+@media (max-width: 379px) { .nav > .nav-contact { display: none; } }
 
 /* --------------------------------------------------------------- intro --- */
 
@@ -693,18 +695,21 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   font-family: var(--font-heading);
   font-weight: 800;
   font-stretch: 66%;
-  font-size: min(calc(var(--shot) * 0.11), 104px);
+  font-size: min(calc(var(--shot) * 0.11), 104px, calc(var(--shot) * 1.35 / var(--chars)));
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
-/* All three texts share one cell, so the page never changes height. */
+/* On projects.html, what a strip has in common. */
+.show__title { margin: 0 0 clamp(20px, 3svh, 32px); font-size: clamp(26px, 2.4vw, 36px); font-weight: 700; line-height: 1.1; }
+
+/* The texts share one cell, so the page never changes height. */
 .show__texts { display: grid; margin-top: clamp(28px, 4svh, 44px); }
 .show__text { grid-area: 1 / 1; display: grid; gap: 24px clamp(28px, 4vw, 64px); align-content: start; }
 .show__text:not(.is-open) { visibility: hidden; }
-.show__text h2 { margin: 0; font-size: clamp(44px, 5vw, 76px); font-stretch: 66%; line-height: 0.95; letter-spacing: -0.025em; }
+.show__text :is(h2, h3) { margin: 0; font-size: clamp(44px, 5vw, 76px); font-stretch: 66%; line-height: 0.95; letter-spacing: -0.025em; }
 .show__text p { margin: 0; }
 .show__kind { margin-top: 8px !important; color: var(--color-neutral-700); font-size: 17px; }
 .show__lead { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; }
@@ -715,6 +720,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 @media (max-width: 899px) {
   .show { --shot: 61vw; }
+  .show[data-panes='4'] { --shot: 50vw; }
 }
 
 /* A year of solved problems, one square a day. */

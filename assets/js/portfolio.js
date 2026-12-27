@@ -7,29 +7,9 @@ import { liveData, solvedCount, buildCalendar, solveTimes, daysFrom } from './da
 import {
   startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts, reducedMotion,
 } from './motion.js';
+import { $, $$, el, projectFrom, paneStrip } from './panes.js';
 
 /* --------------------------------------------------------------- utils --- */
-
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-const el = (tag, attrs = {}, children = []) => {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v == null || v === false) continue;
-    if (k === 'class') node.className = v;
-    else if (k === 'text') node.textContent = v;
-    else if (k === 'html') node.innerHTML = v;
-    else if (k === 'style') node.setAttribute('style', v);
-    else if (k.startsWith('on')) node.addEventListener(k.slice(2).toLowerCase(), v);
-    else node.setAttribute(k, v);
-  }
-  for (const child of [].concat(children)) {
-    if (child == null) continue;
-    node.append(child.nodeType ? child : document.createTextNode(String(child)));
-  }
-  return node;
-};
 
 const icon = name => el('i', { 'data-lucide': name });
 const fmt = n => Number(n).toLocaleString('en');
@@ -63,32 +43,11 @@ function renderStats(state) {
   ]));
 }
 
-/**
- * The featured projects as a strip of slanted panes, one open at a time, with
- * the open one's description beneath. site.config.json picks them
- * (featuredRepos, in order) and describes them (projects); anything it leaves
- * out falls back to what GitHub says about the repository.
- */
+/** The featured projects as one strip. site.config.json picks them (featuredRepos, in order). */
 function renderProjects(state) {
-  const gh = state.github;
-  if (!gh) return;
-
-  const details = state.config.projects ?? {};
-  const byName = new Map(gh.repos.map(r => [r.name.toLowerCase(), r]));
+  const repos = new Map((state.github?.repos ?? []).map(r => [r.name.toLowerCase(), r]));
   const projects = (state.config.featuredRepos ?? [])
-    .map(name => byName.get(name.toLowerCase()))
-    .filter(Boolean)
-    .map(r => {
-      const p = details[r.name.toLowerCase()] ?? {};
-      return {
-        ...p,
-        id: p.page?.replace('.html', '') ?? r.name.toLowerCase(),
-        title: p.title ?? r.name,
-        kind: p.kind ?? r.language ?? 'Repository',
-        description: p.description ?? r.description ?? '',
-        url: r.url,
-      };
-    });
+    .map(name => projectFrom(state.config, name, repos.get(name.toLowerCase())));
 
   // Live data repaints this section. If nothing shown here changed, keep the
   // nodes so the recordings do not restart.
@@ -96,120 +55,12 @@ function renderProjects(state) {
   const key = JSON.stringify(projects.map(p => [p.title, p.url, p.description]));
   if (!projects.length || section.dataset.key === key) return;
   section.dataset.key = key;
-
-  const panes = projects.map((p, i) =>
-    el('button', {
-      type: 'button',
-      class: 'pane',
-      role: 'tab',
-      id: `pane-${p.id}`,
-      'data-tab': (i % 3) + 1,
-      'aria-controls': `about-${p.id}`,
-      'aria-label': p.title,
-    }, [
-      el('span', { class: 'pane__shot' }, [
-        p.demo && el('picture', {}, [
-          // A still frame for visitors who ask for less motion.
-          el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
-          el('img', { decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
-        ]),
-      ]),
-      el('span', { class: 'pane__name', text: p.title }),
-    ]),
-  );
-
-  const texts = projects.map(p =>
-    el('article', { class: 'show__text', role: 'tabpanel', id: `about-${p.id}`, 'aria-labelledby': `pane-${p.id}` }, [
-      el('div', {}, [
-        el('h2', { text: p.title }),
-        el('p', { class: 'show__kind', text: p.kind }),
-      ]),
-      el('p', { class: 'show__lead', text: p.description }),
-      el('ul', {}, (p.does ?? []).map(t => el('li', { text: t }))),
-      el('div', { class: 'hero__links' }, [
-        p.page && el('a', { href: p.page, text: `Open ${p.title}` }),
-        el('a', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': `${p.title} on GitHub`, text: 'GitHub' }),
-      ]),
-    ]),
-  );
-
-  const strip = el('div', { class: 'show__strip', role: 'tablist', 'aria-label': 'Plugins', 'data-reveal': '' }, panes);
-  section.replaceChildren(strip, el('div', { class: 'show__texts' }, texts));
-  paneStrip(strip, panes, texts);
+  section.replaceChildren();
+  openPane = paneStrip(section, projects, { label: 'Plugins' });
 }
 
-/** Opens whichever pane the pointer, a tap or the arrow keys land on. */
+/** Opens the pane of the project with this id. */
 let openPane = () => {};
-
-function paneStrip(strip, panes, texts) {
-  const moves = () => window.gsap && !reducedMotion();
-  let open = -1;
-
-  // Pixel widths, so the panes always fill the strip exactly: the open one
-  // fits its recording between its slanted sides and the rest share what's left.
-  const widths = () => {
-    const slant = parseFloat(getComputedStyle(panes[1] ?? panes[0]).marginLeft) * -1 + 10;
-    const full = $('.pane__shot', panes[0]).offsetWidth + slant * 2;
-    const total = strip.clientWidth + (panes.length - 1) * (slant - 10);
-    const shut = Math.max(slant * 2, (total - full) / Math.max(1, panes.length - 1));
-    return panes.map((_, i) => (i === open ? total - shut * (panes.length - 1) : shut));
-  };
-
-  const place = animate => {
-    const to = widths();
-    panes.forEach((pane, i) => {
-      const parts = [
-        [pane, { width: to[i] }],
-        [$('.pane__shot', pane), { opacity: i === open ? 1 : 0 }],
-        [$('.pane__name', pane), { opacity: i === open ? 0 : 1 }],
-      ];
-      for (const [node, vars] of parts) {
-        if (animate) window.gsap.to(node, { ...vars, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-        else if ('width' in vars) node.style.width = `${vars.width}px`;
-        else node.style.opacity = vars.opacity;
-      }
-    });
-  };
-
-  const show = index => {
-    if (index === open || !panes[index]) return;
-    const first = open < 0;
-    open = index;
-    panes.forEach((pane, i) => {
-      pane.setAttribute('aria-selected', String(i === open));
-      pane.tabIndex = i === open ? 0 : -1;
-      texts[i].classList.toggle('is-open', i === open);
-    });
-    place(!first && moves());
-    if (!first && moves()) {
-      window.gsap.fromTo(texts[open].children, { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.05, overwrite: 'auto' });
-    }
-  };
-
-  let waiting;
-  panes.forEach((pane, i) => {
-    pane.addEventListener('click', () => show(i));
-    pane.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse') return;
-      // A moment's pause, so crossing the strip does not flick through it.
-      clearTimeout(waiting);
-      waiting = setTimeout(() => show(i), 90);
-    });
-    pane.addEventListener('pointerleave', () => clearTimeout(waiting));
-  });
-  strip.addEventListener('keydown', event => {
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-    if (!by) return;
-    event.preventDefault();
-    show((open + by + panes.length) % panes.length);
-    panes[open].focus({ preventScroll: true });
-  });
-  new ResizeObserver(() => place(false)).observe(strip);
-
-  openPane = id => show(panes.findIndex(p => p.id === `pane-${id}`));
-  show(0);
-}
 
 function renderContacts(state) {
   const { identity, handles } = state.config;

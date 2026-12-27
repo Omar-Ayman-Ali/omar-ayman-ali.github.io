@@ -1,11 +1,12 @@
 # Omar Ayman Ali — portfolio & problems archive
 
-Two static pages built from the Claude Design handoff, running on GSAP +
+Static pages built from the Claude Design handoff, running on GSAP +
 ScrollTrigger + Lenis, with every number pulled from a live API.
 
 | Page | File | What it shows |
 | --- | --- | --- |
 | Portfolio | `index.html` | Name in pixels, the featured plugins, a year of Codeforces solves, contact |
+| Projects | `projects.html` | Every public project, each with a recording of it running |
 | Problems archive | `archive.html` | All 256 accepted solutions — searchable, filterable, sortable |
 
 No framework and no build step: open `index.html` from any static host.
@@ -147,19 +148,22 @@ element stuck at `opacity: 0`.
 ```
 index.html                     the portfolio
 dm-archive, teach, savesync    one .html page per featured plugin
+projects.html                  all public projects
 activity.html                  Codeforces and GitHub charts
 archive.html                   solved problems
-site.config.json               handles, repo, targets, featured projects and their copy
+site.config.json               handles, repo, targets, featured projects, project groups and their copy
 assets/css/tokens.css          the Modernist design system, unmodified
 assets/css/themes.css          the 24 Omarchy themes (generated, with assets/js/themes.js)
 assets/css/theme.css           tints and tab colours, mixed from the theme (overrides tokens.css)
 assets/css/site.css            the prototype's inline styles as real classes
-assets/img/projects/           a looping .gif and a still .webp per featured project
+assets/img/projects/           a looping .gif and a still .webp per project
 assets/js/theme.js             the theme strip and dark mode button
 assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)
 assets/js/portfolio.js         portfolio rendering and page motion
+assets/js/panes.js             the strips of slanted project panes
+assets/js/projects.js          the projects page
 assets/js/activity.js          the charts page
 assets/js/subpage.js           header entrance, and motion for the plugin pages
 assets/js/archive.js           archive filtering, sorting, donut, table
@@ -170,6 +174,13 @@ scripts/fetch-data.mjs         the build-time fetcher
 
 The original handoff bundle is kept under `Portfolio website project-handoff/`
 for reference.
+
+## Adding a project
+
+`projects.html` shows only what `site.config.json` lists. For a new repository,
+describe it under `projects` (keyed by its name), add the name to a group in
+`projectGroups`, and put a 960×600 `.gif` and `.webp` in `assets/img/projects/`.
+A strip looks best with three or four projects.
 
 ## Themes
 

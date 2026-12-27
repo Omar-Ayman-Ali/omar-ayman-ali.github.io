@@ -4,6 +4,7 @@
 
 ## Canonical pages
 - Portfolio: https://omar-ayman-ali.github.io/
+- Projects (every public project, with recordings): https://omar-ayman-ali.github.io/projects.html
 - Solved problems archive (every accepted Codeforces solution, live): https://omar-ayman-ali.github.io/archive.html
 - Codeforces: https://codeforces.com/profile/Itz_Arslan
 - GitHub: https://github.com/Omar-Ayman-Ali
