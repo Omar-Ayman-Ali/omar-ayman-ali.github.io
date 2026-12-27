@@ -60,24 +60,26 @@
 
 <nav class="nav" data-nav>
   <span class="nav-brand"><span class="mark"></span>Omar Ali</span>
+  <a href="#projects">Projects</a>
   <a href="#about">About</a>
   <a href="#work">Capabilities</a>
   <a href="#codeforces">Codeforces</a>
   <a href="#github">GitHub</a>
   <a href="archive.html">Archive</a>
-  <a href="#projects">Projects</a>
   <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
 </nav>
 
 <section id="hero" class="hero">
   <div class="shell hero__inner">
-    <div>
+    <div class="hero__title">
       <span class="kicker" data-hero-kicker><i data-lucide="map-pin"></i>AI student · C++ systems · Cairo</span>
       <h1 class="display">
         <span class="line-mask"><span data-line>Algorithms over</span></span>
         <span class="line-mask"><span data-line>abstractions.</span></span>
         <span class="line-mask"><span data-line class="accent">Efficiency over bloat.<span class="caret" data-cursor></span></span></span>
       </h1>
+    </div>
+    <div class="hero__copy">
       <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University, focused on C++ system architecture and competitive problem-solving.</p>
       <div class="cta-row" data-hero-cta>
         <a class="btn btn-primary btn-inline" data-magnet data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
@@ -106,15 +108,31 @@
   <div class="marquee__track" data-marquee></div>
 </div>
 
+<section aria-label="At a glance" class="shell">
+  <div class="stat-grid" data-stats></div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="shell">
+    <div class="section-head">
+      <div data-reveal>
+        <span class="eyebrow">01 — Selected projects</span>
+        <h2 class="h2" data-projects-title>Projects.</h2>
+      </div>
+      <a class="btn btn-inline projects__all" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
+        <i data-lucide="git-branch"></i>All on GitHub <i data-lucide="arrow-up-right"></i>
+      </a>
+    </div>
+    <hr class="hr" data-rule>
+    <div class="project-list" data-projects></div>
+  </div>
+</section>
+
 <main class="shell">
-
-  <section aria-label="At a glance" class="stat-grid" data-stats></section>
-
-  <hr class="hr" data-rule>
 
   <section id="about" class="section about">
     <div data-reveal>
-      <span class="eyebrow">01 — About</span>
+      <span class="eyebrow">02 — About</span>
       <h2 class="h2">Foundational C++ architectures before surface-level frameworks.</h2>
     </div>
     <div class="prose" data-reveal>
@@ -129,7 +147,7 @@
   <section id="work" class="section--head">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">02 — What I do</span>
+        <span class="eyebrow">03 — What I do</span>
         <h2 class="h2">Two core capabilities.</h2>
       </div>
     </div>
@@ -140,7 +158,7 @@
 
   <section id="arsenal" class="section">
     <div data-reveal>
-      <span class="eyebrow">03 — Technical arsenal</span>
+      <span class="eyebrow">04 — Technical arsenal</span>
       <h2 class="h2" style="margin-bottom: 40px">Tools I reach for.</h2>
     </div>
     <div class="cell-grid cell-grid--3" data-arsenal></div>
@@ -151,7 +169,7 @@
   <section id="codeforces" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">04 — Competitive programming</span>
+        <span class="eyebrow">05 — Competitive programming</span>
         <h2 class="h2">Codeforces, by the numbers.</h2>
       </div>
       <div class="cta-row" style="margin: 0">
@@ -197,7 +215,7 @@
   <section id="github" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">05 — GitHub</span>
+        <span class="eyebrow">06 — GitHub</span>
         <h2 class="h2">Codebase activity.</h2>
       </div>
       <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
@@ -229,21 +247,6 @@
     </div>
   </section>
 </main>
-
-<section id="projects" class="projects">
-  <div class="shell section-head" style="margin-bottom: 0">
-    <div data-reveal>
-      <span class="eyebrow">06 — Selected projects</span>
-      <h2 class="h2" data-projects-title>Repositories.</h2>
-    </div>
-    <a class="btn btn-ghost btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-      <i data-lucide="git-branch"></i>All on GitHub <i data-lucide="arrow-up-right"></i>
-    </a>
-  </div>
-  <div class="shell">
-    <div class="project-grid" data-projects></div>
-  </div>
-</section>
 
 <section id="manifesto" class="poster">
   <div class="shell poster__inner">

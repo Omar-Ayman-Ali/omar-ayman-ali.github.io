@@ -21,26 +21,31 @@
     "nextRank": "Pupil"
   },
   "featuredRepos": [
-    "codeforces-solutions",
-    "omarchy-teach",
-    "omarchy-savesync",
-    "vesktop-fast-search",
     "vesktop-dm-archive",
-    "vencord-message-manager",
-    "omarchy-phone-lock",
-    "hospital-management-system-cpp",
-    "ecommerce-summer-training"
+    "omarchy-teach",
+    "omarchy-savesync"
   ],
-  "repoDetails": {
-    "omarchy-teach": { "kind": "Linux desktop plugin", "icon": "pen-tool" },
-    "omarchy-savesync": {
-      "kind": "Linux desktop plugin",
-      "icon": "gamepad-2",
-      "description": "Omarchy shell plugin that syncs game saves between Omarchy (Proton / Wine) and Windows on a dual-boot PC, with a fullscreen console-style library and no Windows app required."
+  "projects": {
+    "vesktop-dm-archive": {
+      "title": "DM Archive",
+      "kind": "Discord plugin",
+      "description": "Finds the Discord DMs you closed, even with deleted accounts, and lets you search and read them without reopening them.",
+      "demo": "assets/img/projects/dm-archive",
+      "alt": "DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat."
     },
-    "vesktop-fast-search": { "kind": "Discord plugin", "icon": "search" },
-    "vesktop-dm-archive": { "kind": "Discord plugin", "icon": "archive" },
-    "vencord-message-manager": { "kind": "Discord plugin", "icon": "message-square" },
-    "omarchy-phone-lock": { "kind": "Linux desktop plugin", "icon": "smartphone" }
+    "omarchy-teach": {
+      "title": "Teach",
+      "kind": "Linux desktop plugin",
+      "description": "Draw on your screen, point with a fading laser, then switch to an infinite whiteboard with shapes, connectors and sticky notes.",
+      "demo": "assets/img/projects/teach",
+      "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard."
+    },
+    "omarchy-savesync": {
+      "title": "SaveSync",
+      "kind": "Linux desktop plugin",
+      "description": "Keeps game saves in sync between Linux and Windows on a dual-boot PC, with a backup before anything is replaced.",
+      "demo": "assets/img/projects/savesync",
+      "alt": "SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems."
+    }
   }
 }

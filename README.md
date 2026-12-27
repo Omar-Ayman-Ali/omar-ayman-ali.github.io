@@ -146,9 +146,10 @@ element stuck at `opacity: 0`.
 
 ```
 index.html / archive.html      the two pages
-site.config.json               handles, repo, targets, featured repositories and their labels
+site.config.json               handles, repo, targets, featured projects and their copy
 assets/css/tokens.css          the Modernist design system, unmodified
 assets/css/site.css            the prototype's inline styles as real classes
+assets/img/projects/           a looping .gif and a still .webp per featured project
 assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)

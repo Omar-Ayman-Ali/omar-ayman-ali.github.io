@@ -91,17 +91,6 @@ const MARQUEE = [
 ];
 
 /** Repository presentation, keyed by the language GitHub reports. */
-const REPO_KIND = {
-  'C++': { kind: 'C++ systems', icon: 'code' },
-  C: { kind: 'C systems', icon: 'code' },
-  JavaScript: { kind: 'Motion & web', icon: 'monitor' },
-  TypeScript: { kind: 'Motion & web', icon: 'monitor' },
-  HTML: { kind: 'Web interface', icon: 'layout' },
-  CSS: { kind: 'Web interface', icon: 'layout' },
-  Python: { kind: 'Tooling', icon: 'terminal' },
-  Shell: { kind: 'Tooling', icon: 'terminal' },
-};
-
 /** Colours for the language bar, reused by index so the key always matches. */
 const LANG_COLORS = [
   'var(--color-accent)',       // vivid red
@@ -364,66 +353,57 @@ function renderGitHub(state) {
   renderProjects(state, gh);
 }
 
+/**
+ * The featured projects: a looping recording of each one at work, a short
+ * description and its link. site.config.json picks them (featuredRepos, in
+ * order) and describes them (projects); anything it leaves out falls back to
+ * what GitHub says about the repository.
+ */
 function renderProjects(state, gh) {
-  // Only the repositories named in site.config.json, in that order. Live data
-  // still fills in their descriptions, pushes and stars; repoDetails can name a
-  // better kind and icon than the language implies, and stands in for a
-  // description GitHub does not have.
-  const featured = (state.config.featuredRepos ?? []).map(name => name.toLowerCase());
-  const details = state.config.repoDetails ?? {};
+  const details = state.config.projects ?? {};
   const byName = new Map(gh.repos.map(r => [r.name.toLowerCase(), r]));
-  const repos = featured.map(name => byName.get(name)).filter(Boolean);
+  const repos = (state.config.featuredRepos ?? [])
+    .map(name => byName.get(name.toLowerCase()))
+    .filter(Boolean);
 
-  const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
   $('[data-projects-title]').textContent =
-    `${words[repos.length] ?? fmt(repos.length)} repositories.`;
+    `${words[repos.length] ?? fmt(repos.length)} project${repos.length === 1 ? '' : 's'}, in motion.`;
 
-  $('[data-projects]').replaceChildren(
+  // Live data repaints this section. If nothing shown here changed, keep the
+  // nodes so the recordings do not restart.
+  const list = $('[data-projects]');
+  const key = JSON.stringify(repos.map(r => [r.name, r.url, r.description]));
+  if (list.dataset.key === key) return;
+  list.dataset.key = key;
+
+  list.replaceChildren(
     ...repos.map((r, i) => {
-      const detail = details[r.name.toLowerCase()] ?? {};
-      const preset = { kind: 'Repository', icon: 'folder-git-2', ...REPO_KIND[r.language], ...detail };
-      const pushed = new Date(r.pushedAt);
-      const tags = (r.topics?.length ? r.topics : [r.language].filter(Boolean)).slice(0, 4);
+      const p = details[r.name.toLowerCase()] ?? {};
+      const title = p.title ?? r.name;
 
       return el('article', { class: 'project', 'data-reveal': '' }, [
-        el('div', { class: 'project__head' }, [
-          el('span', { class: 'project__kind', text: `${String(i + 1).padStart(2, '0')} · ${preset.kind}` }),
-          icon(preset.icon),
-        ]),
-        el('div', { class: 'project__body' }, [
-          el('h3', { text: r.name }),
-          el('p', { text: r.description || detail.description || 'No description on GitHub yet.' }),
-          el('div', { class: 'tags' }, tags.map(t => el('span', { class: 'tag tag-neutral', text: t }))),
-        ]),
-        el('div', { class: 'project__meta' }, [
-          el('div', {}, [
-            el('div', { class: 'k', text: 'Language' }),
-            el('div', { class: 'v', text: r.language || '—' }),
-          ]),
-          el('div', {}, [
-            el('div', { class: 'k', text: 'Last push' }),
-            el('div', {
-              class: 'v',
-              text: pushed.toLocaleDateString('en', { month: 'short', year: 'numeric' }),
-              title: pushed.toLocaleString('en'),
-            }),
-          ]),
-          el('div', {}, [
-            el('div', { class: 'k', text: 'Stars' }),
-            el('div', { class: 'v', text: fmt(r.stars) }),
-          ]),
-          el('div', {}, [
-            el('div', { class: 'k', text: 'License' }),
-            el('div', { class: 'v', text: r.license || '—' }),
+        p.demo && el('figure', { class: 'project__demo' }, [
+          el('picture', {}, [
+            // A still frame for visitors who ask for less motion.
+            el('source', { media: '(prefers-reduced-motion: reduce)', srcset: `${p.demo}.webp` }),
+            // loading comes before src, or the browser starts fetching at once.
+            el('img', { loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.gif` }),
           ]),
         ]),
-        el('a', {
-          class: 'project__link',
-          href: r.url,
-          target: '_blank',
-          rel: 'noopener',
-        }, ['View repository', icon('arrow-up-right')]),
-      ]);
+        el('div', { class: 'project__copy' }, [
+          el('span', { class: 'project__kind', text: `${String(i + 1).padStart(2, '0')} — ${p.kind ?? r.language ?? 'Repository'}` }),
+          el('h3', { text: title }),
+          el('p', { text: p.description ?? r.description ?? '' }),
+          el('a', {
+            class: 'project__link',
+            href: r.url,
+            target: '_blank',
+            rel: 'noopener',
+            'aria-label': `${title} on GitHub`,
+          }, ['View on GitHub', icon('arrow-up-right')]),
+        ]),
+      ].filter(Boolean));
     }),
   );
 }
