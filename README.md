@@ -156,13 +156,14 @@ assets/css/tokens.css          the Modernist design system, unmodified
 assets/css/themes.css          the 24 Omarchy themes (generated, with assets/js/themes.js)
 assets/css/theme.css           tints and tab colours, mixed from the theme (overrides tokens.css)
 assets/css/site.css            the prototype's inline styles as real classes
-assets/img/projects/           a looping .gif and a still .webp per project
+assets/img/projects/           a silent looping recording (.webm, .mp4) and a still .webp per project
 assets/js/theme.js             the theme strip and dark mode button
 assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)
 assets/js/portfolio.js         portfolio rendering and page motion
 assets/js/panes.js             the strips of slanted project panes
+assets/js/recording.js         when the recordings download and play
 assets/js/projects.js          the projects page
 assets/js/activity.js          the charts page
 assets/js/subpage.js           header entrance, and motion for the plugin pages
@@ -179,7 +180,14 @@ for reference.
 
 `projects.html` shows only what `site.config.json` lists. For a new repository,
 describe it under `projects` (keyed by its name), add the name to a group in
-`projectGroups`, and put a 960×600 `.gif` and `.webp` in `assets/img/projects/`.
+`projectGroups`, and put a 960×600 recording
+(`.webm` and `.mp4`) and a still (`.webp`) in `assets/img/projects/`. From a GIF:
+
+```bash
+ffmpeg -i demo.gif -vf format=yuv420p -c:v libvpx-vp9 -crf 38 -b:v 0 demo.webm
+ffmpeg -i demo.gif -vf format=yuv420p -c:v libx264 -crf 27 -movflags +faststart demo.mp4
+```
+
 A strip looks best with three or four projects.
 
 ## Themes

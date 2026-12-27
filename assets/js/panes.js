@@ -5,6 +5,7 @@
  */
 
 import { reducedMotion } from './motion.js';
+import { play, prepare, watchNear } from './recording.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -48,9 +49,15 @@ export function projectFrom(config, name, repo) {
  * Returns a function that opens a project by its id.
  */
 export function paneStrip(section, projects, { label, heading = 'h2' }) {
-  const shots = projects.map(p => p.demo && el('img', {
-    loading: 'lazy', decoding: 'async', width: 960, height: 600, alt: p.alt ?? '', src: `${p.demo}.webp`,
-  }));
+  const shots = projects.map(p => p.demo && el('video', {
+    muted: '', loop: '', playsinline: '', preload: 'none', width: 960, height: 600, 'aria-label': p.alt,
+  }, [
+    el('source', { src: `${p.demo}.webm`, type: 'video/webm' }),
+    el('source', { src: `${p.demo}.mp4`, type: 'video/mp4' }),
+  ]));
+  // Browsers only let a video start by itself when it is muted, and the
+  // attribute alone does not mute one made by a script.
+  for (const video of shots) if (video) video.muted = true;
 
   const panes = projects.map((p, i) =>
     el('button', {
@@ -89,24 +96,21 @@ export function paneStrip(section, projects, { label, heading = 'h2' }) {
   const moves = () => window.gsap && !reducedMotion();
   let open = -1;
 
-  // The recordings are heavy, so a pane holds a still until it is opened, and
-  // the strip is near the screen. A visitor who asks for less motion keeps it.
+  // Only the open pane's recording plays, and only near the screen. Once it has
+  // enough to play through, the others download, ready for the pointer.
   let near = false;
-  const play = () => {
-    const img = shots[open];
-    if (!near || !img || reducedMotion() || img.dataset.playing) return;
-    img.dataset.playing = '';
-    const src = `${projects[open].demo}.gif`;
-    const gif = new Image();
-    gif.onload = () => { img.src = src; };
-    gif.src = src;
+  const playOpen = () => {
+    shots.forEach((video, i) => { if (i !== open || !near) video?.pause(); });
+    if (!near) return;
+    play(shots[open]);
   };
-  new IntersectionObserver(([entry], watcher) => {
-    if (!entry.isIntersecting) return;
-    near = true;
-    watcher.disconnect();
-    play();
-  }, { rootMargin: '300px' }).observe(strip);
+  const prepareRest = () => { if (near) shots.forEach(prepare); };
+  watchNear(strip, isNear => {
+    near = isNear;
+    if (near) projects.forEach((p, i) => { if (shots[i] && !shots[i].poster) shots[i].poster = `${p.demo}.webp`; });
+    playOpen();
+  });
+  shots.forEach(video => video?.addEventListener('canplaythrough', prepareRest, { once: true }));
 
   // Pixel widths, so the panes always fill the strip exactly: the open one
   // fits its recording between its slanted sides and the rest share what's left.
@@ -143,7 +147,7 @@ export function paneStrip(section, projects, { label, heading = 'h2' }) {
       pane.tabIndex = i === open ? 0 : -1;
       texts[i].classList.toggle('is-open', i === open);
     });
-    play();
+    playOpen();
     place(!first && moves());
     if (!first && moves()) {
       window.gsap.fromTo(texts[open].children, { opacity: 0, y: 14 },
@@ -155,6 +159,7 @@ export function paneStrip(section, projects, { label, heading = 'h2' }) {
   panes.forEach((pane, i) => {
     pane.addEventListener('click', () => show(i));
     pane.addEventListener('pointerenter', event => {
+      prepare(shots[i]);
       if (event.pointerType !== 'mouse') return;
       // A moment's pause, so crossing the strip does not flick through it.
       clearTimeout(waiting);

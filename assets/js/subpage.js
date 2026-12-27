@@ -4,6 +4,7 @@
  */
 
 import { startMotion, waitForLibs } from './motion.js';
+import { play, watchNear } from './recording.js';
 
 /** The header entrance, timed like the archive's. */
 export function headerEntrance({ gsap, ease }, onDone) {
@@ -25,6 +26,9 @@ export function headerEntrance({ gsap, ease }, onDone) {
 }
 
 if (document.body.hasAttribute('data-plugin-page')) {
+  const video = document.querySelector('[data-recording]');
+  watchNear(video, near => (near ? play(video) : video.pause()));
+
   waitForLibs()
     .then(() => startMotion({ onContext: headerEntrance }))
     .catch(err => {
