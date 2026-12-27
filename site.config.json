@@ -56,8 +56,7 @@
       "title": "Websites",
       "repos": [
         "omar-ayman-ali.github.io",
-        "ecommerce-summer-training",
-        "portfolio-prestige"
+        "ecommerce-summer-training"
       ]
     }
   ],
@@ -224,19 +223,6 @@
         "Keeps your cart when you leave and come back",
         "Includes an admin view for products and orders"
       ]
-    },
-    "portfolio-prestige": {
-      "title": "Prestige",
-      "kind": "A design study",
-      "description": "Practice in 3D and scrolling animation, in the style of a creative studio\u2019s site. The studio, its clients and its numbers are placeholders, not my work.",
-      "demo": "assets/img/projects/prestige",
-      "alt": "Prestige scrolling through its sections over a turning wireframe globe.",
-      "does": [
-        "Draws a 3D scene behind the page with Three.js",
-        "Moves everything with GSAP and Lenis",
-        "Has a custom pointer and sound effects"
-      ],
-      "site": "https://portfolio-prestige.vercel.app"
     }
   }
 }

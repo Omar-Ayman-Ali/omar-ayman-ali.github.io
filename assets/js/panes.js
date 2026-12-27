@@ -78,7 +78,6 @@ export function paneStrip(section, projects, { label, heading = 'h2' }) {
       el('ul', {}, (p.does ?? []).map(t => el('li', { text: t }))),
       el('div', { class: 'hero__links' }, [
         p.page && el('a', { href: p.page, text: p.pageLabel ?? `Open ${p.title}` }),
-        p.site && el('a', { href: p.site, target: '_blank', rel: 'noopener', text: 'Visit the site' }),
         el('a', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': `${p.title} on GitHub`, text: 'GitHub' }),
       ]),
     ]),
