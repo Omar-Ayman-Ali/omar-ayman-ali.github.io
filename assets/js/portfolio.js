@@ -89,8 +89,8 @@ function renderProjects(state) {
         // Marks where the sheet starts: once stuck, the sheet itself no longer
         // says, so links aim at this instead.
         el('span', { id, class: 'sheet-mark', style: `--i: ${i}` }),
-        el('article', { class: 'sheet tone', style: `--i: ${i}; --shift: ${(i + 1) * 40}` }, [
-          el('header', { class: 'sheet__tab' }, [
+        el('article', { class: 'sheet', style: `--i: ${i}` }, [
+          el('header', { class: 'sheet__tab', 'data-tab': (i % 3) + 1 }, [
             el('h2', {}, [el('a', { href: `#${id}`, text: title })]),
             el('p', { text: p.kind ?? r.language ?? 'Repository' }),
           ]),
@@ -153,16 +153,53 @@ function renderFreshness(state) {
 
 /* ------------------------------------------------------------ page motion -- */
 
+/** The letters of the intro, as pixels. */
+const GLYPHS = {
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+};
+
+/** Where each pixel of the name goes, one line of it per entry of `lines`. */
+function namePixels(lines, width, height) {
+  const measure = line => [...line].reduce((w, c) => w + (GLYPHS[c]?.[0].length ?? 2) + 1, -1);
+  const cols = Math.max(...lines.map(measure));
+  const rows = lines.length * 9 - 2;
+  const unit = Math.floor(Math.min((width * 0.82) / cols, (height * 0.5) / rows));
+  const left = Math.round((width - cols * unit) / 2);
+  const top = Math.round((height - rows * unit) / 2);
+
+  const pixels = [];
+  lines.forEach((line, l) => {
+    let col = 0;
+    for (const letter of line) {
+      const glyph = GLYPHS[letter];
+      glyph?.forEach((row, r) => [...row].forEach((on, c) => {
+        if (on !== '#') return;
+        // Four small squares to each pixel, for a finer grain in flight.
+        for (const [dx, dy] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5]]) {
+          pixels.push({ x: left + (col + c + dx) * unit, y: top + (l * 9 + r + dy) * unit });
+        }
+      }));
+      col += (glyph?.[0].length ?? 2) + 1;
+    }
+  });
+  return { pixels, size: unit / 2 };
+}
+
 /**
- * The intro: twelve bands, one for each stretch of the colour control, rise to
- * fill the screen behind the name. Then the whole spectrum shrinks into the
- * control at the top right, uncovering the page and showing where the colours
- * live. Resolves as the page is uncovered.
+ * The intro: pixels in the theme's colours rain in from all over, settle into
+ * the name, and then the screen itself breaks into blocks that drop out to
+ * uncover the page. Resolves as the page starts to show.
  *
- * Only transforms and opacity are tweened, and the timeline starts a frame
- * after the heavy page setup so its first frames are not a jump.
+ * One canvas and two tweened numbers, so a frame is a few hundred rectangles
+ * and no layout. It starts a frame after the heavy page setup so its first
+ * frames are not a jump.
  */
-function playIntro(gsap, lenis, ease) {
+function playIntro(gsap, lenis) {
   const intro = $('[data-intro]');
   if (!intro) return Promise.resolve();
   // Already seen this session (flag read in <head>): straight to the hero.
@@ -172,45 +209,79 @@ function playIntro(gsap, lenis, ease) {
   }
 
   lenis?.stop();
-  const bars = $('[data-intro-bars]', intro);
-  const control = () => $('[data-hue]').getBoundingClientRect();
+  const canvas = $('[data-intro-canvas]', intro);
+  const ctx = canvas.getContext('2d');
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.scale(ratio, ratio);
+
+  const css = getComputedStyle(document.documentElement);
+  const colour = name => css.getPropertyValue(`--${name}`).trim();
+  const back = colour('color-bg');
+  const settled = colour('color-accent');
+  const flying = [settled, colour('tab-2'), colour('tab-3'), colour('color-text')];
+
+  const { pixels, size } = namePixels(width < height ? ['OMAR', 'ALI'] : ['OMAR ALI'], width, height);
+  for (const p of pixels) {
+    p.fromX = gsap.utils.snap(size, Math.random() * width);
+    p.fromY = gsap.utils.snap(size, Math.random() * height);
+    p.delay = (p.x / width) * 0.45 + Math.random() * 0.15;
+    p.colour = gsap.utils.random(flying);
+  }
+
+  // The cover, in blocks that go from the bottom left to the top right.
+  const block = Math.ceil(Math.max(width, height) / 26);
+  const blocks = [];
+  for (let y = 0; y < height; y += block) {
+    for (let x = 0; x < width; x += block) {
+      blocks.push({ x, y, at: ((x / width + 1 - y / height) / 2) * 0.7 + Math.random() * 0.3 });
+    }
+  }
+
+  const state = { build: 0, leave: 0 };
+  const settle = gsap.parseEase('power3.out');
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = back;
+    for (const b of blocks) if (b.at >= state.leave) ctx.fillRect(b.x, b.y, block, block);
+    for (const p of pixels) {
+      const t = gsap.utils.clamp(0, 1, (state.build - p.delay) / 0.4);
+      if (t === 0) continue;
+      // The name goes with the part of the screen it is on.
+      if (state.leave && ((p.x / width + 1 - p.y / height) / 2) * 0.7 + 0.1 < state.leave) continue;
+      const e = settle(t);
+      ctx.fillStyle = t === 1 ? settled : p.colour;
+      // A hairline between squares keeps them looking like pixels.
+      ctx.fillRect(p.fromX + (p.x - p.fromX) * e, p.fromY + (p.y - p.fromY) * e, size - 1, size - 1);
+    }
+  };
+  draw();
 
   return new Promise(resolve => {
-    const tl = gsap.timeline({ paused: true, defaults: { ease } })
-      .from(bars.children, { yPercent: 101, duration: 0.9, ease: 'expo.out', stagger: 0.05 })
-      .from('[data-intro-word]', { yPercent: 135, duration: 1, stagger: 0.1 }, 0.5)
-      .to('[data-intro-word]', { yPercent: -135, duration: 0.5, stagger: 0.05, ease: 'power3.in' }, 1.9)
-      .add('fold', 2.3)
-      .set(intro, { backgroundColor: 'transparent' }, 'fold')
-      .to(bars, {
-        x: () => control().left,
-        y: () => control().top,
-        scaleX: () => control().width / window.innerWidth,
-        scaleY: () => control().height / window.innerHeight,
-        duration: 1,
-        ease: 'expo.inOut',
-      }, 'fold')
-      .call(resolve, null, 'fold+=0.45')
+    const tl = gsap.timeline({ paused: true, onUpdate: draw })
+      .to(state, { build: 1, duration: 1.7, ease: 'none' })
+      .to(state, { leave: 1.01, duration: 0.9, ease: 'power1.inOut' }, '+=0.45')
+      .call(resolve, null, '-=0.55')
       .add(() => {
         intro.remove();
         lenis?.start();
         window.ScrollTrigger?.refresh();
       });
 
-    // Wait for webfonts (so the name never reflows mid-animation) and for two
-    // frames, so the page setup that ran this tick has been painted.
-    const fonts = Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1200))]);
-    fonts.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       // Marked on start, so refreshing mid-intro skips it too.
       try { sessionStorage.setItem('intro-played', '1'); } catch {}
       tl.play();
-    })));
+    }));
   });
 }
 
 function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
   const heroTimeline = gsap.timeline({ paused: true, defaults: { ease } })
-    .from('[data-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.3)
+    .from('[data-line]', { yPercent: 135, duration: 1.2, stagger: 0.12 }, 0.3)
     .from('[data-hero-sub]', { y: 24, opacity: 0, duration: 0.8 }, '-=0.8')
     .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6');
   // The from-states are applied now, so the CSS hold on the hero can lift.

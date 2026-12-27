@@ -151,10 +151,11 @@ activity.html                  Codeforces and GitHub charts
 archive.html                   solved problems
 site.config.json               handles, repo, targets, featured projects and their copy
 assets/css/tokens.css          the Modernist design system, unmodified
-assets/css/theme.css           every colour, mixed from one hue (overrides tokens.css)
+assets/css/themes.css          the 24 Omarchy themes (generated, with assets/js/themes.js)
+assets/css/theme.css           tints and tab colours, mixed from the theme (overrides tokens.css)
 assets/css/site.css            the prototype's inline styles as real classes
 assets/img/projects/           a looping .gif and a still .webp per featured project
-assets/js/theme.js             the colour control and dark mode button
+assets/js/theme.js             the theme strip and dark mode button
 assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)
@@ -169,3 +170,16 @@ scripts/fetch-data.mjs         the build-time fetcher
 
 The original handoff bundle is kept under `Portfolio website project-handoff/`
 for reference.
+
+## Themes
+
+The colour themes and their preview pictures come from
+[Omarchy](https://github.com/basecamp/omarchy) (MIT, © David Heinemeier Hansson).
+To refresh them from a checkout:
+
+```bash
+node scripts/build-themes.mjs ../omarchy
+```
+
+The theme strip is modelled on the one at
+[plugins.omarchy.org](https://plugins.omarchy.org).

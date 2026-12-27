@@ -1,52 +1,33 @@
 /* ==========================================================================
-   Colour — the whole site is mixed from one number, --hue, which the control
-   at the top right changes (theme.js). Lightness is fixed and only the hue
-   turns, so text stays readable at every setting. data-theme (light or dark)
-   and --hue are set on <html> before first paint.
-
-   .tone repaints a block some degrees further round (--shift), so the sheets
-   differ from each other and still move together.
+   Colour, on top of themes.css, which holds the base colours of each Omarchy
+   theme. <html> carries data-palette (the theme) and data-theme (whether it is
+   light or dark), set before first paint and changed by theme.js.
    ========================================================================== */
 
 :root {
-  --hue: 150;
   --bar: 60px;
   --edge: clamp(18px, 3vw, 48px);
   --font-heading-weight: 800;
 }
-
-:root,
-.tone {
-  --tone: calc(var(--hue) + var(--shift, 0));
-  --color-bg: oklch(0.83 0.13 var(--tone));
-  --color-text: oklch(0.2 0.06 var(--tone));
-  --color-accent: oklch(0.38 0.13 var(--tone));
-  --on-accent: oklch(0.96 0.04 var(--tone));
-  --panel: oklch(0.2 0.06 var(--tone));
-  --panel-text: oklch(0.93 0.06 var(--tone));
-  --panel-accent: oklch(0.83 0.13 var(--tone));
-}
-:root { color-scheme: light; }
-
-:root[data-theme='dark'],
-[data-theme='dark'] .tone {
-  --color-bg: oklch(0.25 0.065 var(--tone));
-  --color-text: oklch(0.92 0.07 var(--tone));
-  --color-accent: oklch(0.83 0.14 var(--tone));
-  --on-accent: oklch(0.2 0.06 var(--tone));
-  --panel: oklch(0.17 0.045 var(--tone));
-  --panel-text: oklch(0.92 0.07 var(--tone));
-  --panel-accent: oklch(0.83 0.14 var(--tone));
-}
+:root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
-.tone { background-color: var(--color-bg); color: var(--color-text); }
+/* A block painted in one of the theme's three tab colours. Everything inside
+   it, buttons included, is drawn in the text colour that reads on it. */
+[data-tab='1'] { --color-bg: var(--tab-1); --color-text: var(--on-tab-1); }
+[data-tab='2'] { --color-bg: var(--tab-2); --color-text: var(--on-tab-2); }
+[data-tab='3'] { --color-bg: var(--tab-3); --color-text: var(--on-tab-3); }
+[data-tab] {
+  --color-accent: var(--color-text);
+  --on-accent: var(--color-bg);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
 
 /* Ramps run from the background towards the text, so they flip by themselves:
    low numbers are faint lines and fills, high numbers are readable text. */
 :root,
-:root[data-theme],
-.tone {
+[data-tab] {
   --poster: var(--color-bg);
   --poster-text: var(--color-text);
   --color-surface: color-mix(in oklab, var(--color-text) 5%, var(--color-bg));

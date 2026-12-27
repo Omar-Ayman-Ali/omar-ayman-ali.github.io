@@ -9,7 +9,7 @@ import { startMotion, waitForLibs } from './motion.js';
 export function headerEntrance({ gsap, ease }, onDone) {
   const timeline = gsap.timeline({ paused: true, defaults: { ease } })
     .from('[data-hero-kicker]', { y: 20, opacity: 0, duration: 0.6 })
-    .from('[data-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, '-=0.3')
+    .from('[data-line]', { yPercent: 135, duration: 1.2, stagger: 0.12 }, '-=0.3')
     .from('[data-hero-sub]', { y: 24, opacity: 0, duration: 0.8 }, '-=0.8')
     .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6');
   // The from-states are applied now, so the CSS hold on the header can lift.

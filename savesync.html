@@ -6,7 +6,7 @@
 <title>SaveSync — Omar Ayman Ali</title>
 <meta name="description" content="If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#87e09c">
+<meta name="theme-color" content="#1a1b26">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="SaveSync — Omar Ayman Ali">
@@ -19,16 +19,17 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#0b4a20">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#7aa2f7">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
-<!-- Light or dark, and the site's hue: the saved choice, else the system's mode. Before first paint. -->
-<script>(function(){var r=document.documentElement,t,h;try{t=localStorage.getItem('theme');h=localStorage.getItem('hue')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(h)r.style.setProperty('--hue',h)})()</script>
+<!-- The saved theme, else the default for the system's mode. Before first paint. -->
+<script>(function(){var d=document.documentElement.dataset,t,p;try{t=localStorage.getItem('theme');p=localStorage.getItem('palette-'+(t||(t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))}catch(e){}d.theme=t=t||'dark';d.palette=p||(t=='dark'?'tokyo-night':'catppuccin-latte')})()</script>
 
 <link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
 
@@ -40,7 +41,7 @@
 <script type="module" src="assets/js/subpage.js"></script>
 </head>
 
-<body id="top" class="tone" style="--shift: 120" data-plugin-page>
+<body id="top" data-plugin-page>
 
 <nav class="nav" data-nav>
   <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
@@ -49,10 +50,10 @@
   <a href="#install">Install</a>
   <a href="https://github.com/Omar-Ayman-Ali/omarchy-savesync" target="_blank" rel="noopener">GitHub</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
-  <label class="hue" data-hue title="Move across to change the site’s colours"><span class="visually-hidden">Site colour</span><input type="range" min="0" max="359" step="1" value="150"></label>
+  <button type="button" class="theme-pick" data-theme-pick aria-label="Choose a theme" title="Choose a theme (T)"><i data-lucide="palette"></i></button>
 </nav>
 
-<header class="opened">
+<header class="opened" data-tab="3">
   <div class="opened__inner archive-header__inner">
     <div class="opened__copy">
     <span class="kicker" data-hero-kicker><i data-lucide="gamepad-2"></i>SaveSync, a plugin for Omarchy</span>
@@ -156,7 +157,7 @@
   </section>
 </main>
 
-<section class="poster tone" style="--shift: 40">
+<section class="poster" data-tab="1">
   <div class="shell poster--archive">
     <div>
       <span class="poster__label">Next plugin</span>
