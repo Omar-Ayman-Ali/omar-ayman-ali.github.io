@@ -63,9 +63,7 @@
   <a href="#projects">Projects</a>
   <a href="#about">About</a>
   <a href="#work">What I build</a>
-  <a href="#codeforces">Codeforces</a>
-  <a href="#github">GitHub</a>
-  <a href="archive.html">Archive</a>
+  <a href="#practice">Practice</a>
   <a class="btn btn-primary btn-inline" data-magnet href="#contact">Contact <i data-lucide="arrow-up-right"></i></a>
 </nav>
 
@@ -82,24 +80,25 @@
     <div class="hero__copy">
       <p class="lead" data-hero-sub>I’m Omar Ayman Ali, a second-year Artificial Intelligence student at National Ain Shams University. I make plugins for Omarchy and Vesktop, and solve problems in C++ on Codeforces.</p>
       <div class="cta-row" data-hero-cta>
-        <a class="btn btn-primary btn-inline" data-magnet data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-solved-cta>Codeforces</span>
-        </a>
-        <a class="btn btn-ghost btn-inline" href="#projects">Selected projects <i data-lucide="arrow-down-right"></i></a>
+        <a class="btn btn-primary btn-inline" data-magnet href="#projects">See my plugins <i data-lucide="arrow-down-right"></i></a>
+        <a class="btn btn-ghost btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
       </div>
     </div>
 
     <figure class="code-figure" data-hero-fig>
       <figcaption>
-        <span class="btn-inline"><i data-lucide="file-code-2"></i>student_network.cpp</span>
-        <span style="color: var(--color-accent-700)">C++23</span>
+        <span class="btn-inline"><i data-lucide="pen-tool"></i>Teach</span>
+        <span style="color: var(--color-accent-700)">Omarchy plugin</span>
       </figcaption>
-      <pre><div class="ln"><span class="no">1</span><code><span class="t-key">void</span> <span class="t-fn">dfs</span>(<span class="t-typ">ll</span> x) {</code></div><div class="ln"><span class="no">2</span><code>    <span class="t-var">vis</span>[x] = <span class="t-key">true</span>;</code></div><div class="ln"><span class="no">3</span><code>    <span class="t-var">node</span>++;</code></div><div class="ln"><span class="no">4</span><code>    <span class="t-ctl">for</span> (<span class="t-key">auto</span> v : <span class="t-var">adj</span>[x]) {</code></div><div class="ln"><span class="no">5</span><code>        <span class="t-var">e</span>++;</code></div><div class="ln"><span class="no">6</span><code>        <span class="t-ctl">if</span> (!<span class="t-var">vis</span>[v]) <span class="t-fn">dfs</span>(v);</code></div><div class="ln"><span class="no">7</span><code>    }</code></div><div class="ln"><span class="no">8</span><code>}</code></div><div class="ln"><span class="no">9</span><code> </code></div><div class="ln"><span class="no">10</span><code><span class="t-ctl">for</span> (<span class="t-typ">ll</span> i = <span class="t-num">1</span>; i &lt;= n; i++) {</code></div><div class="ln"><span class="no">11</span><code>    <span class="t-ctl">if</span> (<span class="t-var">vis</span>[i]) <span class="t-ctl">continue</span>;</code></div><div class="ln"><span class="no">12</span><code>    e =<span class="t-num">0</span>; node=<span class="t-num">0</span>;</code></div><div class="ln"><span class="no">13</span><code>    <span class="t-fn">dfs</span>(i);</code></div><div class="ln"><span class="no">14</span><code>    e /=<span class="t-num">2</span>;</code></div><div class="ln"><span class="no">15</span><code>    <span class="t-ctl">if</span> (e == node-<span class="t-num">1</span>) ans++;</code></div><div class="ln"><span class="no">16</span><code>}</code></div></pre>
-      <div class="code-figure__metrics">
-        <div><div class="k">Time</div><div class="v" style="color: oklch(0.52 0.14 160)">265 ms</div></div>
-        <div><div class="k">Memory</div><div class="v" style="color: oklch(0.58 0.17 50)">4.1 MB</div></div>
-        <div><div class="k">Verdict</div><div class="v" style="color: oklch(0.5 0.2 330)">Accepted</div></div>
-      </div>
+      <picture data-hero-media>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
+        <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting code on a desktop, then drawing a diagram on its whiteboard.">
+      </picture>
+      <nav class="code-figure__metrics" aria-label="Plugins">
+        <a href="dm-archive.html">DM Archive</a>
+        <a href="teach.html">Teach</a>
+        <a href="savesync.html">SaveSync</a>
+      </nav>
     </figure>
   </div>
 </section>
@@ -107,10 +106,6 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" data-marquee></div>
 </div>
-
-<section aria-label="At a glance" class="shell">
-  <div class="stat-grid" data-stats></div>
-</section>
 
 <section id="projects" class="projects">
   <div class="shell">
@@ -166,85 +161,18 @@
 
   <hr class="hr" data-rule>
 
-  <section id="codeforces" class="section">
+  <section id="practice" class="section">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">05 — Competitive programming</span>
-        <h2 class="h2">Codeforces, by the numbers.</h2>
+        <span class="eyebrow">05 — Practice</span>
+        <h2 class="h2">Codeforces and GitHub.</h2>
       </div>
       <div class="cta-row" style="margin: 0">
-        <a class="btn btn-primary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems archive</a>
-        <a class="btn btn-secondary btn-inline" data-cf-profile href="https://codeforces.com/profile/Itz_Arslan" target="_blank" rel="noopener">
-          <i data-lucide="trophy"></i><span data-cf-handle>Codeforces</span> <i data-lucide="arrow-up-right"></i>
-        </a>
+        <a class="btn btn-primary btn-inline" href="activity.html"><i data-lucide="calendar-days"></i>See the charts</a>
+        <a class="btn btn-secondary btn-inline" href="archive.html"><i data-lucide="archive"></i>Solved problems</a>
       </div>
     </div>
-
-    <div class="cf-grid">
-      <div class="kv-grid" data-cf-stats></div>
-      <figure class="chart" data-chart data-reveal>
-        <figcaption>
-          <span class="btn-inline"><i data-lucide="trending-up"></i>Rating trajectory</span>
-          <span style="color: var(--color-accent-700)" data-cf-target>Target</span>
-        </figcaption>
-        <div class="bars" data-cf-bars></div>
-        <div class="bar-labels" data-cf-bar-labels></div>
-      </figure>
-    </div>
-
-    <div class="heat-box heat-box--cf" data-heat-box>
-      <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Problems solved · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
-        <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
-      </div>
-      <div class="heat-scroll">
-        <div class="heat-layout">
-          <span></span>
-          <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-          <div class="heat-grid" data-heat></div>
-        </div>
-      </div>
-      <div class="heat-stats" data-heat-stats></div>
-    </div>
-  </section>
-
-  <hr class="hr" data-rule>
-
-  <section id="github" class="section">
-    <div class="section-head" data-reveal>
-      <div>
-        <span class="eyebrow">06 — GitHub</span>
-        <h2 class="h2">Codebase activity.</h2>
-      </div>
-      <a class="btn btn-secondary btn-inline" data-gh-profile href="https://github.com/Omar-Ayman-Ali" target="_blank" rel="noopener">
-        <i data-lucide="git-branch"></i><span data-gh-handle>GitHub</span> <i data-lucide="arrow-up-right"></i>
-      </a>
-    </div>
-
-    <div class="langs" data-reveal>
-      <div class="langs__head"><span>Language concentration</span><span style="color: var(--color-accent-700)" data-gh-repo-count>Public repositories</span></div>
-      <div class="langs__bar" data-langs-bar></div>
-      <div class="langs__key" data-langs-key></div>
-    </div>
-
-    <div class="heat-box heat-box--gh" data-heat-box>
-      <div class="heat-box__head">
-        <span class="heat-box__title"><i data-lucide="calendar-days"></i>Contributions · last 12 months</span>
-        <span class="heat-readout" data-heat-readout>Hover a day</span>
-        <span class="heat-legend">Less<span data-swatch style="background: var(--h0)"></span><span data-swatch style="background: var(--h1)"></span><span data-swatch style="background: var(--h2)"></span><span data-swatch style="background: var(--h3)"></span><span data-swatch style="background: var(--h4)"></span>More</span>
-      </div>
-      <div class="heat-scroll">
-        <div class="heat-layout">
-          <span></span>
-          <div class="heat-months" data-heat-months></div>
-          <div class="heat-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-          <div class="heat-grid" data-heat></div>
-        </div>
-      </div>
-      <div class="heat-stats" data-heat-stats></div>
-    </div>
+    <div class="stat-grid stat-grid--ruled" data-stats></div>
   </section>
 </main>
 
@@ -260,7 +188,7 @@
 
 <section id="contact" class="shell" style="padding-top: 96px; padding-bottom: 56px">
   <div data-reveal>
-    <span class="eyebrow">07 — Contact</span>
+    <span class="eyebrow">06 — Contact</span>
     <a class="contact-mail" href="mailto:omar.ayman.ali@outlook.com">omar.ayman.ali@outlook.com <i data-lucide="arrow-up-right"></i></a>
   </div>
   <div class="contact-grid" data-contacts></div>

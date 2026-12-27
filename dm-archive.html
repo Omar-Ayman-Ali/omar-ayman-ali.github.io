@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Archive — Omar Ayman Ali</title>
+<meta name="description" content="When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.">
+<meta name="author" content="Omar Ayman Ali">
+<meta name="theme-color" content="#f3f2f2">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="DM Archive — Omar Ayman Ali">
+<meta property="og:description" content="When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://codeforces.com" crossorigin>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+
+<!-- Hold the header until its entrance takes it (see .archive-header__inner in
+     site.css); set here so the hold never applies without JavaScript. -->
+<script>document.documentElement.classList.add('hero-hold')</script>
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/subpage.js"></script>
+</head>
+
+<body id="top" data-plugin-page>
+
+<nav class="nav" data-nav>
+  <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a href="#features">Features</a>
+  <a href="#install">Install</a>
+  <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/vesktop-dm-archive" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
+</nav>
+
+<header class="archive-header">
+  <div class="shell archive-header__inner">
+    <span class="kicker" data-hero-kicker><i data-lucide="archive"></i>DM Archive · Discord plugin</span>
+    <h1 class="display display--archive">
+      <span class="line-mask"><span data-line>Find the DMs</span></span>
+      <span class="line-mask"><span data-line class="accent">you closed.</span></span>
+    </h1>
+    <p class="lead" data-hero-sub>When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.</p>
+    <div class="cta-row" data-hero-cta>
+      <a class="btn btn-primary btn-inline" href="#install"><i data-lucide="download"></i>Install</a>
+      <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/vesktop-dm-archive" target="_blank" rel="noopener">Source on GitHub <i data-lucide="arrow-up-right"></i></a>
+    </div>
+  </div>
+</header>
+
+<section class="demo" aria-label="Demo">
+  <div class="shell">
+    <figure class="project__demo" data-reveal>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/dm-archive.webp">
+        <img src="assets/img/projects/dm-archive.gif" width="960" height="600" alt="DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat.">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<main class="shell">
+
+  <section id="features" class="section">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="eyebrow">01 — Features</span>
+        <h2 class="h2">What it does.</h2>
+      </div>
+    </div>
+    <div class="cell-grid cell-grid--3 feature-grid">
+      <div class="feature" data-reveal>
+        <h3>Finds old chats</h3>
+        <p>Closed DMs, group DMs and conversations with deleted accounts, in one searchable list.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Reads without reopening</h3>
+        <p>Opening an old chat doesn’t add it back to your open DMs. You can bring one back when you choose to.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Works side by side</h3>
+        <p>Split View keeps the list next to the chat, so you never lose your place.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Scans on your terms</h3>
+        <p>Pause, resume or stop a scan while results appear. Later scans skip what’s already covered.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Fills in the gaps</h3>
+        <p>Import your Discord Data Package, or add a channel or user ID by hand.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Keeps the list on your device</h3>
+        <p>Names, dates and short message previews are stored locally. You can erase them from the Manage menu.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="install" class="section about">
+    <div data-reveal>
+      <span class="eyebrow">02 — Install</span>
+      <h2 class="h2">Get it running.</h2>
+      <p class="aside">It’s a userplugin, so you need a Vencord build from source, with Git, Node.js 22 or newer, and pnpm.</p>
+      <p class="aside aside--note">Use it at your own risk. Scans send automated requests from your account, which can break Discord’s Terms of Service and may get it limited or banned. Not affiliated with Discord or Vencord.</p>
+    </div>
+    <ol class="steps">
+      <li data-reveal>
+        <h3>Get Vencord and the plugin</h3>
+        <pre class="cmd" tabindex="0"><code>git clone https://github.com/Vendicated/Vencord.git
+cd Vencord
+git clone https://github.com/Omar-Ayman-Ali/vesktop-dm-archive.git src/userplugins/dmArchive</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Build it</h3>
+        <pre class="cmd" tabindex="0"><code>pnpm install
+pnpm build</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Load the build</h3>
+        <p>In Vesktop, open Settings → Vesktop Settings → Developer Options → Vencord Location and choose the Vencord/dist folder. In Discord desktop, run pnpm inject.</p>
+      </li>
+      <li data-reveal>
+        <h3>Turn it on</h3>
+        <p>Restart the app and enable DMArchive in Settings → Vencord → Plugins.</p>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="shortcuts" class="section about">
+    <div data-reveal>
+      <span class="eyebrow">03 — Shortcuts</span>
+      <h2 class="h2">On the keyboard.</h2>
+    </div>
+    <dl class="keys" data-reveal>
+      <div><dt><kbd>Ctrl+Shift+A</kbd></dt><dd>Open or close DM Archive</dd></div>
+      <div><dt><kbd>↑ ↓</kbd></dt><dd>Move through the list</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Open the selected chat</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Clear the search, then close</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="poster">
+  <div class="shell poster--archive">
+    <div>
+      <span class="poster__label">Next plugin</span>
+      <h2>Teach</h2>
+    </div>
+    <a class="poster__back" href="teach.html">See Teach<i data-lucide="arrow-right"></i></a>
+  </div>
+</section>
+
+<footer class="shell site-footer site-footer--archive">
+  <span>© 2026 Omar Ayman Ali</span>
+  <a class="btn-inline" href="#top">Back to top <i data-lucide="arrow-up"></i></a>
+</footer>
+
+</body>
+</html>

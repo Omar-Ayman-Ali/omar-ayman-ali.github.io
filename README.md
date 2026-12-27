@@ -21,7 +21,7 @@ npm run dev      # serve at http://localhost:5173
 
 ## Where the data comes from
 
-Nothing on either page is invented. The design prototype filled both heatmaps
+Nothing on any page is invented. The design prototype filled both heatmaps
 with a seeded random number generator and hard-coded the rating figures; all of
 that is now real.
 
@@ -125,7 +125,7 @@ icons, so GitHub links use `git-branch`.
 GSAP's ticker drives its RAF loop, and ScrollTrigger updates from Lenis' scroll
 event, so the two never fight over frames.
 
-Per page: a compile-sequence preloader and velocity-reactive marquee, a pinned
+Per page: a preloader and velocity-reactive marquee, a pinned
 manifesto (SplitText characters rise in, then scroll breaks "temporary." apart
 and draws a rule under "eternal."), magnetic buttons,
 batched reveals, and counters that animate to their real values — when live
@@ -138,14 +138,17 @@ a 150ms fade, and a filter chip or page change gets a cascade that finishes
 inside ~450ms.
 
 Everything degrades. Under `prefers-reduced-motion: reduce`, or if the CDN
-fails, `no-motion` is set, native scrolling takes over and both pages stay fully
+fails, `no-motion` is set, native scrolling takes over and every page stays fully
 readable — the reveal and counter helpers are re-render safe and never leave an
 element stuck at `opacity: 0`.
 
 ## Layout
 
 ```
-index.html / archive.html      the two pages
+index.html                     the portfolio
+dm-archive, teach, savesync    one .html page per featured plugin
+activity.html                  Codeforces and GitHub charts
+archive.html                   solved problems
 site.config.json               handles, repo, targets, featured projects and their copy
 assets/css/tokens.css          the Modernist design system, unmodified
 assets/css/site.css            the prototype's inline styles as real classes
@@ -154,6 +157,8 @@ assets/js/motion.js            shared GSAP + Lenis engine
 assets/js/data.js              snapshot load + live revalidation + calendars
 assets/js/solve-dates.js       submission-ID → solve-time estimation (browser + build)
 assets/js/portfolio.js         portfolio rendering and page motion
+assets/js/activity.js          the charts page
+assets/js/subpage.js           header entrance, and motion for the plugin pages
 assets/js/archive.js           archive filtering, sorting, donut, table
 data/problems.json             256 accepted solutions
 data/snapshot.json             generated — do not edit by hand

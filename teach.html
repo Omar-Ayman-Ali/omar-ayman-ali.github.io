@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach — Omar Ayman Ali</title>
+<meta name="description" content="A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.">
+<meta name="author" content="Omar Ayman Ali">
+<meta name="theme-color" content="#f3f2f2">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teach — Omar Ayman Ali">
+<meta property="og:description" content="A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://codeforces.com" crossorigin>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+
+<!-- Hold the header until its entrance takes it (see .archive-header__inner in
+     site.css); set here so the hold never applies without JavaScript. -->
+<script>document.documentElement.classList.add('hero-hold')</script>
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/subpage.js"></script>
+</head>
+
+<body id="top" data-plugin-page>
+
+<nav class="nav" data-nav>
+  <a href="index.html" class="nav-brand"><span class="mark"></span>Omar Ali</a>
+  <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
+  <a href="#features">Features</a>
+  <a href="#install">Install</a>
+  <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
+</nav>
+
+<header class="archive-header">
+  <div class="shell archive-header__inner">
+    <span class="kicker" data-hero-kicker><i data-lucide="pen-tool"></i>Teach · Linux desktop plugin</span>
+    <h1 class="display display--archive">
+      <span class="line-mask"><span data-line>Explain it</span></span>
+      <span class="line-mask"><span data-line class="accent">on screen.</span></span>
+    </h1>
+    <p class="lead" data-hero-sub>A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.</p>
+    <div class="cta-row" data-hero-cta>
+      <a class="btn btn-primary btn-inline" href="#install"><i data-lucide="download"></i>Install</a>
+      <a class="btn btn-ghost btn-inline" href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">Source on GitHub <i data-lucide="arrow-up-right"></i></a>
+    </div>
+  </div>
+</header>
+
+<section class="demo" aria-label="Demo">
+  <div class="shell">
+    <figure class="project__demo" data-reveal>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/projects/teach.webp">
+        <img src="assets/img/projects/teach.gif" width="960" height="600" alt="Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<main class="shell">
+
+  <section id="features" class="section">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="eyebrow">01 — Features</span>
+        <h2 class="h2">What it does.</h2>
+      </div>
+    </div>
+    <div class="cell-grid cell-grid--3 feature-grid">
+      <div class="feature" data-reveal>
+        <h3>Draws on your screen</h3>
+        <p>A smooth pen, a bright highlighter and an eraser, on top of whatever is open.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Points with a laser</h3>
+        <p>A laser pointer with a trail that fades by itself, so there’s nothing to clean up.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Zooms and spotlights</h3>
+        <p>Zoom in up to 5×, or dim everything outside a circle around your mouse.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Opens a whiteboard</h3>
+        <p>An endless board with sticky notes, text and images, plus a mini-map to find your way.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Builds diagrams</h3>
+        <p>24 shapes and 6 kinds of connector, which snap to the shapes they join.</p>
+      </div>
+      <div class="feature" data-reveal>
+        <h3>Saves your boards</h3>
+        <p>Keep several named boards, and export them as SVG or PNG.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="install" class="section about">
+    <div data-reveal>
+      <span class="eyebrow">02 — Install</span>
+      <h2 class="h2">Get it running.</h2>
+      <p class="aside">You need Omarchy 4.5 or newer.</p>
+    </div>
+    <ol class="steps">
+      <li data-reveal>
+        <h3>Add the plugin</h3>
+        <pre class="cmd" tabindex="0"><code>omarchy plugin add https://github.com/Omar-Ayman-Ali/omarchy-teach.git --enable</code></pre>
+      </li>
+      <li data-reveal>
+        <h3>Open it</h3>
+        <p>Left-click the bar button to draw on the screen, or middle-click it to go straight to the whiteboard.</p>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="hr" data-rule>
+
+  <section id="shortcuts" class="section about">
+    <div data-reveal>
+      <span class="eyebrow">03 — Shortcuts</span>
+      <h2 class="h2">On the keyboard.</h2>
+    </div>
+    <dl class="keys" data-reveal>
+      <div><dt><kbd>1 2 3 4</kbd></dt><dd>Pen, highlighter, laser, eraser</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>Sticky note</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Shapes and connectors</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Text</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Fit the whole board on screen</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Show or hide the mini-map</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="poster">
+  <div class="shell poster--archive">
+    <div>
+      <span class="poster__label">Next plugin</span>
+      <h2>SaveSync</h2>
+    </div>
+    <a class="poster__back" href="savesync.html">See SaveSync<i data-lucide="arrow-right"></i></a>
+  </div>
+</section>
+
+<footer class="shell site-footer site-footer--archive">
+  <span>© 2026 Omar Ayman Ali</span>
+  <a class="btn-inline" href="#top">Back to top <i data-lucide="arrow-up"></i></a>
+</footer>
+
+</body>
+</html>

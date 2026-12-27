@@ -3,9 +3,9 @@
  * then hands the finished DOM to the shared GSAP/Lenis motion engine.
  */
 
-import { liveData, buildCalendar, streaks, solveTimes, daysFrom, solvedCount } from './data.js';
+import { liveData, solvedCount } from './data.js';
 import {
-  startMotion, waitForLibs, drawIcons, heatmapHover, countUp, revealBatch, keepCounts, boxHover, heatFocus,
+  startMotion, waitForLibs, drawIcons, countUp, revealBatch, keepCounts, boxHover,
 } from './motion.js';
 
 /* --------------------------------------------------------------- utils --- */
@@ -33,9 +33,6 @@ const el = (tag, attrs = {}, children = []) => {
 
 const icon = name => el('i', { 'data-lucide': name });
 const fmt = n => Number(n).toLocaleString('en');
-
-/** Inclusive [start, end] → every index in between; null stays null. */
-const range = r => (r ? Array.from({ length: r[1] - r[0] + 1 }, (_, k) => r[0] + k) : null);
 
 /* --------------------------------------------------- static page content -- */
 
@@ -81,16 +78,6 @@ const ARSENAL = [
 const MARQUEE = [
   'C++', 'Omarchy', 'Java', 'Vesktop', 'Python',
   'JavaScript', 'Vencord', 'Codeforces',
-];
-
-/** Colours for the language bar, reused by index so the key always matches. */
-const LANG_COLORS = [
-  'var(--color-accent)',       // vivid red
-  'var(--color-text)',         // near-black
-  'var(--color-accent-700)',   // deep red
-  'var(--color-neutral-500)',  // mid grey
-  'var(--color-accent-400)',   // salmon
-  'var(--color-neutral-700)',  // dark grey
 ];
 
 /* ------------------------------------------------------------- renderers -- */
@@ -173,185 +160,16 @@ function renderArsenal() {
   );
 }
 
-function renderCodeforces(state) {
-  const cf = state.codeforces;
-  const handle = cf?.handle ?? state.config.handles.codeforces;
-  const profile = `https://codeforces.com/profile/${handle}`;
-
-  $$('[data-cf-profile]').forEach(a => { a.href = profile; });
-  $$('[data-cf-handle]').forEach(s => { s.textContent = handle; });
-  $('[data-cf-solved-cta]').textContent = `Codeforces — ${fmt(solvedCount(state))} solved`;
-
-  renderSolvedCalendar(state);
-  if (!cf) return;
-
-  const target = state.config.targets;
-  $('[data-cf-target]').textContent = `Target: ${target.nextRank} ${target.nextRating}`;
-
-  const best = cf.contests.length ? Math.min(...cf.contests.map(c => c.rank)) : 0;
-  const stats = [
-    { value: fmt(cf.rating), label: `Current rating · ${cf.rank}` },
-    { value: fmt(cf.maxRating), label: `Peak rating · ${cf.maxRank}` },
-    { value: fmt(cf.contests.length), label: 'Rated rounds' },
-    { value: fmt(target.nextRating), label: `Next target · ${target.nextRank}` },
-  ];
-  if (best) stats[2] = { value: fmt(best), label: 'Best contest rank' };
-
-  keepCounts($('[data-cf-stats]'), root => root.replaceChildren(
-    ...stats.map(s =>
-      el('div', { class: 'kv', 'data-reveal': '', 'data-box': '' }, [
-        el('div', { class: 'kv__value', 'data-count': '', text: s.value }),
-        el('div', { class: 'kv__label', text: s.label }),
-      ]),
-    ),
-  ));
-
-  // Rating trajectory — one bar per rated round, scaled against the next target.
-  const ceiling = Math.max(target.nextRating, cf.maxRating * 1.1);
-  const bars = $('[data-cf-bars]');
-  const labels = $('[data-cf-bar-labels]');
-  const columns = `repeat(${Math.max(1, cf.contests.length)}, 1fr)`;
-  bars.style.gridTemplateColumns = columns;
-  labels.style.gridTemplateColumns = columns;
-
-  bars.replaceChildren(
-    ...cf.contests.map((c, i) =>
-      el('div', { class: 'bar' }, [
-        el('div', { class: 'bar__value', text: fmt(c.newRating) }),
-        el('div', {
-          class: 'bar__fill',
-          'data-grow': '',
-          style: `height: calc(${(c.newRating / ceiling) * 100}% - 28px); ` +
-                 `background: ${i === cf.contests.length - 1 ? 'var(--color-accent)' : 'var(--color-text)'}`,
-          title: `${c.name} — rank ${fmt(c.rank)}, ${c.oldRating} → ${c.newRating}`,
-        }),
-      ]),
-    ),
-  );
-
-  labels.replaceChildren(
-    ...cf.contests.map(c =>
-      el('span', {
-        // "Codeforces Round 1114 (Div. 3)" → "Round 1114"
-        text: (c.name.match(/Round\s+#?\d+/i) || [c.name])[0].replace('#', ''),
-        title: c.name,
-      }),
-    ),
-  );
-}
-
-/**
- * Problems solved, last 12 months — every archive problem at its solve time
- * (exact for public submissions, estimated from the submission ID for private
- * groups), plus public accepted problems the archive has not picked up yet.
- */
-function renderSolvedCalendar(state) {
-  const cf = state.codeforces;
-  const box = $$('[data-heat-box]')[0];
-  const calendar = buildCalendar(daysFrom(solveTimes(state)), { unit: 'problems' });
-  // Streaks follow Codeforces' own profile: a day counts if anything was
-  // submitted, accepted or not. cf.anchors holds every submission time
-  // (private groups included when the build has a key).
-  const activity = buildCalendar(daysFrom((cf?.anchors ?? []).map(([, at]) => at)), { unit: 'submissions' });
-  const run = streaks(activity.cells);
-  const last = calendar.cells.length - 1;
-  const lastMonth = calendar.cells.slice(-30).reduce((a, c) => a + c.count, 0);
-  const publicSolves = (cf?.accepted ?? []).filter(a => a.public !== false);
-  const publicDays = new Set(Object.keys(daysFrom(publicSolves.map(a => a.at))));
-
-  paintCalendar(box, calendar);
-  paintHeatStats(box, calendar, [
-    { value: fmt(solvedCount(state)), label: 'Problems solved', focus: 'active' },
-    {
-      value: fmt(cf?.acceptedCount ?? 0),
-      label: 'Accepted on public Codeforces',
-      focus: calendar.cells.flatMap((c, i) => (publicDays.has(c.date) ? [i] : [])),
-    },
-    { value: fmt(calendar.total), label: 'Solved, last 12 months', focus: 'active' },
-    { value: fmt(lastMonth), label: 'Solved, last 30 days', focus: range([last - 29, last]) },
-    {
-      value: `${fmt(run.best)} days`,
-      label: 'Longest streak',
-      focus: range(run.bestRange),
-      readout: (idx, when) => `Longest streak · ${when} · a submission every day`,
-    },
-    {
-      value: `${fmt(run.current)} days`,
-      label: 'Current streak',
-      focus: range(run.currentRange),
-      readout: (idx, when) => `Current streak · ${when} · a submission every day`,
-    },
-  ]);
-}
-
-function renderGitHub(state) {
-  const gh = state.github;
-  const login = gh?.login ?? state.config.handles.github;
-
-  $$('[data-gh-profile]').forEach(a => { a.href = `https://github.com/${login}`; });
-  $$('[data-gh-handle]').forEach(s => { s.textContent = `@${login}`; });
-
-  if (!gh) return;
-
-  $('[data-gh-repo-count]').textContent =
-    `${fmt(gh.publicRepos)} public repositor${gh.publicRepos === 1 ? 'y' : 'ies'}`;
-
-  // Language bar — top five by bytes, remainder folded into "Other".
-  const top = gh.languages.slice(0, 5);
-  const rest = gh.languages.slice(5).reduce((a, l) => a + l.share, 0);
-  const slices = rest > 0.001 ? [...top, { name: 'Other', share: rest }] : top;
-
-  $('[data-langs-bar]').replaceChildren(
-    ...slices.map((l, i) =>
-      el('span', {
-        'data-grow-x': '',
-        style: `width: ${(l.share * 100).toFixed(2)}%; background: ${LANG_COLORS[i % LANG_COLORS.length]}`,
-        title: `${l.name} — ${(l.share * 100).toFixed(1)}%`,
-      }),
-    ),
-  );
-
-  $('[data-langs-key]').replaceChildren(
-    ...slices.map((l, i) =>
-      el('span', {}, [
-        el('i', { style: `background: ${LANG_COLORS[i % LANG_COLORS.length]}` }),
-        el('strong', { text: l.name }),
-        ` ${(l.share * 100).toFixed(1)}%`,
-      ]),
-    ),
-  );
-
-  const box = $$('[data-heat-box]')[1];
-  const calendar = buildCalendar(gh.contributions.days, { unit: 'contributions' });
-  const run = streaks(calendar.cells);
-
-  const created = new Set(Object.keys(daysFrom(gh.repos.map(r => Date.parse(r.createdAt) / 1000))));
-
-  paintCalendar(box, calendar);
-  paintHeatStats(box, calendar, [
-    { value: fmt(gh.contributions.total || calendar.total), label: 'Contributions, past year', focus: 'active' },
-    {
-      value: fmt(gh.publicRepos),
-      label: 'Public repositories',
-      focus: calendar.cells.flatMap((c, i) => (created.has(c.date) ? [i] : [])),
-      readout: idx => `${idx.length} repositor${idx.length === 1 ? 'y' : 'ies'} created in the last 12 months`,
-    },
-    { value: fmt(gh.repos.reduce((a, r) => a + r.stars, 0)), label: 'Stars earned' },
-    { value: fmt(gh.languages.length), label: 'Languages used' },
-    { value: `${fmt(run.best)} days`, label: 'Longest streak', focus: range(run.bestRange) },
-    { value: `${fmt(run.current)} days`, label: 'Current streak', focus: range(run.currentRange) },
-  ]);
-
-  renderProjects(state, gh);
-}
-
 /**
  * The featured projects: a looping recording of each one at work, a short
  * description and its link. site.config.json picks them (featuredRepos, in
  * order) and describes them (projects); anything it leaves out falls back to
  * what GitHub says about the repository.
  */
-function renderProjects(state, gh) {
+function renderProjects(state) {
+  const gh = state.github;
+  if (!gh) return;
+
   const details = state.config.projects ?? {};
   const byName = new Map(gh.repos.map(r => [r.name.toLowerCase(), r]));
   const repos = (state.config.featuredRepos ?? [])
@@ -384,13 +202,16 @@ function renderProjects(state, gh) {
           el('h3', { text: title }),
           el('p', { text: p.description ?? r.description ?? '' }),
           p.does && el('ul', { class: 'project__does' }, p.does.map(t => el('li', { text: t }))),
-          el('a', {
-            class: 'project__link',
-            href: r.url,
-            target: '_blank',
-            rel: 'noopener',
-            'aria-label': `${title} on GitHub`,
-          }, ['View on GitHub', icon('arrow-up-right')]),
+          el('div', { class: 'project__links' }, [
+            p.page && el('a', { class: 'project__link', href: p.page }, [`About ${title}`, icon('arrow-right')]),
+            el('a', {
+              class: 'project__link project__link--quiet',
+              href: r.url,
+              target: '_blank',
+              rel: 'noopener',
+              'aria-label': `${title} on GitHub`,
+            }, ['GitHub', icon('arrow-up-right')]),
+          ].filter(Boolean)),
         ]),
       ].filter(Boolean));
     }),
@@ -429,78 +250,6 @@ function renderMarquee() {
   // Two identical halves so the -50% loop is seamless.
   const half = MARQUEE.map(m => el('span', { class: 'marquee__item', text: m }));
   track.replaceChildren(...half, ...half.map(n => n.cloneNode(true)));
-}
-
-/* ------------------------------------------------------------ calendars -- */
-
-function paintCalendar(box, calendar) {
-  const months = box.querySelector('[data-heat-months]');
-  const grid = box.querySelector('[data-heat]');
-
-  months.replaceChildren(
-    ...calendar.months.map(m => el('span', { style: `grid-column: ${m.col} / span 3`, text: m.name })),
-  );
-
-  // A live refresh usually covers the same 371 days: recolour the existing
-  // cells rather than replace them, so their entrance animation and hover
-  // bindings survive the update.
-  if (grid.children.length === calendar.cells.length) {
-    calendar.cells.forEach((c, i) => {
-      const cell = grid.children[i];
-      cell.style.background = `var(--h${c.level})`;
-      cell.dataset.label = c.label;
-      cell.title = c.label;
-    });
-    return;
-  }
-
-  grid.replaceChildren(
-    ...calendar.cells.map((c, i) =>
-      el('span', {
-        // --i staggers the CSS entrance (see .heat-grid in site.css).
-        style: `background: var(--h${c.level}); --i: ${i}`,
-        'data-label': c.label,
-        title: c.label,
-      }),
-    ),
-  );
-}
-
-/**
- * The stat row under a heatmap. A stat can carry a `focus` — 'active' (every
- * day with activity) or a list of cell indexes — which hovering it lights up
- * on the calendar (see heatFocus in motion.js), and a `readout(cells, span)`
- * for the line shown meanwhile.
- */
-function paintHeatStats(box, calendar, stats) {
-  const cells = calendar.cells;
-  const toIndexes = focus =>
-    focus === 'active' ? cells.flatMap((c, i) => (c.count ? [i] : [])) : focus;
-  const span = idx => {
-    if (!idx?.length) return 'none in the last 12 months';
-    const day = i => new Date(`${cells[i].date}T00:00`).toLocaleDateString('en', { month: 'short', day: 'numeric' });
-    return idx.length === 1 ? day(idx[0]) : `${day(idx[0])} – ${day(idx[idx.length - 1])}`;
-  };
-
-  keepCounts(box.querySelector('[data-heat-stats]'), root => root.replaceChildren(
-    ...stats.map(s => {
-      const idx = toIndexes(s.focus);
-      const node = el('div', { 'data-box': '' }, [
-        el('div', { class: 'v', 'data-count': '', text: s.value }),
-        el('div', { class: 'k', text: s.label }),
-      ]);
-      if (idx) {
-        node.heatFocus = {
-          cells: idx,
-          readout: s.readout?.(idx, span(idx)) ??
-            (s.focus === 'active'
-              ? `${idx.length} active day${idx.length === 1 ? '' : 's'}`
-              : `${s.label} · ${span(idx)}`),
-        };
-      }
-      return node;
-    }),
-  ));
 }
 
 /* -------------------------------------------------------------- freshness -- */
@@ -597,7 +346,7 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
     .from('[data-hero-sub]', { y: 24, opacity: 0, duration: 0.8 }, '-=0.8')
     .from('[data-hero-cta] > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.6')
     .from('[data-hero-fig]', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'expo.inOut' }, 0.5)
-    .from('[data-hero-fig] pre', { opacity: 0, y: 10, duration: 0.6 }, '-=0.3');
+    .from('[data-hero-fig] [data-hero-media]', { opacity: 0, y: 10, duration: 0.6 }, '-=0.3');
   // The from-states are applied now, so the CSS hold on the hero can lift.
   document.documentElement.classList.add('hero-ready');
 
@@ -639,30 +388,6 @@ function pageMotion({ gsap, ScrollTrigger, lenis, ease }) {
     if (Math.abs(boost - 1) < 0.002 && Math.abs(speed - 1) < 0.002) speed = boost = 1;
     marquee.timeScale(speed);
   });
-
-  gsap.from('[data-grow]', {
-    scaleY: 0,
-    duration: 1.4,
-    stagger: 0.18,
-    ease: 'expo.out',
-    scrollTrigger: { trigger: '[data-chart]', start: 'top 80%' },
-  });
-
-  // The calendars' ~740 cells pop in as a CSS animation: a GSAP tween per
-  // cell cost ~400ms of main thread at load, which stalled the hero entrance.
-  // The animation is dropped once it ends, so the hover tweens' inline
-  // transforms are not overridden by its fill.
-  gsap.utils.toArray('[data-heat]').forEach(grid =>
-    ScrollTrigger.create({
-      trigger: grid,
-      start: 'top 85%',
-      once: true,
-      onEnter: () => {
-        grid.dataset.shown = 'in';
-        setTimeout(() => (grid.dataset.shown = 'done'), 2000);
-      },
-    }),
-  );
 
   manifesto(gsap, ScrollTrigger, ease);
 
@@ -761,9 +486,8 @@ function paint(state, source) {
   if (!source || source === 'codeforces') {
     renderStats(state);
     renderFacts(state);
-    renderCodeforces(state);
   }
-  if (!source || source === 'github') renderGitHub(state);
+  if (!source || source === 'github') renderProjects(state);
   renderFreshness(state);
   drawIcons();
 }
@@ -780,7 +504,6 @@ async function main() {
   // refresh cost a few frames, so they wait out the intro and hero entrance.
   const state = await liveData((next, source) => heroSettled.then(() => {
     paint(next, source);
-    $$('[data-heat-box]').forEach(heatmapHover);
     revealBatch();
     countUp();
     window.ScrollTrigger?.refresh();
@@ -791,9 +514,7 @@ async function main() {
 
   await waitForLibs();
   if (!startMotion({ onContext: pageMotion }).lenis) settleHero(); // nothing to wait for
-  $$('[data-heat-box]').forEach(heatmapHover);
-  $$('[data-heat-box]').forEach(heatFocus);
-  boxHover('[data-stats], [data-cf-stats], [data-heat-stats]');
+  boxHover('[data-stats]');
 }
 
 let settleHero;

@@ -36,7 +36,8 @@
         "Finds closed DMs, group chats and chats with deleted accounts",
         "Searches them by name, username or year",
         "Opens a chat without putting it back in your DM list"
-      ]
+      ],
+      "page": "dm-archive.html"
     },
     "omarchy-teach": {
       "title": "Teach",
@@ -48,7 +49,8 @@
         "Draws, highlights and points with a laser over any app",
         "Zooms in, or dims everything except the area around your mouse",
         "Builds diagrams from shapes, arrows and sticky notes"
-      ]
+      ],
+      "page": "teach.html"
     },
     "omarchy-savesync": {
       "title": "SaveSync",
@@ -60,7 +62,8 @@
         "Shows which games are in sync and which have changed",
         "Asks which save to keep when both sides changed",
         "Backs up a save before replacing it"
-      ]
+      ],
+      "page": "savesync.html"
     }
   }
 }
