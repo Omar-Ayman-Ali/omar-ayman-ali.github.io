@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T21:14:32.253Z",
+  "generatedAt": "2026-12-27T21:43:38.587Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14993,7 +14993,7 @@
     "name": "Omar Ali",
     "bio": "",
     "avatar": "https://avatars.githubusercontent.com/u/275470532?v=4",
-    "publicRepos": 16,
+    "publicRepos": 15,
     "followers": 1,
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
@@ -15085,27 +15085,6 @@
         "license": "",
         "createdAt": "2026-12-17T22:04:08Z",
         "pushedAt": "2026-12-27T12:57:54Z"
-      },
-      {
-        "name": "portfolio-prestige",
-        "description": "Interactive creative-developer portfolio design study built with Vite, Three.js, GSAP, and Lenis.",
-        "url": "https://github.com/Omar-Ayman-Ali/portfolio-prestige",
-        "homepage": "https://portfolio-prestige.vercel.app",
-        "language": "HTML",
-        "stars": 0,
-        "forks": 0,
-        "size": 37,
-        "topics": [
-          "gsap",
-          "lenis",
-          "portfolio",
-          "threejs",
-          "vite",
-          "webgl"
-        ],
-        "license": "",
-        "createdAt": "2026-09-08T18:42:25Z",
-        "pushedAt": "2026-09-30T20:52:24Z"
       },
       {
         "name": "java-project-roadmap",
@@ -15261,7 +15240,7 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 3949,
+        "size": 15777,
         "topics": [
           "codeforces-api",
           "competitive-programming",
@@ -15273,58 +15252,58 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-27T21:13:55Z"
+        "pushedAt": "2026-12-27T21:43:02Z"
       }
     ],
     "languages": [
       {
         "name": "TypeScript",
         "bytes": 1362987,
-        "share": 0.32129529204794816
+        "share": 0.328866608211658
       },
       {
         "name": "Python",
-        "bytes": 1191870,
-        "share": 0.28095808671189676
+        "bytes": 1194843,
+        "share": 0.2882961941349712
       },
       {
         "name": "QML",
-        "bytes": 490850,
-        "share": 0.11570748224431734
+        "bytes": 491168,
+        "share": 0.11851085463185168
       },
       {
         "name": "JavaScript",
-        "bytes": 454516,
-        "share": 0.10714251196854058
-      },
-      {
-        "name": "CSS",
-        "bytes": 249158,
-        "share": 0.05873371673837144
+        "bytes": 422834,
+        "share": 0.10202297117769149
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.057207137019487465
+        "share": 0.05855522188694506
+      },
+      {
+        "name": "CSS",
+        "bytes": 216469,
+        "share": 0.05223045107031057
       },
       {
         "name": "HTML",
-        "bytes": 173847,
-        "share": 0.04098074496430241
+        "bytes": 137262,
+        "share": 0.03311908945305318
       },
       {
         "name": "Java",
         "bytes": 66307,
-        "share": 0.01563046964484863
+        "share": 0.015998801302353143
       },
       {
         "name": "Shell",
         "bytes": 9946,
-        "share": 0.002344558660287217
+        "share": 0.0023998081311657044
       }
     ],
     "contributions": {
-      "total": 143,
+      "total": 141,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15337,9 +15316,8 @@
         "2026-09-02": 33,
         "2026-09-03": 1,
         "2026-09-04": 3,
-        "2026-09-08": 3,
         "2026-09-21": 1,
-        "2026-09-30": 3,
+        "2026-09-30": 2,
         "2026-10-02": 2,
         "2026-10-10": 7,
         "2026-10-11": 2,
@@ -15349,7 +15327,7 @@
         "2026-12-23": 3,
         "2026-12-25": 3,
         "2026-12-26": 4,
-        "2026-12-27": 40
+        "2026-12-27": 42
       },
       "source": "github-graphql"
     }
