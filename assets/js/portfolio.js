@@ -59,15 +59,6 @@ const PILLARS = [
 
 const ARSENAL = [
   {
-    label: 'Languages',
-    icon: 'braces',
-    items: [
-      { name: 'TypeScript', note: 'Discord plugins' },
-      { name: 'QML', note: 'Teach and Phone Lock' },
-      { name: 'Python', note: 'SaveSync and a Codeforces practice tool' },
-    ],
-  },
-  {
     label: 'Platforms',
     icon: 'layers',
     items: [
@@ -88,8 +79,8 @@ const ARSENAL = [
 ];
 
 const MARQUEE = [
-  'TypeScript', 'QML', 'Python', 'C++', 'JavaScript',
-  'Omarchy', 'Vencord', 'Vesktop', 'Codeforces',
+  'C++', 'Omarchy', 'Java', 'Vesktop', 'Python',
+  'JavaScript', 'Vencord', 'Codeforces',
 ];
 
 /** Colours for the language bar, reused by index so the key always matches. */
@@ -131,8 +122,8 @@ function renderStats(state) {
 function renderFacts(state) {
   const cf = state.codeforces;
   const facts = [
-    { icon: 'map-pin', k: 'Based in', v: cf?.country ? `${cf.country} · Cairo & Banha` : 'Cairo & Banha, Egypt' },
-    { icon: 'crosshair', k: 'Focus', v: 'Desktop and Discord plugins' },
+    { icon: 'map-pin', k: 'Based in', v: 'Cairo, Egypt' },
+    { icon: 'crosshair', k: 'Focus', v: 'Omarchy and Vesktop plugins' },
     { icon: 'at-sign', k: 'Handle', v: cf?.handle ?? state.config.handles.codeforces },
     { icon: 'building-2', k: 'Organization', v: cf?.organization || state.config.identity.university },
   ];
@@ -367,10 +358,6 @@ function renderProjects(state, gh) {
     .map(name => byName.get(name.toLowerCase()))
     .filter(Boolean);
 
-  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
-  $('[data-projects-title]').textContent =
-    `${words[repos.length] ?? fmt(repos.length)} project${repos.length === 1 ? '' : 's'}, in motion.`;
-
   // Live data repaints this section. If nothing shown here changed, keep the
   // nodes so the recordings do not restart.
   const list = $('[data-projects]');
@@ -396,6 +383,7 @@ function renderProjects(state, gh) {
           el('span', { class: 'project__kind', text: `${String(i + 1).padStart(2, '0')} — ${p.kind ?? r.language ?? 'Repository'}` }),
           el('h3', { text: title }),
           el('p', { text: p.description ?? r.description ?? '' }),
+          p.does && el('ul', { class: 'project__does' }, p.does.map(t => el('li', { text: t }))),
           el('a', {
             class: 'project__link',
             href: r.url,

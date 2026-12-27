@@ -29,23 +29,38 @@
     "vesktop-dm-archive": {
       "title": "DM Archive",
       "kind": "Discord plugin",
-      "description": "Finds the Discord DMs you closed, even with deleted accounts, and lets you search and read them without reopening them.",
+      "description": "When you close a DM, Discord hides it from your list. DM Archive scans for those old chats and brings them together in one place.",
       "demo": "assets/img/projects/dm-archive",
-      "alt": "DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat."
+      "alt": "DM Archive scanning for closed Discord DMs, filtering to deleted accounts, searching for a message and opening the old chat.",
+      "does": [
+        "Finds closed DMs, group chats and chats with deleted accounts",
+        "Searches them by name, username or year",
+        "Opens a chat without putting it back in your DM list"
+      ]
     },
     "omarchy-teach": {
       "title": "Teach",
       "kind": "Linux desktop plugin",
-      "description": "Draw on your screen, point with a fading laser, then switch to an infinite whiteboard with shapes, connectors and sticky notes.",
+      "description": "A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.",
       "demo": "assets/img/projects/teach",
-      "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard."
+      "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.",
+      "does": [
+        "Draws, highlights and points with a laser over any app",
+        "Zooms in, or dims everything except the area around your mouse",
+        "Builds diagrams from shapes, arrows and sticky notes"
+      ]
     },
     "omarchy-savesync": {
       "title": "SaveSync",
       "kind": "Linux desktop plugin",
-      "description": "Keeps game saves in sync between Linux and Windows on a dual-boot PC, with a backup before anything is replaced.",
+      "description": "If you play the same game on Linux and Windows, your progress gets split in two. SaveSync copies your saves across, so you can continue on either one.",
       "demo": "assets/img/projects/savesync",
-      "alt": "SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems."
+      "alt": "SaveSync syncing a library of five games, then asking which side to keep when one save changed on both systems.",
+      "does": [
+        "Shows which games are in sync and which have changed",
+        "Asks which save to keep when both sides changed",
+        "Backs up a save before replacing it"
+      ]
     }
   }
 }
