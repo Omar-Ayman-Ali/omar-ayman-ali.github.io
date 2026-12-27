@@ -6,7 +6,7 @@
 <title>Teach — Omar Ayman Ali</title>
 <meta name="description" content="A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.">
 <meta name="author" content="Omar Ayman Ali">
-<meta name="theme-color" content="#f3f2f2">
+<meta name="theme-color" content="#f2f4f8">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Teach — Omar Ayman Ali">
@@ -19,19 +19,24 @@
 <link rel="preconnect" href="https://codeforces.com" crossorigin>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="assets/img/favicon.svg" color="#ec3013">
+<link rel="mask-icon" href="assets/img/favicon.svg" color="#2440e0">
 
 <!-- Hold the header until its entrance takes it (see .archive-header__inner in
      site.css); set here so the hold never applies without JavaScript. -->
 <script>document.documentElement.classList.add('hero-hold')</script>
 
+<!-- Light or dark: the saved choice, else the system's. Before first paint. -->
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+
 <link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" defer></script>
+<script type="module" src="assets/js/theme.js"></script>
 <script type="module" src="assets/js/subpage.js"></script>
 </head>
 
@@ -42,6 +47,7 @@
   <a class="btn-inline" href="index.html"><i data-lucide="arrow-left"></i>Portfolio</a>
   <a href="#features">Features</a>
   <a href="#install">Install</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
   <a class="btn btn-primary btn-inline" data-magnet href="https://github.com/Omar-Ayman-Ali/omarchy-teach" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a>
 </nav>
 

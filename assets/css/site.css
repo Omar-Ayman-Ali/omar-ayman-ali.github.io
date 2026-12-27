@@ -157,7 +157,7 @@ html:not(.no-motion) [data-reveal] { opacity: 0; }
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
   border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
+  box-shadow: inset 0 1px 0 var(--nav-edge);
   transition:
     background-color 0.4s ease,
     border-color 0.4s ease,
@@ -166,13 +166,33 @@ html:not(.no-motion) [data-reveal] { opacity: 0; }
 
 /* Concentric with the pane: its radius less the nav's 12px vertical padding. */
 .nav .btn { border-radius: 6px; }
+.nav .btn-primary, .nav .btn-primary:hover { color: var(--color-bg); }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: color-mix(in srgb, var(--color-text) 8%, transparent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+/* Shows the mode it switches to. */
+:root:not([data-theme='dark']) .theme-toggle .lucide-sun,
+:root[data-theme='dark'] .theme-toggle .lucide-moon { display: none; }
 
 .nav[data-scrolled] {
   background: color-mix(in srgb, var(--color-bg) 62%, transparent);
   border-color: color-mix(in srgb, var(--color-text) 14%, transparent);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent),
-    0 10px 30px -18px color-mix(in srgb, var(--color-text) 45%, transparent);
+    inset 0 1px 0 var(--nav-edge),
+    0 10px 30px -18px var(--shade);
 }
 
 /* Fast scroll (data-fast-scroll, see scrollState in motion.js): drop the blur
@@ -224,8 +244,9 @@ html[data-fast-scroll] body { pointer-events: none; }
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--color-text);
-  color: var(--color-bg);
+  --color-accent: var(--panel-accent);
+  background: var(--panel);
+  color: var(--panel-text);
   display: grid;
   grid-template-rows: 1fr auto;
   padding: clamp(20px, 5vw, 72px);
@@ -291,7 +312,7 @@ html.no-motion .intro { display: none; }
   font-variant-numeric: tabular-nums;
 }
 
-.intro__rail { height: 2px; background: var(--color-neutral-700); }
+.intro__rail { height: 2px; background: var(--panel-line); }
 .intro__bar { height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
 
 /* ---------------------------------------------------------------- hero --- */
@@ -408,10 +429,10 @@ html.no-motion .intro { display: none; }
 
 .marquee {
   overflow: hidden;
-  border-top: 2px solid var(--color-text);
-  border-bottom: 2px solid var(--color-text);
-  background: var(--color-text);
-  color: var(--color-bg);
+  --color-accent: var(--panel-accent);
+  border-block: 2px solid var(--panel);
+  background: var(--panel);
+  color: var(--panel-text);
   padding: 18px 0;
 }
 
@@ -661,6 +682,20 @@ html.no-motion .intro { display: none; }
   --h4: oklch(0.4 0.17 300);
 }
 
+/* On dark, busier days get lighter instead of darker. */
+:root[data-theme='dark'] .heat-box--cf {
+  --h1: oklch(0.38 0.08 150);
+  --h2: oklch(0.52 0.12 150);
+  --h3: oklch(0.68 0.15 150);
+  --h4: oklch(0.84 0.15 150);
+}
+:root[data-theme='dark'] .heat-box--gh {
+  --h1: oklch(0.38 0.1 300);
+  --h2: oklch(0.52 0.15 300);
+  --h3: oklch(0.67 0.16 300);
+  --h4: oklch(0.83 0.11 300);
+}
+
 .heat-box__head {
   display: flex;
   justify-content: space-between;
@@ -792,10 +827,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: var(--color-bg);
+  background: #f2f4f8;
 }
 
-.cursor__c { width: 10px; height: 10px; border: 0 solid var(--color-bg); }
+.cursor__c { width: 10px; height: 10px; border: 0 solid #f2f4f8; }
 .cursor__c--tl { border-top-width: 2px; border-left-width: 2px; }
 .cursor__c--tr { border-top-width: 2px; border-right-width: 2px; }
 .cursor__c--bl { border-bottom-width: 2px; border-left-width: 2px; }
@@ -850,24 +885,25 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 /* Inverted, so the recordings are the brightest thing on the page. */
 .projects {
   padding: clamp(72px, 9vw, 128px) 0;
-  background: var(--color-text);
-  color: var(--color-bg);
+  --color-accent: var(--panel-accent);
+  background: var(--panel);
+  color: var(--panel-text);
 }
-.projects .eyebrow { color: var(--color-accent-500); }
-.projects .hr { background: var(--color-neutral-700); }
+.projects .eyebrow { color: var(--panel-accent); }
+.projects .hr { background: var(--panel-line); }
 
-.projects__all { border-color: var(--color-neutral-600); color: var(--color-bg); }
-.projects__all:hover { background: var(--color-bg); color: var(--color-text); }
+.projects__all { border-color: var(--panel-line); color: var(--panel-text); }
+.projects__all:hover { background: var(--panel-text); color: var(--panel); }
 
 .project-list { display: grid; gap: clamp(64px, 8vw, 120px); margin-top: clamp(40px, 5vw, 72px); }
 
 .project { display: grid; gap: 28px; }
 
-.project__demo { margin: 0; border: 2px solid var(--color-neutral-700); }
-.project__demo img { width: 100%; height: auto; aspect-ratio: 8 / 5; background: var(--color-neutral-900); }
+.project__demo { margin: 0; border: 2px solid var(--panel-line); }
+.project__demo img { width: 100%; height: auto; aspect-ratio: 8 / 5; background: var(--panel); }
 
 .project__copy { display: flex; flex-direction: column; align-items: flex-start; }
-.project__kind { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-400); }
+.project__kind { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--panel-muted); }
 .project__copy h3 {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
@@ -876,13 +912,13 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   letter-spacing: -0.025em;
   margin: 16px 0 0;
 }
-.project__copy p { font-size: 17px; line-height: 27px; margin: 20px 0 0; max-width: 44ch; color: var(--color-neutral-300); }
+.project__copy p { font-size: 17px; line-height: 27px; margin: 20px 0 0; max-width: 44ch; color: var(--panel-muted); }
 
 .project__does { list-style: none; margin: 20px 0 0; padding: 0; max-width: 48ch; }
 .project__does li {
   position: relative;
   padding: 10px 0 10px 22px;
-  border-top: 1px solid var(--color-neutral-700);
+  border-top: 1px solid var(--panel-line);
   font-size: 15px;
   line-height: 22px;
 }
@@ -901,16 +937,16 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   align-items: center;
   gap: 24px;
   padding: 14px 18px;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--panel-text);
+  color: var(--panel);
   text-decoration: none;
   font-weight: 700;
   font-size: 15px;
   transition: background 0.2s, color 0.2s;
 }
 .project__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.project__link--quiet { background: transparent; color: var(--color-bg); box-shadow: inset 0 0 0 2px var(--color-neutral-600); }
-.projects .project__link:hover { background: var(--color-accent); color: var(--color-bg); }
+.project__link--quiet { background: transparent; color: var(--panel-text); box-shadow: inset 0 0 0 2px var(--panel-line); }
+.projects .project__link:hover { background: var(--panel-accent); color: var(--panel); }
 .project__link i, .project__link svg { width: 18px; height: 18px; }
 
 /* The recording runs full width; the copy sits in columns beneath it. */
@@ -931,7 +967,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* The recording overlaps the edge of the header, half in, half out. */
 .demo {
-  background: linear-gradient(var(--color-text) 60%, var(--color-bg) 60%);
+  background: linear-gradient(var(--panel) 60%, var(--color-bg) 60%);
   padding-top: clamp(40px, 6vw, 80px);
 }
 
@@ -977,8 +1013,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--panel);
+  color: var(--panel-text);
   font-family: Consolas, 'Cascadia Code', ui-monospace, Menlo, monospace;
   font-size: 14px;
   line-height: 22px;
@@ -999,7 +1035,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* ----------------------------------------------------------- manifesto --- */
 
-.poster { background: var(--color-accent); color: var(--color-bg); }
+.poster { background: var(--poster); color: var(--poster-text); }
 .poster__inner { padding-block: 128px; }
 
 .poster h2 {
@@ -1040,17 +1076,17 @@ html:not(.no-motion) .poster__eternal { --rule: 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-bg);
+  color: var(--poster-text);
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 2px solid var(--color-bg);
+  border: 2px solid var(--poster-text);
   padding: 14px 20px;
   transition: background 0.2s, color 0.2s;
 }
-.poster__back:hover { background: var(--color-bg); color: var(--color-accent); }
+.poster__back:hover { background: var(--poster-text); color: var(--poster); }
 
 /* ------------------------------------------------------------- contact --- */
 

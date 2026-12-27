@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Colour theme — overrides the palette in tokens.css, in light and dark.
+   Each theme sets the base colours below; every tint and shade is mixed from
+   them, so a new palette only means new values here. data-theme is set on
+   <html> before first paint (inline script in each page) and by theme.js.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #f2f4f8;
+  --color-text: #10172b;
+  --color-accent: #2440e0;
+
+  /* Blocks that stay dark in both themes: projects, marquee, intro, code. */
+  --panel: #10172b;
+  --panel-text: #f2f4f8;
+  --panel-accent: #8fa2ff;
+
+  /* The full-width colour block. */
+  --poster: #2440e0;
+  --poster-text: #f2f4f8;
+
+  --nav-edge: color-mix(in srgb, #fff 60%, transparent);
+  --shade: color-mix(in srgb, #10172b 45%, transparent);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0e1424;
+  --color-text: #e8ecf6;
+  --color-accent: #8fa2ff;
+
+  --panel: #171f35;
+  --panel-text: #e8ecf6;
+  --panel-accent: #8fa2ff;
+
+  --poster: #2a3fc4;
+  --poster-text: #f2f4f8;
+
+  --nav-edge: color-mix(in srgb, #fff 8%, transparent);
+  --shade: color-mix(in srgb, #000 70%, transparent);
+}
+
+/* Ramps run from the background towards the text, so they flip by themselves:
+   low numbers are faint lines and fills, high numbers are readable text. */
+:root,
+:root[data-theme='dark'] {
+  --color-surface: color-mix(in oklab, var(--color-text) 5%, var(--color-bg));
+  --color-divider: color-mix(in srgb, var(--color-text) 36%, transparent);
+
+  --color-neutral-100: color-mix(in oklab, var(--color-text) 4%, var(--color-bg));
+  --color-neutral-200: color-mix(in oklab, var(--color-text) 9%, var(--color-bg));
+  --color-neutral-300: color-mix(in oklab, var(--color-text) 18%, var(--color-bg));
+  --color-neutral-400: color-mix(in oklab, var(--color-text) 34%, var(--color-bg));
+  --color-neutral-500: color-mix(in oklab, var(--color-text) 48%, var(--color-bg));
+  --color-neutral-600: color-mix(in oklab, var(--color-text) 60%, var(--color-bg));
+  --color-neutral-700: color-mix(in oklab, var(--color-text) 72%, var(--color-bg));
+  --color-neutral-800: color-mix(in oklab, var(--color-text) 86%, var(--color-bg));
+  --color-neutral-900: color-mix(in oklab, var(--color-text) 94%, var(--color-bg));
+
+  --color-accent-100: color-mix(in oklab, var(--color-accent) 9%, var(--color-bg));
+  --color-accent-200: color-mix(in oklab, var(--color-accent) 18%, var(--color-bg));
+  --color-accent-300: color-mix(in oklab, var(--color-accent) 34%, var(--color-bg));
+  --color-accent-400: color-mix(in oklab, var(--color-accent) 58%, var(--color-bg));
+  --color-accent-500: var(--color-accent);
+  --color-accent-600: color-mix(in oklab, var(--color-accent) 88%, var(--color-text));
+  --color-accent-700: color-mix(in oklab, var(--color-accent) 80%, var(--color-text));
+  --color-accent-800: color-mix(in oklab, var(--color-accent) 60%, var(--color-text));
+  --color-accent-900: color-mix(in oklab, var(--color-accent) 40%, var(--color-text));
+
+  --panel-line: color-mix(in oklab, var(--panel-text) 26%, var(--panel));
+  --panel-muted: color-mix(in oklab, var(--panel-text) 76%, var(--panel));
+}

@@ -39,12 +39,12 @@ const range = r => (r ? Array.from({ length: r[1] - r[0] + 1 }, (_, k) => r[0] +
 
 /** Colours for the language bar, reused by index so the key always matches. */
 const LANG_COLORS = [
-  'var(--color-accent)',       // vivid red
-  'var(--color-text)',         // near-black
-  'var(--color-accent-700)',   // deep red
-  'var(--color-neutral-500)',  // mid grey
-  'var(--color-accent-400)',   // salmon
-  'var(--color-neutral-700)',  // dark grey
+  'var(--color-accent)',
+  'var(--color-text)',
+  'var(--color-accent-400)',
+  'var(--color-neutral-500)',
+  'var(--color-accent-800)',
+  'var(--color-neutral-300)',
 ];
 
 /* ------------------------------------------------------------- renderers -- */
