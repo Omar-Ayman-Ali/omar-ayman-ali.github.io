@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:28:32.345Z",
+  "generatedAt": "2026-12-28T17:51:12.468Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -14998,6 +14998,20 @@
     "createdAt": "2026-04-12T12:24:08Z",
     "repos": [
       {
+        "name": "omarchy-whiteboard",
+        "description": "Omarchy shell teaching plugin: pen, vivid highlighter, fading laser, mouse spotlight, Hyprland zoom, and Miro-style infinite whiteboard with 30 shapes, lossless images, saved boards, and SVG/PNG export.",
+        "url": "https://github.com/Omar-Ayman-Ali/omarchy-whiteboard",
+        "homepage": "",
+        "language": "QML",
+        "stars": 0,
+        "forks": 0,
+        "size": 1425,
+        "topics": [],
+        "license": "MIT",
+        "createdAt": "2026-12-23T17:40:18Z",
+        "pushedAt": "2026-12-28T17:50:35Z"
+      },
+      {
         "name": "omarchy-wifi-usage",
         "description": "",
         "url": "https://github.com/Omar-Ayman-Ali/omarchy-wifi-usage",
@@ -15054,20 +15068,6 @@
         "pushedAt": "2026-12-27T20:02:08Z"
       },
       {
-        "name": "omarchy-teach",
-        "description": "Omarchy shell teaching plugin: pen, vivid highlighter, fading laser, mouse spotlight, Hyprland zoom, and Miro-style infinite whiteboard with 30 shapes, lossless images, saved boards, and SVG/PNG export.",
-        "url": "https://github.com/Omar-Ayman-Ali/omarchy-teach",
-        "homepage": "",
-        "language": "QML",
-        "stars": 0,
-        "forks": 0,
-        "size": 815,
-        "topics": [],
-        "license": "MIT",
-        "createdAt": "2026-12-23T17:40:18Z",
-        "pushedAt": "2026-12-27T20:02:00Z"
-      },
-      {
         "name": "Omar-Ayman-Ali",
         "description": "GitHub profile README for Omar Ayman Ali — AI student at National Ain Shams University focused on C++20 systems & competitive programming.",
         "url": "https://github.com/Omar-Ayman-Ali/Omar-Ayman-Ali",
@@ -15075,7 +15075,7 @@
         "language": "",
         "stars": 0,
         "forks": 0,
-        "size": 868,
+        "size": 1012,
         "topics": [
           "artificial-intelligence",
           "competitive-programming",
@@ -15084,7 +15084,7 @@
         ],
         "license": "",
         "createdAt": "2026-12-17T22:04:08Z",
-        "pushedAt": "2026-12-27T12:57:54Z"
+        "pushedAt": "2026-12-28T17:50:40Z"
       },
       {
         "name": "java-project-roadmap",
@@ -15240,7 +15240,7 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 17055,
+        "size": 17324,
         "topics": [
           "codeforces-api",
           "competitive-programming",
@@ -15252,58 +15252,58 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2026-12-28T06:12:55Z"
+        "pushedAt": "2026-12-28T17:50:37Z"
       }
     ],
     "languages": [
       {
         "name": "TypeScript",
         "bytes": 1362987,
-        "share": 0.32062157425047816
+        "share": 0.320587261250768
       },
       {
         "name": "Python",
-        "bytes": 1203542,
-        "share": 0.28311460836865576
+        "bytes": 1203798,
+        "share": 0.2831445229625462
       },
       {
         "name": "QML",
-        "bytes": 518686,
-        "share": 0.12201284521545952
+        "bytes": 518855,
+        "share": 0.1220395377478048
       },
       {
         "name": "JavaScript",
-        "bytes": 455532,
-        "share": 0.10715684519475888
+        "bytes": 455562,
+        "share": 0.10715243352278661
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.05708718049567204
+        "share": 0.05708107101157889
       },
       {
         "name": "CSS",
         "bytes": 227305,
-        "share": 0.05346997948990338
+        "share": 0.05346425711955126
       },
       {
         "name": "HTML",
         "bytes": 164090,
-        "share": 0.03859963016430895
+        "share": 0.03859549922239795
       },
       {
         "name": "Java",
         "bytes": 66307,
-        "share": 0.015597694419555327
+        "share": 0.015596025150463409
       },
       {
         "name": "Shell",
         "bytes": 9946,
-        "share": 0.0023396424012079764
+        "share": 0.0023393920121029315
       }
     ],
     "contributions": {
-      "total": 141,
+      "total": 151,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15327,7 +15327,8 @@
         "2026-12-23": 3,
         "2026-12-25": 3,
         "2026-12-26": 4,
-        "2026-12-27": 42
+        "2026-12-27": 42,
+        "2026-12-28": 10
       },
       "source": "github-graphql"
     }
