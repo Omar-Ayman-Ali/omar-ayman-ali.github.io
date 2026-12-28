@@ -22,14 +22,14 @@
   },
   "featuredRepos": [
     "vesktop-dm-archive",
-    "omarchy-teach",
+    "omarchy-whiteboard",
     "omarchy-savesync"
   ],
   "projectGroups": [
     {
       "title": "Plugins for Omarchy",
       "repos": [
-        "omarchy-teach",
+        "omarchy-whiteboard",
         "omarchy-savesync",
         "omarchy-phone-lock",
         "omarchy-wifi-usage"
@@ -74,18 +74,18 @@
       ],
       "page": "dm-archive.html"
     },
-    "omarchy-teach": {
-      "title": "Teach",
+    "omarchy-whiteboard": {
+      "title": "omarchy-whiteboard",
       "kind": "A plugin for Omarchy",
       "description": "A toolbar for explaining things on your computer. Mark up whatever is on your screen, or switch to a blank whiteboard.",
-      "demo": "assets/img/projects/teach",
-      "alt": "Teach highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.",
+      "demo": "assets/img/projects/omarchy-whiteboard",
+      "alt": "omarchy-whiteboard highlighting and circling code on a desktop, then building a client, cache and database diagram on its whiteboard.",
       "does": [
         "Draws, highlights and points with a laser over any app",
         "Zooms in, or dims everything except the area around your mouse",
         "Builds diagrams from shapes, arrows and sticky notes"
       ],
-      "page": "teach.html"
+      "page": "omarchy-whiteboard.html"
     },
     "omarchy-savesync": {
       "title": "SaveSync",

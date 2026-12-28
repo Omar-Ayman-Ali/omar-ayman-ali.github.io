@@ -147,7 +147,8 @@ element stuck at `opacity: 0`.
 
 ```
 index.html                     the portfolio
-dm-archive, teach, savesync    one .html page per featured plugin
+dm-archive.html, omarchy-whiteboard.html, savesync.html
+                               one page per featured plugin (teach.html redirects)
 projects.html                  all public projects
 activity.html                  Codeforces and GitHub charts
 archive.html                   solved problems

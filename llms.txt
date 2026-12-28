@@ -13,5 +13,5 @@
 
 ## Plugins
 - DM Archive (Vesktop): https://omar-ayman-ali.github.io/dm-archive.html
-- Teach (Omarchy): https://omar-ayman-ali.github.io/teach.html
+- omarchy-whiteboard (Omarchy): https://omar-ayman-ali.github.io/omarchy-whiteboard.html
 - SaveSync (Omarchy): https://omar-ayman-ali.github.io/savesync.html
