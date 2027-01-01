@@ -56,7 +56,7 @@ function renderProjects(state) {
   if (!projects.length || section.dataset.key === key) return;
   section.dataset.key = key;
   section.replaceChildren();
-  openPane = paneStrip(section, projects, { label: 'Plugins' });
+  openPane = paneStrip(section, projects, { label: 'Featured projects' });
 }
 
 /** Opens the pane of the project with this id. */

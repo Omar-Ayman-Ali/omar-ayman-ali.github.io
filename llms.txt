@@ -11,6 +11,9 @@
 - Solutions repository: https://github.com/Omar-Ayman-Ali/codeforces-solutions
 - LinkedIn: https://www.linkedin.com/in/omar-ayman-el-sayed/
 
+## Apps
+- Download Any Skill (Linux, macOS and Windows; finds and installs skills for coding agents): https://github.com/Omar-Ayman-Ali/download-any-skill
+
 ## Plugins
 - DM Archive (Vesktop): https://omar-ayman-ali.github.io/dm-archive.html
 - omarchy-whiteboard (Omarchy): https://omar-ayman-ali.github.io/omarchy-whiteboard.html

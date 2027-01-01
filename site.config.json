@@ -21,11 +21,20 @@
     "nextRank": "Pupil"
   },
   "featuredRepos": [
+    "download-any-skill",
     "vesktop-dm-archive",
     "omarchy-whiteboard",
     "omarchy-savesync"
   ],
   "projectGroups": [
+    {
+      "title": "Apps and websites",
+      "repos": [
+        "download-any-skill",
+        "omar-ayman-ali.github.io",
+        "ecommerce-summer-training"
+      ]
+    },
     {
       "title": "Plugins for Omarchy",
       "repos": [
@@ -51,16 +60,23 @@
         "hospital-management-system-cpp",
         "java-project-roadmap"
       ]
-    },
-    {
-      "title": "Websites",
-      "repos": [
-        "omar-ayman-ali.github.io",
-        "ecommerce-summer-training"
-      ]
     }
   ],
   "projects": {
+    "download-any-skill": {
+      "title": "Download Any Skill",
+      "kind": "A desktop app",
+      "description": "Skills teach a coding agent like Claude Code something new, but they\u2019re scattered across the web. This app searches for them in one place and installs the ones you pick.",
+      "demo": "assets/img/projects/download-any-skill",
+      "alt": "Download Any Skill opening its Design category, installing a skill, reading its page and finding it in the list of installed skills.",
+      "does": [
+        "Searches two directories at once, or takes a GitHub link",
+        "Shows what a skill does, and its safety checks, before you install it",
+        "Runs on Linux, macOS and Windows"
+      ],
+      "page": "https://github.com/Omar-Ayman-Ali/download-any-skill/releases/latest",
+      "pageLabel": "Download it"
+    },
     "vesktop-dm-archive": {
       "title": "DM Archive",
       "kind": "A plugin for Vesktop",
