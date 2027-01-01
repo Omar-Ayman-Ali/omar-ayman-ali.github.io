@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:43:28.140Z",
+  "generatedAt": "2027-01-01T20:50:28.337Z",
   "archive": {
     "total": 256,
     "solved": [
@@ -5037,7 +5037,7 @@
     "country": "Egypt",
     "avatar": "https://userpic.codeforces.org/5255724/title/134d06bc8a311607.jpg",
     "registeredAt": 1760547015,
-    "lastOnlineAt": 1798380389,
+    "lastOnlineAt": 1798813600,
     "contests": [
       {
         "contestId": 2227,
@@ -15005,7 +15005,7 @@
         "language": "Rust",
         "stars": 0,
         "forks": 0,
-        "size": 2292,
+        "size": 2433,
         "topics": [
           "agent-skills",
           "ai-agents",
@@ -15022,7 +15022,7 @@
         ],
         "license": "MIT",
         "createdAt": "2026-12-31T23:09:45Z",
-        "pushedAt": "2027-01-01T00:12:14Z"
+        "pushedAt": "2027-01-01T14:44:07Z"
       },
       {
         "name": "omarchy-savesync",
@@ -15267,7 +15267,7 @@
         "language": "JavaScript",
         "stars": 1,
         "forks": 0,
-        "size": 17732,
+        "size": 17733,
         "topics": [
           "codeforces-api",
           "competitive-programming",
@@ -15279,63 +15279,63 @@
         ],
         "license": "",
         "createdAt": "2026-09-02T10:43:32Z",
-        "pushedAt": "2027-01-01T03:45:53Z"
+        "pushedAt": "2027-01-01T12:43:29Z"
       }
     ],
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 1559190,
-        "share": 0.3213281042303388
+        "bytes": 1559927,
+        "share": 0.3148480615451811
       },
       {
         "name": "Python",
         "bytes": 1203798,
-        "share": 0.24808658932925007
+        "share": 0.2429687201977823
       },
       {
         "name": "QML",
         "bytes": 518855,
-        "share": 0.10692904233636212
+        "share": 0.10472316395127781
       },
       {
         "name": "JavaScript",
         "bytes": 458389,
-        "share": 0.09446781237055188
+        "share": 0.09251900126328605
       },
       {
         "name": "Rust",
-        "bytes": 354040,
-        "share": 0.07296288587132367
+        "bytes": 454323,
+        "share": 0.09169833964370852
       },
       {
         "name": "CSS",
         "bytes": 274018,
-        "share": 0.056471427128822645
+        "share": 0.055306457371715106
       },
       {
         "name": "C++",
         "bytes": 242682,
-        "share": 0.050013498669711255
+        "share": 0.04898175188448411
       },
       {
         "name": "HTML",
         "bytes": 165105,
-        "share": 0.03402592156757681
+        "share": 0.03332398836703072
       },
       {
         "name": "Java",
         "bytes": 66307,
-        "share": 0.013664981565557165
+        "share": 0.013383081655023808
       },
       {
         "name": "Shell",
-        "bytes": 9946,
-        "share": 0.002049736930505551
+        "bytes": 11135,
+        "share": 0.0022474341205105056
       }
     ],
     "contributions": {
-      "total": 167,
+      "total": 176,
       "days": {
         "2026-04-12": 1,
         "2026-06-13": 6,
@@ -15363,7 +15363,7 @@
         "2026-12-28": 11,
         "2026-12-30": 1,
         "2026-12-31": 2,
-        "2027-01-01": 12
+        "2027-01-01": 21
       },
       "source": "github-graphql"
     }
